@@ -135,7 +135,7 @@
             <a href="${INSTAGRAM}" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             <a href="${FACEBOOK}" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
         </span>
-        <span>Fatto a mano, con Java nel cuore e una banana in tasca 🍌</span>
+        <span>Pensato da me, scritto insieme all'IA. Leggi la <a class="piede-privacy" href="privacy.html">Privacy</a></span>
     </div>
 </footer>`;
 

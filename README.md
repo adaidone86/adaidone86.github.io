@@ -276,3 +276,18 @@ private roadsUrl: string =
 // Layer per CITTA' e CONFINI
 private placesUrl: string =
 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/%7Bz%7D/%7By%7D/%7Bx%7D';
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+VISITE (contatore anonimo)
+- v2/js/visite.js, incluso in tutte le pagine pubbliche della v2: a ogni pagina vista scrive un record nel nodo
+  "visite" del Realtime Database (API REST, niente SDK). Salva pagina, provenienza, dispositivo, browser, sistema,
+  lingua, fuso orario, larghezza finestra; eventi: vista, cv (download), contatto, durata.
+  NON salva IP né cookie: solo un codice casuale in sessionStorage per raggruppare le pagine di una visita.
+- Non conta: localhost (per provarlo aggiungere ?traccia=1) e il browser da cui si entra nella pagina admin.
+- Le pagine "porta" nella radice salvano il referrer in sessionStorage ("ref-ingresso") prima di reindirizzare.
+- Link marcati: ?da=linkedin (profilo LinkedIn), ?da=cv (curriculum) -> riconosciuti di sicuro.
+- Admin, scheda "📊 Visite" (js/admin-visite.js): riepilogo, visite per giorno, possibili recruiter, classifiche,
+  ultime visite. A ogni accesso cancella da sola le visite più vecchie di 90 giorni (promesso in privacy.html).
+- Regole: nodo "visite" in firebase/database.rules.json (chiunque aggiunge, solo l'admin legge e cancella).
+

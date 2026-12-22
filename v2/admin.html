@@ -45,6 +45,7 @@
             <button class="scheda attiva" data-scheda="vinili">💿 Vinili</button>
             <button class="scheda" data-scheda="trekking">🥾 Trekking</button>
             <button class="scheda" data-scheda="citazioni">💡 Citazioni</button>
+            <button class="scheda" data-scheda="visite">📊 Visite</button>
             <button class="scheda" data-scheda="importa">📦 Importa / Backup</button>
         </nav>
 
@@ -91,6 +92,61 @@
             </div>
             <p class="esito" id="esito-importa" hidden></p>
         </div>
+        <!-- Visite al sito (le scrive js/visite.js) -->
+        <div class="area" id="area-visite" hidden>
+            <div class="riquadro vis-testa">
+                <div>
+                    <h2>📊 Chi visita il sito</h2>
+                    <p class="nota">Dati anonimi: niente IP, niente cookie. "Zona" è il fuso orario del dispositivo, non la posizione.</p>
+                </div>
+                <div class="vis-comandi">
+                    <label>Periodo
+                        <select id="vis-periodo">
+                            <option value="7">Ultimi 7 giorni</option>
+                            <option value="30" selected>Ultimi 30 giorni</option>
+                            <option value="90">Ultimi 90 giorni</option>
+                            <option value="365">Ultimo anno</option>
+                        </select>
+                    </label>
+                    <button class="btn" id="vis-aggiorna"><i class="fa-solid fa-rotate"></i> Aggiorna</button>
+                </div>
+            </div>
+            <p class="esito" id="vis-esito" hidden></p>
+            <div class="vis-riepilogo" id="vis-riepilogo"></div>
+            <div class="riquadro">
+                <h3>Visite per giorno</h3>
+                <div class="vis-grafico" id="vis-grafico"></div>
+            </div>
+            <div class="riquadro">
+                <h3>🕵️ Possibili recruiter</h3>
+                <p class="nota">Visite con almeno un paio di indizi: arriva da LinkedIn o dal CV, scarica il CV, apre Lavoro,
+                    in orario d'ufficio, da PC, resta più di un minuto. È una stima, non una certezza.</p>
+                <div class="scorri" id="vis-recruiter"></div>
+            </div>
+            <div class="vis-griglia">
+                <div class="riquadro"><h3>Da dove arrivano</h3><div id="vis-fonti"></div></div>
+                <div class="riquadro"><h3>Pagine più viste</h3><div id="vis-pagine"></div></div>
+                <div class="riquadro"><h3>Dispositivo</h3><div id="vis-dispositivi"></div></div>
+                <div class="riquadro"><h3>Browser</h3><div id="vis-browser"></div></div>
+                <div class="riquadro"><h3>Sistema</h3><div id="vis-sistemi"></div></div>
+                <div class="riquadro"><h3>Zona (fuso orario)</h3><div id="vis-fusi"></div></div>
+                <div class="riquadro"><h3>Lingua</h3><div id="vis-lingue"></div></div>
+                <div class="riquadro vis-consiglio">
+                    <h3>💡 Riconoscere chi arriva da LinkedIn</h3>
+                    <p class="nota">Nel profilo LinkedIn usa questo indirizzo, così ogni visita da lì viene riconosciuta di sicuro:</p>
+                    <code>https://adaidone86.github.io/?da=linkedin</code>
+                    <p class="nota">E nel CV: <code>https://adaidone86.github.io/?da=cv</code></p>
+                </div>
+            </div>
+            <div class="riquadro">
+                <h3>Ultime visite</h3>
+                <div class="scorri" id="vis-ultime"></div>
+            </div>
+            <div class="riquadro vis-impostazioni">
+                <label><input type="checkbox" id="vis-escludi"> Non contare le visite fatte da questo browser</label>
+                <button class="btn btn-pericolo" id="vis-pulisci"><i class="fa-solid fa-broom"></i> Elimina le visite più vecchie di 90 giorni</button>
+            </div>
+        </div>
     </section>
 </main>
 
@@ -125,6 +181,7 @@
 
 <script src="js/firebase-config.js"></script>
 <script src="js/dati.js"></script>
+<script src="js/admin-visite.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>

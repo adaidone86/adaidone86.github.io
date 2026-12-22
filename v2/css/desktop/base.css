@@ -218,3 +218,15 @@ section.bianco { background: var(--bianco); border-top: 1px solid var(--linea); 
 .chiusura { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
 .chiusura h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 6px; }
 .chiusura .nota { margin: 0; }
+
+/* Lavoro: la scheda sull'intelligenza artificiale, a tutta larghezza sotto le competenze */
+.scheda-ia { margin-top: 18px; }
+.scheda-ia p { margin-bottom: 4px; }
+
+/* Pagina Privacy e link nel footer */
+.testo-privacy { max-width: 760px; }
+.testo-privacy h2 { font-size: 1.35rem; margin: 28px 0 10px; }
+.testo-privacy h2:first-child { margin-top: 0; }
+.testo-privacy p, .testo-privacy li { line-height: 1.65; }
+.testo-privacy ul { padding-left: 20px; }
+.piede-privacy { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

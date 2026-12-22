@@ -9,7 +9,8 @@
     <link rel="canonical" href="v2/trekking.html">
     <meta name="robots" content="noindex">
     <meta http-equiv="refresh" content="0; url=v2/trekking.html">
-    <script>location.replace("v2/trekking.html" + location.search + location.hash);</script>
+    <script>try { sessionStorage.setItem("ref-ingresso", document.referrer); } catch (e) {}
+            location.replace("v2/trekking.html" + location.search + location.hash);</script>
 </head>
 <body>
     <p><a href="v2/trekking.html">Vai al sito</a></p>

@@ -578,6 +578,7 @@
             }
 
             $("sez-gestione").hidden = false;
+            if (window.AdminVisite) AdminVisite.avvia(stato.db);
             for (const r of Object.keys(RACCOLTE)) {
                 const ref = stato.db.ref(r);
                 const cb = ref.on("value", snap => {
@@ -595,9 +596,11 @@
         document.querySelectorAll(".scheda").forEach(btn => btn.addEventListener("click", () => {
             document.querySelectorAll(".scheda").forEach(b => b.classList.toggle("attiva", b === btn));
             const scheda = btn.dataset.scheda;
-            const importaAperto = scheda === "importa";
+            const importaAperto = scheda === "importa", visiteAperto = scheda === "visite";
             $("area-importa").hidden = !importaAperto;
-            $("area-raccolta").hidden = importaAperto;
+            $("area-visite").hidden = !visiteAperto;
+            $("area-raccolta").hidden = importaAperto || visiteAperto;
+            if (visiteAperto) { if (window.AdminVisite) AdminVisite.carica(); return; }
             if (!importaAperto) {
                 stato.raccolta = scheda;
                 $("elenco-cerca").value = "";

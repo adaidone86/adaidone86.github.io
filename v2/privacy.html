@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy — Antonino Daidone</title>
+    <meta name="description" content="Come il sito conta le visite: dati anonimi, senza cookie e senza indirizzo IP.">
+    <link rel="icon" type="image/png" href="../img/ico/banana.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Ogni CSS ha due versioni: desktop (oltre 768px) e telefono (fino a 768px). Il browser usa solo quella giusta. -->
+    <link rel="stylesheet" href="css/desktop/base.css" media="not all and (max-width: 768px)">
+    <link rel="stylesheet" href="css/mobile/base.css" media="(max-width: 768px)">
+</head>
+<body data-pagina="privacy"
+      data-etichetta="🔒 Privacy"
+      data-titolo="Privacy"
+      data-sottotitolo="Conto le visite, ma senza sapere chi sei."
+      data-retro="../img/ico/banana.png"
+      data-retro-alt="Banana">
+<script src="js/layout.js"></script>
+
+<main>
+    <section class="blocco">
+        <div class="contenitore testo-privacy compare">
+            <h2>In breve</h2>
+            <p>Questo sito conta le visite per sapere quante persone lo guardano, da dove arrivano e quali pagine
+               interessano di più. Lo fa in forma <strong>anonima</strong>: <strong>niente cookie</strong>,
+               <strong>niente indirizzo IP</strong>, niente nome o posizione precisa. Per questo non ti chiedo di accettare nulla.</p>
+
+            <h2>Cosa viene registrato</h2>
+            <ul>
+                <li>la pagina che apri, con data e ora;</li>
+                <li>da dove arrivi, se il browser lo indica (per esempio LinkedIn, Google o un link diretto);</li>
+                <li>il tipo di dispositivo (PC, telefono, tablet), il browser e il sistema operativo;</li>
+                <li>la lingua del browser, il fuso orario (per esempio "Europe/Rome") e la larghezza della finestra;</li>
+                <li>se scarichi il curriculum o clicchi un contatto, e quanto tempo resti sulla pagina.</li>
+            </ul>
+
+            <h2>Cosa non viene registrato</h2>
+            <p>Indirizzo IP, nome, email, posizione, cookie o identificativi che ti seguano su altri siti.
+               Per raggruppare le pagine di una stessa visita uso un codice casuale salvato solo nella scheda
+               del browser (sessionStorage): sparisce quando la chiudi e non viene usato per altro.</p>
+
+            <h2>Dove finiscono i dati e per quanto</h2>
+            <p>Nel database Firebase di Google (Realtime Database, server in Belgio, Unione Europea).
+               Li vedo solo io, in forma di statistiche, e dopo 90 giorni vengono cancellati.
+               Non li vendo, non li condivido e non li uso per pubblicità.</p>
+
+            <h2>Domande?</h2>
+            <p>Scrivimi a <a class="email-privacy" href="#">la mia email</a>: ti rispondo volentieri.</p>
+        </div>
+    </section>
+</main>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/visite.js"></script>
+<script src="js/versione.js"></script>
+<script>
+    // L'email è la stessa del footer (scritta una volta sola in layout.js)
+    document.addEventListener("DOMContentLoaded", () => {
+        const email = document.querySelector('.piede a[href^="mailto:"]');
+        const link = document.querySelector(".email-privacy");
+        if (email && link) { link.href = email.getAttribute("href"); link.textContent = email.getAttribute("href").replace("mailto:", ""); }
+    });
+</script>
+</body>
+</html>

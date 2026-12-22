@@ -116,3 +116,12 @@
 /* Telefono: le due etichette restano affiancate (più piccole) con l'arco sopra */
 .apertura .luoghi { justify-content: center; flex-wrap: nowrap; }
 .luoghi .etichetta { font-size: 0.74rem; padding: 5px 10px; gap: 6px; white-space: nowrap; }
+
+/* Sezione "Io e l'IA" */
+.ia-griglia { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.ia-lista { margin: 4px 0 0; padding-left: 18px; color: var(--grigio); font-size: 0.95rem; line-height: 1.55; }
+.ia-lista li { margin-bottom: 8px; }
+.ia-lista strong { color: var(--inchiostro); }
+.ia-regola { margin-top: 18px; }
+.ia-regola .etichette { margin: 0; }
+.ia-griglia { grid-template-columns: 1fr; }

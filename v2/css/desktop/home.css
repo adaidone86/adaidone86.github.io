@@ -100,3 +100,11 @@
     .aereo { animation: none; offset-distance: 50%; }
     .rotta-linea { animation: none; }
 }
+
+/* Sezione "Io e l'IA" */
+.ia-griglia { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.ia-lista { margin: 4px 0 0; padding-left: 18px; color: var(--grigio); font-size: 0.95rem; line-height: 1.55; }
+.ia-lista li { margin-bottom: 8px; }
+.ia-lista strong { color: var(--inchiostro); }
+.ia-regola { margin-top: 18px; }
+.ia-regola .etichette { margin: 0; }
