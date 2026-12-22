@@ -2,141 +2,16 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Life: Antonino Daidone - Lavoro</title>
+    <!-- Il sito sta in v2/ (versione attuale) e v1/ (versione 1.0.0).
+         Questa pagina porta solo alla versione attuale, così gli indirizzi vecchi continuano a funzionare. -->
+    <title>Antonino Daidone</title>
     <link rel="icon" type="image/png" href="img/ico/banana.png">
-
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/flip-animation.css">
-    <link rel="stylesheet" href="css/footer.css">
-    <link rel="stylesheet" href="css/body.css">
-    <link rel="stylesheet" href="css/style-art.css">
-    <link rel="stylesheet" href="css/scroll-controls.css">
-    <link rel="stylesheet" href="css/buttons.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="canonical" href="v2/setteh.html">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=v2/setteh.html">
+    <script>location.replace("v2/setteh.html" + location.search + location.hash);</script>
 </head>
 <body>
-<div id="quote-overlay" class="quote-overlay">
-    <div class="quote-content">
-        <span class="close-quote" title="Chiudi">&times;</span>
-        <p id="quote-text"></p>
-        <strong id="quote-author"></strong>
-    </div>
-</div>
-
-<div class="top-wrapper">
-    <header class="main-header">
-        <div class="profile-flip-container">
-            <div class="profile-flip-card">
-                <img src="img/personali/foto-profilo.png" alt="Foto Precedente" class="profile-img front">
-                <img src="img/setteh/setteh.png" alt="Foto Lavoro" class="profile-img back">
-            </div>
-        </div>
-        <div class="header-text">
-            <h1>
-                Ciao, sono Antonino!!<br>
-                <span class="spostato-1">&nbsp;&nbsp;&nbsp;o Tonino!!</span><br>
-                <span class="spostato-2">o Nino!!</span>
-            </h1>
-            <p>Il Sacro Sette: Una Produzione "Daidone’s Brother"</p>
-        </div>
-    </header>
-
-    <nav class="hobby-nav">
-        <div class="quote-trigger-wrapper">
-            <button id="btn-random-quote" title="Clicca per una perla di saggezza">
-                <i class="fa-solid fa-lightbulb"></i> Ispirazione?
-            </button>
-        </div>
-        <ul>
-            <li><a href="index.html" class="hobby-link">Home 🏠</a></li>
-            <li><a href="lavoro.html" class="hobby-link">Lavoro 🏢</a></li>
-            <li><a href="trekking.html" class="hobby-link">Trekking 🥾</a></li>
-            <li><a href="vinili.html" class="hobby-link">Vinili 💿</a></li>
-            <li><a class="hobby-link disabled">Gioco del Setteh 7️⃣</a></li>
-        </ul>
-    </nav>
-</div>
-
-<div class="page-container">
-    <section class="art-section" id="scroll-target">
-        <h2>Gioco del Setteh</h2>
-        <p>
-            "Cosa succede quando una 'cazzata' fraterna sfugge di mano? Nasce il <strong>Gioco del Setteh</strong>.
-        </p>
-        <p>
-            Quella che era iniziata come un’idea strampalata di mio fratello — l’elevazione del <strong>Sette</strong> a
-            numero sacro — è diventata il cuore pulsante di un progetto ambizioso firmato <strong>Daidone’s
-            Brother</strong>. Abbiamo preso questa ossessione numerologica e l'abbiamo trasformata in un gioco di carte
-            collezionabili che attraversa il tempo: dalle antiche civiltà ai paradossi del mondo moderno, tutto ruota
-            attorno al potere del Sette.
-        </p>
-        <p>
-            Progettare questo universo non è solo una sfida creativa, ma un vero esercizio di bilanciamento matematico
-            (e di pazienza tra fratelli). Attualmente siamo nel pieno dello sviluppo della versione demo. Il nostro
-            obiettivo? Rendere le meccaniche fluide, divertenti e, soprattutto, comprensibili a chiunque, non solo ai
-            fanatici dei calcoli.
-        </p>
-        <hr style="width: 50%; border: 1px solid #ffdb58; margin: 20px auto;">
-        <p>
-
-            <strong>Vuoi aiutarci a plasmare il gioco?</strong>
-            Presto sarà disponibile (su richiesta) un file di test per provare il gioco in anteprima. Stiamo cercando
-            pionieri disposti a mettere alla prova il sistema, scovare bug strategici e aiutarci a rendere il Setteh
-            un’esperienza fruibile per tutti. Restate sintonizzati, il sacro numero sta arrivando."
-        </p>
-
-        <div class="cta-container">
-            <a href="mailto:daidone.antonino.86@gmail.com?subject=Richiesta Demo Setteh" class="btn-standard">
-                <span class="btn-icon">7</span> Richiedi Demo <span class="btn-icon">7</span>
-            </a>
-        </div>
-    </section>
-
-    <div class="scroll-controls">
-        <button class="scroll-btn up" onclick="scrollText(-200)">▲</button>
-        <button class="scroll-btn down" onclick="scrollText(200)">▼</button>
-    </div>
-</div>
-
-<footer class="footer-minimal black-yellow">
-    <div class="footer-left">
-        Sito creato da Antonino Daidone - Aprile 2026
-    </div>
-
-    <div class="footer-center">
-        <div class="footer-icons">
-            <div class="icon-container">
-                <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61556644940973&locale=it_IT"
-                   target="_blank" class="icon-link" title="Profilo Facebook">
-                    <img src="img/ico/fb.ico" alt="Facebook" class="social-custom-icon">
-                </a>
-            </div>
-
-            <div class="icon-container">
-                <a href="mailto:daidone.antonino.86@gmail.com" class="icon-link email-icon" title="Invia un'email">
-                    <img src="img/ico/email.ico" alt="Email" class="social-custom-icon">
-                    <span class="tooltip">daidone.antonino.86@gmail.com</span>
-                </a>
-            </div>
-
-            <div class="icon-container">
-                <a href="https://www.instagram.com/daidone_antonino/" target="_blank" class="icon-link"
-                   title="Profilo Instagram">
-                    <img src="img/ico/ig.ico" alt="Instagram" class="social-custom-icon">
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="footer-right">
-        Tutte le informazioni sono riservate ©
-    </div>
-</footer>
-
-<script src="js/flip-memory.js"></script>
-<script src="js/scroll-handler.js"></script>
-<script src="js/quote-handler.js"></script>
-
+    <p><a href="v2/setteh.html">Vai al sito</a></p>
 </body>
 </html>

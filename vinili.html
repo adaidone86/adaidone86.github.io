@@ -2,159 +2,16 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I miei Vinili - Antonino Daidone</title>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <!-- Il sito sta in v2/ (versione attuale) e v1/ (versione 1.0.0).
+         Questa pagina porta solo alla versione attuale, così gli indirizzi vecchi continuano a funzionare. -->
+    <title>Antonino Daidone</title>
     <link rel="icon" type="image/png" href="img/ico/banana.png">
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/flip-animation.css">
-    <link rel="stylesheet" href="css/footer.css">
-    <link rel="stylesheet" href="css/body.css">
-    <link rel="stylesheet" href="css/vinili-art.css">
-    <link rel="stylesheet" href="css/vinili-swiper.css">
-    <link rel="stylesheet" href="css/scroll-controls.css">
-    <link rel="stylesheet" href="css/search-component.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
+    <link rel="canonical" href="v2/vinili.html">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=v2/vinili.html">
+    <script>location.replace("v2/vinili.html" + location.search + location.hash);</script>
 </head>
 <body>
-<div id="quote-overlay" class="quote-overlay">
-    <div class="quote-content">
-        <span class="close-quote" title="Chiudi">&times;</span>
-        <p id="quote-text"></p>
-        <strong id="quote-author"></strong>
-    </div>
-</div>
-
-<div class="top-wrapper">
-    <header class="main-header">
-        <div class="profile-flip-container">
-            <div class="profile-flip-card">
-                <img src="img/personali/foto-profile.png" alt="Foto Profilo" class="profile-img front">
-                <img src="img/vinile/vinili.jpg" alt="Foto Vinili" class="profile-img back">
-            </div>
-        </div>
-        <div class="header-text">
-            <h1>
-                Ciao, sono Antonino!!<br>
-                <span class="spostato-1">&nbsp;&nbsp;&nbsp;o Tonino!!</span><br>
-                <span class="spostato-2">o Nino!!</span>
-            </h1>
-            <p>Solchi Vissuti: la mia terapia a 33 giri</p>
-        </div>
-    </header>
-
-    <nav class="hobby-nav">
-        <div class="quote-trigger-wrapper">
-            <button id="btn-random-quote" title="Clicca per una perla di saggezza">
-                <i class="fa-solid fa-lightbulb"></i> Ispirazione?
-            </button>
-        </div>
-        <ul>
-            <li><a href="index.html" class="hobby-link">Home 🏠</a></li>
-            <li><a href="lavoro.html" class="hobby-link">Lavoro 🏢</a></li>
-            <li><a href="trekking.html" class="hobby-link">Trekking 🥾</a></li>
-            <li><a class="hobby-link disabled">Vinili 💿</a></li>
-            <li><a href="setteh.html" class="hobby-link">Gioco del Setteh 7️⃣</a></li>
-        </ul>
-    </nav>
-</div>
-
-<div class="page-container">
-    <section class="art-section art-section-vinili" id="scroll-target">
-
-        <h2>Passione Analogica</h2>
-
-        <div class="relative-container">
-            <p>
-                Quando non sono in viaggio, la musica è il filo conduttore delle mie giornate: amo ascoltarla in ogni
-                sua forma, che sia un momento di riflessione in solitudine o un sottofondo condiviso con amici e
-                parenti. La mia curiosità mi ha spinto oltre l'ascolto, portandomi a sfidare me stesso come autodidatta
-                sulla chitarra; per ora strimpello con risultati discutibili, ma la passione è decisamente più forte
-                della tecnica. Sebbene il Rock sia e sarà sempre il mio primo amore, negli ultimi anni ho riscoperto il
-                fascino dell'analogico attraverso il Vinile. Questo ritorno al supporto fisico mi ha permesso di
-                esplorare nuovi orizzonti sonori, avvicinandomi a generi come il Soul, l'R&B e il Jazz.
-            </p>
-            <hr style="width: 50%; border: 1px solid #ffdb58; margin: 20px auto;">
-            <p>
-                Qui sotto puoi trovare una selezione dei dischi che hanno segnato il mio percorso e che girano più
-                spesso sul mio piatto:
-            </p>
-        </div>
-
-        <hr style="width: 50%; border: none; border-top: 2px solid #ffdb58; margin: 30px auto;">
-
-        <div class="filter-container">
-            <button class="filter-btn active" data-genre="all">Tutti</button>
-            <button class="filter-btn" data-genre="Rock">Rock</button>
-            <button class="filter-btn" data-genre="Soul">Soul</button>
-            <button class="filter-btn" data-genre="R&B">R&B</button>
-            <button class="filter-btn" data-genre="Jazz">Jazz</button>
-            <button class="filter-btn" data-genre="Pop">Pop</button>
-            <button class="filter-btn" data-genre="Blues">Blues</button>
-        </div>
-
-        <div class="search-container">
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" id="vinyl-search" placeholder="Cerca un artista, un album o un genere...">
-            </div>
-        </div>
-
-        <div id="loader-container">
-            <div class="spinner"></div>
-            <p>Sto spolverando i vinili...</p>
-        </div>
-
-        <div class="swiper mySwiper">
-            <div class="swiper-wrapper" id="album-wrapper">
-            </div>
-            <div class="swiper-button-next"></div>
-            <div class="swiper-button-prev"></div>
-        </div>
-
-    </section>
-
-    <div class="scroll-controls">
-        <button class="scroll-btn up" onclick="scrollText(-200)">▲</button>
-        <button class="scroll-btn down" onclick="scrollText(200)">▼</button>
-    </div>
-</div>
-
-<div id="vinyl-modal" class="modal">
-    <div class="modal-content">
-        <span class="close-modal">&times;</span>
-        <div class="modal-body">
-            <div class="modal-video-container" id="modal-video"></div>
-            <div class="modal-info">
-                <h2 id="modal-title">Titolo Album</h2>
-                <h3 id="modal-artist">Artista</h3>
-                <p id="modal-description">Descrizione...</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<footer class="footer-minimal black-yellow">
-    <div class="footer-left">Sito creato da Antonino Daidone - Aprile 2026</div>
-    <div class="footer-center">
-        <div class="footer-icons">
-            <a href="https://www.facebook.com/..." target="_blank"><img src="img/ico/fb.ico" class="social-custom-icon"></a>
-            <a href="mailto:daidone.antonino.86@gmail.com"><img src="img/ico/email.ico" class="social-custom-icon"></a>
-            <a href="https://www.instagram.com/..." target="_blank"><img src="img/ico/ig.ico"
-                                                                         class="social-custom-icon"></a>
-        </div>
-    </div>
-    <div class="footer-right">Tutte le informazioni sono riservate ©</div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="js/search-handler.js"></script>
-<script src="js/script-vinile.js"></script>
-<script src="js/flip-memory.js"></script>
-<script src="js/scroll-handler.js"></script>
-<script src="js/quote-handler.js"></script>
-
+    <p><a href="v2/vinili.html">Vai al sito</a></p>
 </body>
 </html>

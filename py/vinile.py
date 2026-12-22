@@ -1,7 +1,13 @@
 import os
 import json
+import subprocess
+import sys
 import urllib.request
 import urllib.parse
+
+# Lavora sempre dalla cartella principale del sito, da dovunque venga lanciato
+SITO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(SITO)
 
 # ==========================================
 # IMPOSTAZIONI
@@ -9,6 +15,8 @@ import urllib.parse
 DOWNLOAD_COVERS = False      # Metti True se vuoi scaricare cover.jpg
 RECUPERA_TRACKLIST = True   # Metti True per avere le canzoni nel JSON
 INCLUDI_LINK_AUDIO = False   # Se False, non inserisce il campo "audio" nel JSON (il JS li cercherà al volo)
+SOVRASCRIVI_JSON = False     # Se False, gli info.json già esistenti NON vengono toccati
+                             # (così non perdi descrizioni e link audio scritti a mano)
 # ==========================================
 
 # Struttura: [Artista, Album, Anno, Genere, NomeCartella, Descrizione (opzionale), Video (opzionale)]
@@ -111,8 +119,13 @@ for v in vinili:
     folder_path = os.path.join("img", "vinile", nome_cartella)
     os.makedirs(folder_path, exist_ok=True)
 
+    info_path = os.path.join(folder_path, "info.json")
+    if os.path.exists(info_path) and not SOVRASCRIVI_JSON and not DOWNLOAD_COVERS:
+        print(f"⏭️ {album_nome.ljust(30)} | info.json già presente: lasciato com'è")
+        continue
+
     descrizione_disco = v[5] if (len(v) > 5 and v[5]) else "Questo disco fa parte della mia collezione personale."
-    percorso_video = v[6] if (len(v) > 6 and v[6]) else f"img/vinile/{nome_cartella}/video.mp4"
+    percorso_video = v[6] if (len(v) > 6 and v[6]) else ""
 
     dati_api = {"cover_url": None, "canzoni": []}
     if DOWNLOAD_COVERS or RECUPERA_TRACKLIST:
@@ -128,8 +141,9 @@ for v in vinili:
         "tracklist": dati_api["canzoni"]
     }
 
-    with open(os.path.join(folder_path, "info.json"), "w", encoding="utf-8") as f:
-        json.dump(json_data, f, indent=4, ensure_ascii=False)
+    if not os.path.exists(info_path) or SOVRASCRIVI_JSON:
+        with open(info_path, "w", encoding="utf-8") as f:
+            json.dump(json_data, f, indent=4, ensure_ascii=False)
 
     messaggio_cover = "⏸️ Saltato"
     if DOWNLOAD_COVERS and dati_api["cover_url"]:
@@ -148,3 +162,6 @@ for v in vinili:
     print(f"📦 {album_nome.ljust(30)} | {status_track} {status_audio} | Cover: {messaggio_cover}")
 
 print("\n✨ Procedura completata con successo!")
+
+# Aggiorna l'elenco unico usato dalla pagina (v2/dati/vinili/vinili.json)
+subprocess.run([sys.executable, os.path.join(SITO, "py", "indice-vinili.py")], check=False)

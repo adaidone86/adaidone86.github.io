@@ -1,5 +1,125 @@
 # antoninodaidone
 
+STRUTTURA DELLE CARTELLE
+  v2/          la versione attuale del sito (2.0.0): pagine, css/, js/, dati/   <- si lavora qui
+  v1/          la versione 1.0.0 com'era prima del rinnovo (archivio, da NON modificare)
+  img/         immagini e foto, COMUNI alle due versioni (non duplicate)
+  *.html       nella cartella principale: solo pagine che portano a v2/ (index.html, trekking.html, ...),
+               così l'indirizzo del sito e i vecchi link continuano a funzionare
+  versione/    note di rilascio, un file per versione
+  py/          script per foto e vinili;  firebase/  regole del database
+Nei dati (JSON e database) i percorsi delle immagini si scrivono dalla radice: "img/trekking/…".
+Le pagine di v2 li trasformano da sole in "../img/…" (Dati.url in v2/js/dati.js).
+----------------------------------------------------------------------------------------------------------------------------------
+
+STILE E PARTI COMUNI DELLA VERSIONE 2
+Tutte le pagine di v2 hanno lo stesso stile (restyling): barra in alto, testata con la moneta, sezioni, footer.
+- Barra in alto, testata della pagina, popup della citazione e footer sono scritti UNA volta in v2/js/layout.js.
+  Ogni pagina indica solo cosa cambia, con attributi sul <body>, e richiama layout.js subito dopo:
+    <body data-pagina="trekking"
+          data-etichetta="🍌 Il lato banana"
+          data-titolo="Trekking"
+          data-sottotitolo="Sentieri, vette e natura: il mio diario di cammino."
+          data-retro="../img/trekking/trekking.jpg"
+          data-retro-alt="Antonino in cammino">
+    <script src="js/layout.js"></script>
+  data-pagina    = index, lavoro, trekking, vinili, setteh, bacheca (accende la voce giusta del menu;
+                   con "index" non c'è la testata: la Home ha la sua apertura)
+  data-retro     = immagine su cui gira la moneta della testata (parte da quella della pagina precedente)
+  (le virgolette " dentro gli attributi vanno scritte &quot;)
+- Stile comune: v2/css/desktop/base.css (colori, caratteri, barra, testata, pulsanti, schede, footer, popup)
+  + un CSS per pagina: home.css, trekking.css (+ cinema-mode.css per la galleria), vinili.css,
+  progetti.css (Setteh e Bacheca). La pagina Lavoro usa solo base.css. Tutti esistono anche in v2/css/mobile/.
+- Classi utili già pronte in base.css: blocco / blocco stretto / bianco (sezioni), titolo-sezione,
+  testo (+ capolettera), due-colonne, griglia-2/3/4, scheda, riquadro-giallo, etichette, linea-tempo,
+  btn btn-serio / btn-banana / btn-chiaro, compare (compare in dissolvenza scorrendo).
+- Menu "Tempo libero": per aggiungere una pagina basta una riga in TEMPO_LIBERO in v2/js/layout.js.
+- Link social ed email: solo in v2/js/layout.js. Versione nel footer: v2/js/versione.js.
+- Popup: Modal.open(el) / Modal.close(el) (in layout.js): dissolvenza, Esc, clic sullo sfondo.
+- Home: testi in v2/index.html, comportamento in v2/js/home.js (moneta, numeri e citazioni dai dati).
+- Sul telefono il menu diventa il pulsante ☰ (prima versione del telefono, da rifinire).
+----------------------------------------------------------------------------------------------------------------------------------
+
+VERSIONI
+Ogni volta che le modifiche vanno in produzione si cambia versione:
+  1. in v2/js/versione.js aumentare VERSIONE_SITO (è il numero mostrato nel footer)
+  2. creare il file versione/<numero> (es. versione/2.0.1, senza estensione)
+     con dentro tutte le modifiche applicate in quel rilascio
+versione/1.0.0 = il sito com'era online prima del rinnovo; versione/2.0.0 = il sito rifatto.
+
+Le due versioni sono DUE SITI SEPARATI che raccontano le stesse cose in modo diverso:
+- v2/ (attuale, creata a dicembre 2026): ci si arriva da adaidone86.github.io/
+- v1/ (aprile 2026 - dicembre 2026, archivio da NON modificare): solo dall'indirizzo adaidone86.github.io/v1/
+- nessuna delle due ha link verso l'altra (niente interruttore): chi è in una non vede l'altra
+- in comune hanno solo le immagini della cartella img/ (../img/): per questo nella galleria della v1
+  le foto sono le .webp nuove, perché le .jpg originali non sono più nel sito
+- la v1 ha il suo CV (v1/dati/lavoro/CV.pdf) e i suoi dati (v1/dati/)
+- uniche modifiche fatte alla copia v1: percorsi delle immagini, foto .webp, data di dismissione
+  nel footer ("Aprile 2026 - Dicembre 2026") e noindex per i motori di ricerca
+----------------------------------------------------------------------------------------------------------------------------------
+
+FIREBASE: VINILI, TREKKING E CITAZIONI DAL DATABASE
+Con Firebase collegato, vinili, trekking e citazioni si aggiungono e modificano dalla pagina
+v2/admin.html (anche dal telefono): appena salvi, il sito li mostra, senza commit.
+Senza Firebase (v2/js/firebase-config.js con null) il sito usa i file JSON in v2/dati/, come prima.
+
+Messa in funzione (una volta sola):
+  1. console.firebase.google.com -> Crea un progetto (Analytics e Gemini si possono disattivare)
+  2. Icona </> (Web) -> registra l'app (senza Firebase Hosting) -> copia il blocco firebaseConfig
+     e incollalo in v2/js/firebase-config.js al posto di  window.FIREBASE_CONFIG = null;
+  3. Build -> Realtime Database -> Crea database -> posizione Belgio (europe-west1) -> modalità bloccata
+  4. Realtime Database -> Regole: incolla il contenuto di firebase/database.rules.json -> Pubblica
+  5. Build -> Authentication -> Inizia -> attiva Email/Password -> scheda Users -> Aggiungi utente (il tuo)
+     e copia il suo "UID utente"
+  6. Realtime Database -> Dati: aggiungi il nodo  admins  con dentro  <il tuo UID> = true
+     (solo chi è in admins può scrivere; tutti possono leggere vinili, trekking e citazioni)
+  7. Apri v2/admin.html (oppure admin.html, che porta lì), accedi, scheda "Importa / Backup": importa vinili, trekking e citazioni
+     (copia nel database i dati attuali dei file JSON)
+
+Da sapere:
+- Le foto dei trekking restano file del sito (cartella + py/rinomina.py + py/ottimizza-foto.py + commit):
+  dalla pagina admin si indicano solo cartella e numero di foto.
+- Per i vinili la copertina è un indirizzo: "Compila da iTunes" la trova da solo
+  (insieme ad anno, genere e tracklist); in alternativa img/vinile/<cartella>/cover.jpg.
+- Nel database "km/dislivello" si chiama "km_dislivello" (Firebase non accetta la / nei nomi): il sito legge entrambi.
+- Dopo l'importazione i file v2/dati/*.json restano come riserva, ma non vengono più aggiornati:
+  per una copia aggiornata usa "Scarica backup" nella pagina admin.
+- Se le regole vengono cambiate nella console, ricopiale in firebase/database.rules.json.
+----------------------------------------------------------------------------------------------------------------------------------
+
+CSS: DESKTOP E TELEFONO SEPARATI
+Ogni foglio di stile esiste in due versioni con lo stesso nome:
+  v2/css/desktop/<file>.css   usato solo sopra i 768px di larghezza
+  v2/css/mobile/<file>.css    usato solo fino a 768px
+Le pagine li richiamano in coppia, e il browser applica solo quello della larghezza giusta:
+  <link rel="stylesheet" href="css/desktop/header.css" media="not all and (max-width: 768px)">
+  <link rel="stylesheet" href="css/mobile/header.css"  media="(max-width: 768px)">
+- Una modifica in v2/css/desktop/ non cambia il telefono, e viceversa.
+- Un CSS nuovo va creato in tutte e due le cartelle e richiamato con la coppia di link.
+- Nei file desktop restano le regole per finestre "strette ma non telefono" (es. max-width 900px o 1100px).
+----------------------------------------------------------------------------------------------------------------------------------
+
+FOTO DEI TREKKING (ottimizzate)
+Nel sito NON ci sono più le foto originali: ci sono
+  <cartella_foto>/N.webp       foto grande (lato lungo 1600 px)
+  <cartella_foto>/mini/N.webp  miniatura della striscia (320 px)
+Gli originali sono in C:\Users\adaid\git\PERSONALE\SITO\foto-originali\trekking (fuori dal sito, non su git).
+Per un nuovo trekking:
+  1. copia le foto in img/trekking/<nuova-cartella>
+  2. python py/rinomina.py img/trekking/<nuova-cartella>     (diventano 1.jpg, 2.jpg, ...)
+  3. python py/ottimizza-foto.py                              (crea webp + miniature, sposta gli originali nel backup)
+  4. nel JSON: "cartella_foto": "img/trekking/<nuova-cartella>", "numero_foto": quante sono
+Serve Pillow:  pip install pillow
+----------------------------------------------------------------------------------------------------------------------------------
+
+VINILI
+La pagina legge un solo file: v2/dati/vinili/vinili.json (non chiede più nulla alle API di GitHub).
+Dopo aver aggiunto o modificato un vinile (img/vinile/<cartella>/info.json + cover.jpg):
+  python py/indice-vinili.py
+py/vinile.py ora NON sovrascrive gli info.json esistenti (SOVRASCRIVI_JSON = False) e alla fine
+rigenera da solo vinili.json.
+----------------------------------------------------------------------------------------------------------------------------------
+
 PAGINA TREKKING
 Di seguito le icone da poter usare per la pagina trekking:
 # ---------------------------------------------------------#
@@ -26,7 +146,7 @@ Se Trekking giornaliero:
 "titolo": "Mare, trekking e nuove amicizie",
 "luogo": "Scarlino",
 "data": "25/04/2026",
-"km_dislivello": "11km / 350m",
+"km/dislivello": "11km / 350m",
 "descrizione_breve": "Anello da Scarlino a Cala Violina: profumi di macchia mediterranea, mare blu e sabbia finissima",
 "descrizione": "...",
 "icona": "fa-map-location-dot",

@@ -2,141 +2,16 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Life: Antonino Daidone</title>
+    <!-- Il sito sta in v2/ (versione attuale) e v1/ (versione 1.0.0).
+         Questa pagina porta solo alla versione attuale, così gli indirizzi vecchi continuano a funzionare. -->
+    <title>Antonino Daidone</title>
     <link rel="icon" type="image/png" href="img/ico/banana.png">
-
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/footer.css">
-    <link rel="stylesheet" href="css/body.css">
-    <link rel="stylesheet" href="css/style-art.css">
-    <link rel="stylesheet" href="css/index-animation.css">
-    <link rel="stylesheet" href="css/scroll-controls.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="canonical" href="v2/index.html">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=v2/index.html">
+    <script>location.replace("v2/index.html" + location.search + location.hash);</script>
 </head>
 <body>
-
-<div id="quote-overlay" class="quote-overlay">
-    <div class="quote-content">
-        <span class="close-quote" title="Chiudi">&times;</span>
-        <p id="quote-text"></p>
-        <strong id="quote-author"></strong>
-    </div>
-</div>
-
-<div class="top-wrapper">
-    <header class="main-header">
-        <div class="profile-img-container">
-            <img src="img/personali/foto-profilo.png" alt="Foto di Antonino Daidone" class="profile-img">
-        </div>
-
-        <div class="header-text">
-            <h1>
-                Ciao, sono Antonino!!<br>
-                <span class="spostato-1">&nbsp;&nbsp;&nbsp;o Tonino!!</span><br>
-                <span class="spostato-2">o Nino!!</span>
-            </h1>
-            <p>Benvenuti nel mio spazio digitale</p>
-        </div>
-    </header>
-
-    <nav class="hobby-nav">
-        <div class="quote-trigger-wrapper">
-            <button id="btn-random-quote" title="Clicca per una perla di saggezza">
-                <i class="fa-solid fa-lightbulb"></i> Ispirazione?
-            </button>
-        </div>
-
-        <ul>
-            <li><a class="hobby-link disabled">Home 🏠</a></li>
-            <li><a href="lavoro.html" class="hobby-link">Lavoro 🏢</a></li>
-            <li><a href="trekking.html" class="hobby-link">Trekking 🥾</a></li>
-            <li><a href="vinili.html" class="hobby-link">Vinili 💿</a></li>
-            <li><a href="setteh.html" class="hobby-link">Gioco del Setteh 7️⃣</a></li>
-        </ul>
-    </nav>
-</div>
-
-<div class="page-container">
-    <section class="art-section bg-home img-left" id="scroll-target">
-        <h2>Tutto gira attorno ad una banana</h2>
-        <p>
-            Se ti stai chiedendo perché c’è una banana in questo spazio digitale, beh, non è un
-            errore grafico e non sono un distributore di ortofrutta: è semplicemente la storia della mia vita.
-        </p>
-        <hr style="width: 50%; border: 1px solid #ffdb58; margin: 20px auto;">
-        <p>
-            Tutto è iniziato quasi per sbaglio, come nascono le cose migliori. La banana è sempre stata lì, una compagna
-            di viaggio silenziosa che ho usato per anni come miccia per l'ironia. È stata la protagonista di
-            gruppi WhatsApp dai nomi improbabili, il tormentone di mille chat e la colonna portante di quelle battute
-            stupide fatte con l'unico scopo di strappare un sorriso agli altri e, ammettiamolo, per ridere di gusto io
-            stesso.
-        </p>
-        <hr style="width: 50%; border: 1px solid #ffdb58; margin: 20px auto;">
-        <p>
-            Con il tempo, questa "ossessione goliardica" ha invaso anche la mia sfera professionale. Ho ufficialmente
-            istituito la "Pausa Banana": una vera e propria rivoluzione culturale nata per scardinare la dittatura della
-            pausa caffè. Un momento di ricarica diverso, più colorato e decisamente più divertente.
-        </p>
-        <hr style="width: 50%; border: 1px solid #ffdb58; margin: 20px auto;">
-        <p>
-            Ma la cosa affascinante è ciò che è successo dopo. Quello che era nato come uno scherzo, piano piano, ha
-            iniziato a cambiare forma. Oggi la banana per me non è più solo una battuta pronta: è diventata un simbolo
-            del mio percorso. Rappresenta il mio modo di affrontare la vita e il lavoro: con energia, un pizzico di
-            follia e la convinzione che non bisogna mai prendersi troppo sul serio per fare grandi cose.
-        </p>
-        <hr style="width: 50%; border: 1px solid #ffdb58; margin: 20px auto;">
-        <p class="last-paragraph">
-            È il mio marchio di fabbrica, il segno che descrive la mia evoluzione: un percorso che non dimentica mai da
-            dove è partito (una risata tra amici) ma che guarda avanti con una personalità unica ...
-        </p>
-    </section>
-
-    <div class="scroll-controls">
-        <button class="scroll-btn up" onclick="scrollText(-200)">▲</button>
-        <button class="scroll-btn down" onclick="scrollText(200)">▼</button>
-    </div>
-</div>
-
-<footer class="footer-minimal black-yellow">
-    <div class="footer-left">
-        Sito creato da Antonino Daidone - Aprile 2026
-    </div>
-
-    <div class="footer-center">
-        <div class="footer-icons">
-            <div class="icon-container">
-                <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61556644940973&locale=it_IT"
-                   target="_blank" class="icon-link" title="Profilo Facebook">
-                    <img src="img/ico/fb.ico" alt="Facebook" class="social-custom-icon">
-                </a>
-            </div>
-
-            <div class="icon-container">
-                <a href="mailto:daidone.antonino.86@gmail.com" class="icon-link email-icon" title="Invia un'email">
-                    <img src="img/ico/email.ico" alt="Email" class="social-custom-icon">
-                    <span class="tooltip">daidone.antonino.86@gmail.com</span>
-                </a>
-            </div>
-
-            <div class="icon-container">
-                <a href="https://www.instagram.com/daidone_antonino/" target="_blank" class="icon-link"
-                   title="Profilo Instagram">
-                    <img src="img/ico/ig.ico" alt="Instagram" class="social-custom-icon">
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="footer-right">
-        Tutte le informazioni sono riservate ©
-    </div>
-</footer>
-
-<script src="js/flip-memory.js"></script>
-<script src="js/scroll-handler.js"></script>
-<script src="js/index-animation.js"></script>
-<script src="js/quote-handler.js"></script>
-
+    <p><a href="v2/index.html">Vai al sito</a></p>
 </body>
 </html>
