@@ -1,0 +1,214 @@
+/* VERSIONE TELEFONO (schermi fino a 768px): caricata solo lì.
+   Le modifiche qui NON toccano il desktop (css/desktop/admin.css). */
+
+/* ============================================================
+   ADMIN.CSS - Pagina di gestione (admin.html)
+   ============================================================ */
+:root {
+    --giallo: #ffdb58;
+    --nero: #1a1a1a;
+    --grigio: #f4f4f4;
+    --bordo: #ddd;
+    --rosso: #c0392b;
+    --verde: #27ae60;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--grigio);
+    color: #333;
+}
+
+.admin-top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 24px;
+    background: var(--nero);
+    border-bottom: 4px solid var(--giallo);
+    color: #fff;
+}
+
+.admin-logo {
+    color: var(--giallo);
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+.admin-utente { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; }
+.admin-utente[hidden] { display: none; }
+
+.admin-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.riquadro {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+h1, h2 { margin: 0 0 12px 0; color: var(--nero); }
+h2 { font-size: 1.2rem; }
+
+.nota { color: #777; font-size: 0.85rem; margin: 6px 0; }
+code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+
+/* --- Avvisi ed esiti --- */
+.avviso {
+    background: #fff8dc;
+    border-left: 6px solid var(--giallo);
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.esito { margin: 12px 0 0 0; font-weight: 600; }
+.esito.ok { color: var(--verde); }
+.esito.errore, .errore { color: var(--rosso); }
+
+/* --- Login --- */
+.login { max-width: 380px; margin: 40px auto; }
+.login form { display: flex; flex-direction: column; gap: 12px; }
+.login label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+
+/* --- Bottoni --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 2px solid var(--nero);
+    background: #fff;
+    color: var(--nero);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn:hover { background: var(--giallo); }
+.btn:disabled { opacity: 0.5; cursor: wait; }
+.btn-primario { background: var(--nero); color: var(--giallo); }
+.btn-primario:hover { background: var(--giallo); color: var(--nero); }
+.btn-pericolo { border-color: var(--rosso); color: var(--rosso); }
+.btn-pericolo:hover { background: var(--rosso); color: #fff; }
+.btn-piccolo { padding: 5px 10px; font-size: 0.8rem; }
+.btn[hidden] { display: none; }
+
+/* --- Schede --- */
+.schede { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.scheda {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    background: #e2e2e2;
+    font-weight: 700;
+    cursor: pointer;
+}
+.scheda.attiva { background: var(--giallo); }
+
+/* --- Elenco + modulo --- */
+.area {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+.area[hidden] { display: none; }
+#area-importa { display: block; }
+#area-importa[hidden] { display: none; }
+
+.elenco { position: sticky; top: 80px; max-height: calc(100vh - 110px); display: flex; flex-direction: column; }
+.elenco-testa { display: flex; gap: 8px; }
+.elenco-testa input { flex: 1; }
+#elenco-voci { list-style: none; margin: 8px 0 0 0; padding: 0; overflow-y: auto; }
+
+.voce {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-left: 4px solid transparent;
+    padding: 9px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-radius: 6px;
+}
+.voce:hover { background: #fafafa; border-left-color: #eee; }
+.voce.attiva { background: #fff8dc; border-left-color: var(--giallo); }
+.voce small { color: #888; }
+
+/* --- Campi --- */
+input, select, textarea {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid var(--bordo);
+    border-radius: 6px;
+    background: #fff;
+    width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--giallo); border-color: var(--nero); }
+textarea { resize: vertical; }
+
+.campo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.campo > span { font-size: 0.8rem; font-weight: 700; color: #555; }
+.campo.con-icona { position: relative; }
+.campo.con-icona i { position: absolute; right: 12px; bottom: 11px; font-size: 1.2rem; }
+
+.griglia { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
+.griglia .largo { grid-column: 1 / -1; }
+.griglia[hidden], fieldset[hidden] { display: none; }
+
+.griglia-cover { grid-template-columns: 1fr 120px; align-items: end; }
+.anteprima { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; border: 2px solid var(--nero); margin-bottom: 12px; }
+.anteprima[hidden] { display: none; }
+
+.riga-itunes { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+
+fieldset { border: 1px solid var(--bordo); border-radius: 8px; padding: 12px; margin: 0 0 12px 0; }
+legend { font-weight: 700; padding: 0 6px; }
+
+.tracce-testa, .traccia {
+    display: grid;
+    grid-template-columns: 60px 60px 60px 1fr 32px;
+    gap: 6px;
+    align-items: center;
+}
+.tracce-testa { font-size: 0.75rem; color: #888; font-weight: 700; margin-bottom: 4px; }
+.traccia { margin-bottom: 6px; }
+.btn-x { border: none; background: none; color: var(--rosso); font-size: 1rem; cursor: pointer; }
+
+.tappa { border-top: 1px dashed var(--bordo); padding-top: 12px; margin-bottom: 12px; }
+.tappa:first-child { border-top: none; padding-top: 0; }
+
+.azioni { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+
+/* --- Telefono: tutto in una colonna --- */
+.admin-top { padding: 10px 14px; }
+.admin-main { padding: 14px; }
+.riquadro { padding: 14px; }
+.area { grid-template-columns: 1fr; }
+.elenco { position: static; max-height: 45vh; }
+.griglia { grid-template-columns: 1fr; }
+.griglia-cover { grid-template-columns: 1fr 90px; }
+.anteprima { width: 90px; height: 90px; }
+.schede { flex-wrap: nowrap; overflow-x: auto; }
+.scheda { white-space: nowrap; }
+.tracce-testa, .traccia { grid-template-columns: 44px 44px 44px 1fr 28px; }
+input, select, textarea { font-size: 16px; } /* evita lo zoom automatico su iPhone */
+.azioni .btn { flex: 1; justify-content: center; }

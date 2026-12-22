@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gioco del Setteh — Antonino Daidone</title>
+    <meta name="description" content="Il Gioco del Setteh: un gioco di carte collezionabili nato tra fratelli, dove tutto ruota attorno al numero 7. Demo in arrivo.">
+    <link rel="icon" type="image/png" href="../img/ico/banana.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Ogni CSS ha due versioni: desktop (oltre 768px) e telefono (fino a 768px). Il browser usa solo quella giusta. -->
+    <link rel="stylesheet" href="css/desktop/base.css" media="not all and (max-width: 768px)">
+    <link rel="stylesheet" href="css/mobile/base.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="css/desktop/progetti.css" media="not all and (max-width: 768px)">
+    <link rel="stylesheet" href="css/mobile/progetti.css" media="(max-width: 768px)">
+</head>
+<body data-pagina="setteh"
+      data-etichetta="🍌 Il lato banana"
+      data-titolo="Gioco del Setteh"
+      data-sottotitolo="Il Sacro Sette: una produzione &quot;Daidone’s Brother&quot;."
+      data-retro="../img/setteh/setteh.png"
+      data-retro-alt="Gioco del Setteh">
+<script src="js/layout.js"></script>
+
+<main>
+    <section class="blocco">
+        <div class="contenitore due-colonne">
+            <div class="testo capolettera compare">
+                <p>
+                    Cosa succede quando una "cazzata" fraterna sfugge di mano? Nasce il <strong>Gioco del Setteh</strong>.
+                </p>
+                <p>
+                    Quella che era iniziata come un'idea strampalata di mio fratello, l'elevazione del
+                    <strong>Sette</strong> a numero sacro, è diventata il cuore di un progetto ambizioso firmato
+                    <strong>Daidone's Brother</strong>. Abbiamo preso questa ossessione numerologica e l'abbiamo
+                    trasformata in un gioco di carte collezionabili che attraversa il tempo: dalle antiche civiltà ai
+                    paradossi del mondo moderno, tutto ruota attorno al potere del Sette.
+                </p>
+                <p>
+                    Progettare questo universo non è solo una sfida creativa, ma un vero esercizio di bilanciamento
+                    matematico (e di pazienza tra fratelli). Siamo nel pieno dello sviluppo della versione demo:
+                    l'obiettivo è rendere le meccaniche fluide, divertenti e comprensibili a chiunque, non solo ai
+                    fanatici dei calcoli.
+                </p>
+            </div>
+            <div class="sette-grande compare" aria-hidden="true">7</div>
+        </div>
+    </section>
+
+    <section class="blocco bianco">
+        <div class="contenitore due-colonne">
+            <div class="compare">
+                <div class="titolo-sezione"><span class="numero">7</span><h2>Vuoi aiutarci?</h2></div>
+                <p class="testo">
+                    Presto sarà disponibile, su richiesta, un file di test per provare il gioco in anteprima.
+                    Cerchiamo pionieri disposti a metterlo alla prova. Restate sintonizzati: il sacro numero sta arrivando.
+                </p>
+                <div class="pulsanti">
+                    <a href="mailto:daidone.antonino.86@gmail.com?subject=Richiesta%20Demo%20Setteh" class="btn btn-banana"><i class="fa-solid fa-envelope"></i> Richiedi la demo</a>
+                </div>
+            </div>
+            <ol class="passi compare">
+                <li><div><strong>Provalo</strong><br><span class="nota">Gioca con la demo e prendi confidenza con le carte.</span></div></li>
+                <li><div><strong>Mettilo alla prova</strong><br><span class="nota">Scova combinazioni troppo forti e bug strategici.</span></div></li>
+                <li><div><strong>Raccontacelo</strong><br><span class="nota">Ogni impressione ci aiuta a renderlo chiaro per tutti.</span></div></li>
+            </ol>
+        </div>
+    </section>
+</main>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/dati.js"></script>
+<script src="js/versione.js"></script>
+<script src="js/quote-handler.js"></script>
+</body>
+</html>

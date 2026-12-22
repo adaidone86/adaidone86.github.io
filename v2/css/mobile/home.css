@@ -1,0 +1,87 @@
+/* VERSIONE TELEFONO (schermi fino a 768px): caricata solo lì.
+   Le modifiche qui NON toccano il desktop (css/desktop/home.css). */
+
+/* ============================================================
+   HOME.CSS - Solo le parti della Home (barra, footer, pulsanti, linea del tempo,
+   etichette… sono in base.css): apertura con la moneta, Chi sono, numeri,
+   lato serio, lato banana, ispirazione e contatti.
+   ============================================================ */
+
+/* ---------- Apertura ---------- */
+.apertura { padding: 90px 0 70px; }
+.apertura .contenitore { display: grid; grid-template-columns: 1.25fr 1fr; gap: 60px; align-items: center; }
+.apertura h1 { font-size: clamp(2.6rem, 5vw, 4.2rem); margin: 18px 0 6px; letter-spacing: -0.02em; }
+.soprannomi { font-family: var(--font-titoli); color: var(--giallo-scuro); font-weight: 600; font-size: 1.15rem; }
+.apertura .frase { margin: 22px 0 32px; max-width: 34ch; }
+
+/* La moneta della Home: fronte serio, retro banana. Passando sui pulsanti gira. */
+.moneta-area { display: grid; place-items: center; position: relative; }
+.moneta-area::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--giallo) 0%, rgba(255,219,88,0) 70%); opacity: 0.55; }
+.moneta { width: 340px; height: 340px; perspective: 1200px; position: relative; cursor: pointer; }
+.moneta-dentro { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+.moneta.retro .moneta-dentro { transform: rotateY(180deg); }
+.moneta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 8px solid var(--giallo); box-shadow: 0 25px 50px rgba(0,0,0,0.18); backface-visibility: hidden; }
+.moneta img.dietro { transform: rotateY(180deg); }
+.moneta-nota { margin-top: 18px; font-size: 0.85rem; color: var(--grigio); position: relative; }
+
+/* ---------- Chi sono ---------- */
+.chi-sono { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: start; }
+.numeri { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.numero-box { background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 20px; }
+.numero-box strong { display: block; font-family: var(--font-titoli); font-size: 2.1rem; color: var(--inchiostro); line-height: 1; }
+.numero-box span { font-size: 0.9rem; color: var(--grigio); }
+.numero-box.giallo { background: var(--giallo); border-color: var(--giallo); }
+.numero-box.giallo span { color: #5c4600; }
+.banana-box { margin-top: 14px; background: var(--inchiostro); color: #eee; border-radius: var(--raggio); padding: 22px; display: grid; grid-template-columns: 70px 1fr; gap: 16px; align-items: center; }
+.banana-box img { width: 70px; height: 70px; filter: invert(1); opacity: 0.9; }
+.banana-box h3 { color: var(--giallo); font-size: 1.1rem; margin-bottom: 4px; }
+.banana-box p { margin: 0; font-size: 0.92rem; line-height: 1.5; }
+
+/* ---------- Lato serio ---------- */
+.competenze h3 { font-size: 1.05rem; margin-bottom: 12px; }
+
+/* ---------- Lato banana: card degli hobby ---------- */
+.hobby {
+    background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); overflow: hidden;
+    text-decoration: none; display: flex; flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.hobby:hover { transform: translateY(-6px); box-shadow: var(--ombra); }
+.hobby-foto { aspect-ratio: 4 / 3; overflow: hidden; background: var(--giallo-chiaro); }
+.hobby-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.hobby:hover .hobby-foto img { transform: scale(1.05); }
+.hobby-foto.icona { display: grid; place-items: center; }
+.hobby-foto.icona img { width: 55%; height: auto; object-fit: contain; border-radius: 22px; }
+.hobby-testo { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.hobby h3 { font-size: 1.25rem; margin-bottom: 6px; }
+.hobby p { margin: 0 0 14px; font-size: 0.92rem; color: var(--grigio); line-height: 1.5; flex: 1; }
+.hobby .dato { font-size: 0.82rem; font-weight: 600; color: var(--marrone); background: var(--giallo-chiaro); padding: 4px 10px; border-radius: 999px; align-self: flex-start; }
+
+/* ---------- Ispirazione ---------- */
+.ispirazione { background: var(--inchiostro); color: #fff; text-align: center; }
+.ispirazione blockquote { margin: 0 auto; max-width: 30ch; font-family: var(--font-titoli); font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.3; }
+.ispirazione blockquote::before { content: "“"; display: block; color: var(--giallo); font-size: 4rem; line-height: 0.6; }
+.ispirazione cite { display: block; margin-top: 18px; color: var(--giallo); font-style: normal; font-weight: 600; }
+.ispirazione button { margin-top: 26px; background: none; border: 1px solid #555; color: #ccc; padding: 8px 18px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.9rem; }
+.ispirazione button:hover { border-color: var(--giallo); color: var(--giallo); }
+
+/* ---------- Contatti ---------- */
+.contatti .contenitore { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; }
+.contatti h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.canali { display: grid; gap: 12px; }
+.canale { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--bianco); border: 1px solid var(--linea); border-radius: 14px; text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
+.canale:hover { border-color: var(--giallo-scuro); transform: translateX(4px); }
+.canale i { width: 38px; height: 38px; border-radius: 50%; background: var(--giallo-chiaro); display: grid; place-items: center; color: var(--inchiostro); }
+.canale small { display: block; color: var(--grigio); }
+
+/* ---------- Telefono (prima versione, da rifinire) ---------- */
+.apertura { padding: 36px 0 28px; }
+.apertura .contenitore { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+.apertura .moneta-area { order: -1; }
+.moneta { width: 210px; height: 210px; }
+.moneta-area::before { width: 270px; height: 270px; }
+.apertura .frase { margin-left: auto; margin-right: auto; font-size: 1.1rem; }
+.apertura .pulsanti { justify-content: center; }
+.chi-sono, .contatti .contenitore { grid-template-columns: 1fr; gap: 28px; }
+.hobby-testo { padding: 14px; }
+.hobby p { display: none; }

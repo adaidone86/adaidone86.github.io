@@ -1,0 +1,51 @@
+/* VERSIONE TELEFONO (schermi fino a 768px): caricata solo lì.
+   Le modifiche qui NON toccano il desktop (css/desktop/progetti.css). */
+
+/* ============================================================
+   PROGETTI.CSS - Pagine Gioco del Setteh e Bacheca:
+   funzioni in schede, galleria di schermate, blocco "sette".
+   ============================================================ */
+
+/* Schede delle funzioni (Bacheca) */
+.funzioni .scheda h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badge-arrivo {
+    display: inline-block; padding: 2px 9px; border-radius: 999px;
+    background: var(--inchiostro); color: var(--giallo);
+    font-family: var(--font-testo); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+/* Schermate del telefono (Bacheca) */
+.schermate { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.schermate figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.schermate img {
+    width: 100%; height: auto; border-radius: 22px;
+    border: 5px solid var(--inchiostro); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease;
+}
+.schermate figure:hover img { transform: translateY(-6px); }
+.schermate figcaption { margin-top: 10px; font-size: 0.88rem; color: var(--grigio); text-align: center; }
+
+/* Tecnologie (Bacheca) */
+.tecnologie { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tecnologie li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+.tecnologie i { width: 40px; height: 40px; border-radius: 50%; background: var(--giallo-chiaro); display: grid; place-items: center; color: var(--inchiostro); }
+
+/* Il sette (Setteh) */
+.sette-grande {
+    display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 28px;
+    background: var(--inchiostro); color: var(--giallo);
+    font-family: var(--font-titoli); font-weight: 800; font-size: 9rem; line-height: 1;
+    box-shadow: var(--ombra);
+}
+.passi { counter-reset: passo; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.passi li { counter-increment: passo; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+.passi li::before {
+    content: counter(passo); width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--giallo); color: var(--inchiostro);
+    font-family: var(--font-titoli); font-weight: 800;
+}
+.passi strong { color: var(--inchiostro); }
+
+/* ---------- Telefono (prima versione, da rifinire) ---------- */
+.schermate { grid-template-columns: 1fr 1fr; gap: 14px; }
+.sette-grande { font-size: 6rem; max-width: 220px; justify-self: center; width: 100%; }

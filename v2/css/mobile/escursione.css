@@ -1,0 +1,158 @@
+/* VERSIONE TELEFONO (schermi fino a 768px): caricata solo lì.
+   Le modifiche qui NON toccano il desktop (css/desktop/escursione.css). */
+
+/* ============================================================
+   ESCURSIONE.CSS - La pagina di una singola uscita (escursione.html):
+   testata, percorso con polaroid collegate da una traccia, foto grande.
+   ============================================================ */
+
+/* ---------- Testata ---------- */
+.esc-testa {
+    padding: 34px 0 56px;
+    background:
+        radial-gradient(circle at 88% 22%, rgba(255, 219, 88, 0.38), rgba(255, 219, 88, 0) 40%),
+        var(--carta);
+    border-bottom: 1px solid var(--linea);
+}
+.indietro { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem; color: var(--grigio); margin-bottom: 22px; }
+.indietro:hover { color: var(--inchiostro); }
+.esc-testa-griglia { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+.esc-testa h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); letter-spacing: -0.02em; margin: 14px 0 14px; }
+.esc-dati { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.esc-dati li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--bianco); border: 1px solid var(--linea); font-size: 0.92rem; font-weight: 500; }
+.esc-dati i { color: var(--giallo-scuro); }
+.esc-guida { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--inchiostro); font-weight: 600; }
+.esc-guida img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 3px solid var(--giallo); background: var(--bianco); }
+.esc-guida small { display: block; font-size: 0.72rem; font-weight: 500; color: var(--grigio); text-transform: uppercase; letter-spacing: 0.05em; }
+a.esc-guida:hover span { text-decoration: underline; text-decoration-color: var(--giallo-scuro); }
+.esc-icona {
+    width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--giallo); border: 6px solid var(--bianco); box-shadow: var(--ombra);
+    font-size: 3.6rem; color: var(--inchiostro);
+}
+.esc-racconto { margin-top: 34px; }
+
+/* ---------- Il percorso ---------- */
+.percorso-sezione { padding: 30px 0 60px; overflow-x: clip; }
+.percorso { position: relative; max-width: 980px; margin: 0 auto; }
+.percorso-tappe { position: relative; z-index: 1; display: flex; flex-direction: column; padding: 10px 0 20px; }
+
+/* La traccia: sotto un sentiero giallo che mostra la strada, sopra la linea tratteggiata
+   che si "disegna" mentre scorri (mascherata dal tratto #traccia-rivela) */
+.traccia { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-events: none; }
+.traccia-ombra { stroke: rgba(255, 219, 88, 0.55); stroke-width: 16; stroke-linecap: round; }
+.traccia-linea { stroke: var(--inchiostro); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 13; }
+
+/* L'omino che cammina sulla traccia */
+.omino {
+    position: absolute; top: 0; left: 0; z-index: 3;
+    width: 48px; height: 48px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 1.5rem;
+    background: var(--giallo); border: 3px solid var(--inchiostro);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    pointer-events: none; will-change: transform;
+}
+
+/* Tutte le tappe compaiono in dissolvenza */
+.nodo { opacity: 0; transition: opacity 0.6s ease, transform 0.6s ease; }
+.nodo.visto { opacity: 1; }
+
+/* Partenza, arrivo e avvisi: etichette al centro della traccia */
+.punto { align-self: center; margin: 10px 0 40px; }
+.punto span {
+    display: inline-block; padding: 10px 20px; border-radius: 999px;
+    background: var(--inchiostro); color: var(--giallo);
+    font-family: var(--font-titoli); font-weight: 800; font-size: 1.05rem;
+    box-shadow: var(--ombra);
+}
+.punto.arrivo { margin: 40px 0 10px; }
+
+/* I giorni dei viaggi */
+.giorno { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 50px 0 40px; max-width: 600px; transform: translateY(20px); }
+.giorno.visto { transform: none; }
+.giorno-numero {
+    width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--giallo); border: 4px solid var(--inchiostro);
+    font-family: var(--font-titoli); font-weight: 800; font-size: 1.8rem; color: var(--inchiostro);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+.giorno-scheda { background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 20px 24px; box-shadow: var(--ombra); }
+.giorno-testo p { margin: 8px 0 0; font-size: 0.95rem; }
+
+/* Le polaroid */
+.polaroid {
+    width: 300px; margin: -30px 0 0; padding: 14px 14px 0;
+    background: var(--bianco); border-radius: 3px;
+    box-shadow: 0 12px 28px rgba(26, 26, 26, 0.18), 0 2px 4px rgba(26, 26, 26, 0.08);
+    transform: translateY(24px) rotate(var(--giro, 0deg));
+}
+.polaroid:first-child, .punto + .polaroid, .giorno + .polaroid { margin-top: 0; }
+.polaroid.visto { transform: rotate(var(--giro, 0deg)); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.25s ease; }
+.polaroid.destra { align-self: flex-end; margin-right: 6%; }
+.polaroid.sinistra { align-self: flex-start; margin-left: 6%; }
+.polaroid:hover { transform: rotate(0deg) scale(1.04); box-shadow: 0 20px 40px rgba(26, 26, 26, 0.25); z-index: 2; position: relative; }
+.pol-foto { display: block; width: 100%; padding: 0; border: none; cursor: zoom-in; background: #eee; aspect-ratio: 1 / 1; overflow: hidden; }
+.pol-foto img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.polaroid figcaption {
+    font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.45rem; color: #444;
+    text-align: center; padding: 8px 4px 12px; line-height: 1.1;
+}
+
+/* ---------- Arrivo e uscite vicine ---------- */
+.arrivo { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
+.arrivo h2 { font-size: 1.8rem; margin-bottom: 4px; }
+.arrivo .nota { margin: 0; }
+.vicine { display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap; }
+.vicina { display: flex; flex-direction: column; gap: 2px; max-width: 260px; padding: 12px 16px; border: 1px solid var(--linea); border-radius: 14px; background: var(--carta); text-decoration: none; transition: border-color 0.15s; }
+.vicina:hover { border-color: var(--giallo-scuro); }
+.vicina small { color: var(--grigio); font-size: 0.78rem; }
+.vicina strong { color: var(--inchiostro); font-size: 0.95rem; line-height: 1.25; }
+.vicine .btn { align-self: center; }
+
+/* ---------- Foto grande ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; background: rgba(26, 26, 26, 0.88); }
+.lightbox.is-visible { display: flex; }
+.lightbox { display: none; opacity: 0; transition: opacity 0.25s ease; }
+.lightbox.is-open { opacity: 1; }
+.lightbox-dentro { position: relative; display: flex; align-items: center; gap: 18px; max-width: 96vw; }
+.lb-polaroid { margin: 0; padding: 16px 16px 0; background: var(--bianco); border-radius: 3px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4); transform: rotate(-1deg) scale(0.97); transition: transform 0.25s ease; }
+.lightbox.is-open .lb-polaroid { transform: rotate(-1deg); }
+.lb-polaroid img { display: block; max-width: min(82vw, 1200px); max-height: 74vh; object-fit: contain; transition: opacity 0.25s ease; }
+.lb-polaroid img.in-arrivo { opacity: 0.35; }
+.lb-polaroid figcaption { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.7rem; color: #444; text-align: center; padding: 10px 0 14px; }
+.lb-nav, .lb-chiudi { border: none; cursor: pointer; display: grid; place-items: center; }
+.lb-nav { width: 52px; height: 52px; border-radius: 50%; background: var(--giallo); color: var(--inchiostro); font-size: 1.1rem; flex-shrink: 0; transition: transform 0.15s; }
+.lb-nav:hover { transform: scale(1.08); }
+.lb-chiudi { position: fixed; top: 16px; right: 22px; width: 46px; height: 46px; border-radius: 50%; background: var(--bianco); color: var(--inchiostro); font-size: 1.8rem; line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    .nodo { opacity: 1; transform: none; }
+    .polaroid { transform: rotate(var(--giro, 0deg)); }
+}
+
+/* ---------- Telefono (prima versione, da rifinire) ---------- */
+.esc-testa { padding: 20px 0 36px; }
+.esc-testa-griglia { grid-template-columns: 1fr auto; gap: 14px; }
+.esc-icona { width: 76px; height: 76px; font-size: 1.9rem; border-width: 4px; }
+.esc-testa h1 { font-size: 1.9rem; }
+.esc-dati li { font-size: 0.82rem; padding: 5px 11px; }
+.polaroid { width: 64%; margin-top: -16px; padding: 10px 10px 0; }
+.polaroid.destra { margin-right: 2%; }
+.polaroid.sinistra { margin-left: 2%; }
+.polaroid figcaption { font-size: 1.2rem; }
+.giorno { max-width: 100%; margin: 36px 0 28px; }
+.giorno-scheda { padding: 16px; }
+.omino { width: 40px; height: 40px; font-size: 1.2rem; }
+.arrivo { flex-direction: column; align-items: flex-start; }
+.vicina { max-width: none; flex: 1 1 100%; }
+.lightbox-dentro { flex-direction: column; gap: 14px; }
+.lb-polaroid { padding: 10px 10px 0; }
+.lb-polaroid img { max-width: 92vw; max-height: 64vh; }
+.lb-nav { position: fixed; bottom: 22px; }
+.lb-prev { left: 22px; }
+.lb-next { right: 22px; }
+
+/* Foto non ancora mostrate ("Altre N foto") e il loro pulsante sul percorso */
+.polaroid.in-attesa { display: none; }
+.altre { align-self: center; margin: 30px 0 34px; }
+.altre .btn { box-shadow: var(--ombra); }

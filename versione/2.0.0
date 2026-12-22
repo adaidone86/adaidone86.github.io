@@ -1,0 +1,159 @@
+🆕 Versione 2.0.0
+Il grande rinnovo: sito più leggero, più fluido e più facile da aggiornare
+
+✨ NOVITÀ
+
+   🏠 Nuova Home
+      • Una pagina che si scorre, con una barra in alto sempre visibile:
+        Chi sono, Lavoro, Tempo libero e Contattami
+      • In apertura la moneta con due facce: passando su "Il lato serio"
+        mostra la foto di lavoro, su "Il lato banana" quella del tempo libero
+      • "Chi sono": la presentazione, alcuni numeri e "Perché una banana?"
+      • "Il lato serio": esperienze, competenze e il CV da scaricare
+      • "Il lato banana": Trekking, Vinili, Gioco del Setteh e Bacheca
+      • L'ispirazione del giorno e i contatti, in fondo alla pagina
+      • Quando condividi il link del sito compare un'anteprima con foto e descrizione
+
+   🎨 Tutto il sito con lo stesso stile
+      • Ogni pagina ha la stessa barra in alto, una testata con titolo
+        e la moneta che gira, e lo stesso footer
+      • Lavoro: profilo, esperienze su una linea del tempo, competenze
+        e CV da scaricare
+      • Trekking: card più ordinate, ricerca e legenda sempre a portata di mano
+      • Ogni uscita ha la sua pagina: il racconto e poi le foto come polaroid,
+        collegate da un sentiero tratteggiato che si disegna mentre scorri,
+        con un omino 🥾 che lo percorre; nei viaggi ogni giorno è una tappa
+      • Cliccando una polaroid la foto si apre in grande (frecce, tasti ← →, swipe)
+      • In fondo alla pagina: l'uscita precedente e quella successiva
+      • Vinili: i dischi sono in una cesta di legno, uno dietro l'altro come
+        nei negozi; si sfogliano con la rotellina, trascinandoli o con le frecce,
+        e il cartellino accanto dice quale disco hai davanti
+      • Tirando su un disco dalla cesta lo guardi da vicino: lo giri col
+        mouse (o col dito) e vedi anche il retro della copertina. Se il retro
+        non c'è ancora, ne compare uno con titolo e tracklist divisa per lato.
+        Cliccandolo si passa al giradischi
+      • Tirando fuori un disco si gioca col giradischi, come dal vero:
+        clicchi la copertina e il disco esce a metà, lo tiri fuori col mouse
+        e lo tieni in primo piano, lo giri per scegliere lato A o lato B
+        (sull'etichetta compare la lettera), lo appoggi sul giradischi
+      • Il giradischi ha il suo pulsante di accensione ⏻: da acceso il
+        disco gira e la spia si illumina
+      • Spostando la puntina sul disco compaiono le canzoni; cliccandone una
+        la puntina scende sul solco giusto e parte l'anteprima, con le note ♪
+        che volano. Spegnendo, la musica si ferma
+      • Si può fare tutto al contrario: puntina a riposo, spegni, togli il
+        disco, rimettilo nella copertina e riponilo nella cesta.
+        Negli album doppi scegli anche quale disco tirare fuori
+      • "Salta" porta subito alle canzoni
+      • Gioco del Setteh e Bacheca: testi più leggibili, schede e schermate
+      • L'ispirazione si apre dalla lampadina 💡 nella barra
+      • La pagina scorre tutta intera, come un sito normale (niente più frecce ▲▼)
+      • Sul telefono il menu si apre dal pulsante ☰
+
+   📅 Pagina Bacheca
+      • Nuova pagina che racconta la Bacheca, l'app per organizzare
+        le uscite del gruppo: cosa si può fare, le schermate
+        e il pulsante "Apri la Bacheca"
+      • Nuova linguetta "Bacheca 📅" nel menu
+
+   🛠️ Pagina di gestione (admin.html)
+      • Da qui si aggiungono, modificano ed eliminano vinili, trekking
+        e citazioni, anche dal telefono, senza toccare i file del sito
+      • Accesso con email e password; può scrivere solo l'amministratore
+      • Vinili: "Compila da iTunes" trova copertina, anno, genere e tracklist
+      • Trekking: giornalieri e viaggi a tappe, con stato, guida e foto
+      • Importazione dei dati attuali e copia di sicurezza scaricabile
+      • Il sito legge i dati dal database Firebase; se non è collegato
+        o non risponde, usa i file del sito come prima
+
+   🕰️ Il sito di prima resta online, separato
+      • La versione 1 (aprile 2026 - dicembre 2026) si raggiunge solo
+        dal suo indirizzo, adaidone86.github.io/v1/
+      • Le due versioni sono siti indipendenti: nessuna rimanda all'altra
+
+   🔢 Versione del sito
+      • Nel footer compaiono la data di creazione (dicembre 2026)
+        e la versione del sito
+      • Nella cartella versione/ c'è un file per ogni versione
+        con le modifiche fatte
+
+   🖼️ Foto del trekking come polaroid
+      • Ogni foto è una polaroid con la sua didascalia scritta a mano
+      • Si vedono le prime foto di ogni uscita (o di ogni giorno del viaggio):
+        le altre compaiono con "Altre N foto"
+      • La foto grande si sfoglia con le frecce, i tasti ← → o lo swipe,
+        e la successiva viene preparata in anticipo
+      • Le foto mancanti vengono saltate invece di lasciare un buco
+
+   ✈️ Passaggio tra le pagine
+      • Cambiando pagina il contenuto sfuma morbidamente, mentre
+        intestazione e footer restano fermi (Chrome, Edge e Safari recenti)
+
+🚀 PIÙ VELOCE E PIÙ LEGGERO
+
+   📸 Foto del trekking
+      • Da 4,45 GB a circa 450 MB: ogni foto ha una versione
+        per lo schermo (1600 px) e una miniatura (320 px), in formato WebP
+      • La striscia delle miniature scarica solo quelle che si vedono
+      • Gli originali sono conservati fuori dal sito
+
+   💿 Vinili
+      • La collezione arriva da un unico file invece che da
+        decine di richieste: la pagina si apre subito
+      • Non dipende più dai limiti di GitHub (prima, dopo
+        tante visite, i dischi non comparivano)
+
+🎨 PIÙ FLUIDO
+
+   • Scorrimento del testo naturale, senza scatti né velocità doppia
+   • Le finestre (galleria, disco, citazione) si aprono e si chiudono
+     in dissolvenza; si chiudono anche con Esc o cliccando fuori
+   • Intro della Home più leggera (niente più scatti sul telefono)
+   • Le card del trekking non fanno più "saltare" la griglia
+     al passaggio del mouse: la descrizione si apre dentro la card
+   • La moneta della foto non sparisce più cambiando pagina
+     e non si sposta più: gira sempre nello stesso punto,
+     anche partendo dalla Home
+   • Animazioni alleggerite in tutto il sito
+   • Chi ha chiesto meno animazioni al telefono o al PC le ottiene
+
+📱 TELEFONO
+
+   • Il menu a linguette scorre col dito invece di uscire dallo schermo
+   • Il titolo "Ciao, sono Antonino!!" resta visibile accanto alla foto
+   • Il pulsante Ispirazione mostra solo la lampadina 💡
+
+🔧 CORREZIONI
+
+   • Pagina Vinili: la foto profilo non era visibile
+   • Pagina Vinili: i link di Facebook e Instagram nel footer non funzionavano
+   • Pagina Vinili: filtri per genere e ricerca ora funzionano insieme
+   • Pagina Vinili: un brano di Ozzy Osbourne non partiva
+   • Pagina Vinili: due anteprime audio potevano suonare insieme
+   • Pagina Vinili: la scheda di un disco a volte si riapriva da sola
+   • Pagina Vinili: la scheda del disco ora scorre sul telefono
+   • Trekking: la foto dell'organizzatore di Monte Cofano era rotta
+   • Trekking: le descrizioni lunghe ora sono divise in paragrafi
+   • Trekking: la galleria non mostra più una foto rotta
+     quando la prima manca
+   • Il titolo della scheda del browser della pagina Setteh diceva "Lavoro"
+   • La barra spaziatrice non bloccava più la scrittura nella ricerca
+   • La citazione ora si chiude anche con Esc
+   • Ctrl+S bloccato anche con il Bloc Maiusc attivo
+
+🛠️ DIETRO LE QUINTE
+
+   • Due cartelle: v2/ (sito attuale) e v1/ (sito 1.0.0); le immagini
+     stanno in img/, comune alle due. Gli indirizzi di prima
+     (es. /trekking.html) portano da soli alla versione 2
+   • Intestazione, menu e footer scritti una sola volta (v2/js/layout.js)
+     invece che copiati in ogni pagina
+   • Stili separati per desktop (v2/css/desktop/) e telefono (v2/css/mobile/):
+     una modifica a uno non tocca l'altro
+   • Nuovi script: py/ottimizza-foto.py (foto più leggere)
+     e py/indice-vinili.py (elenco unico dei vinili)
+   • py/rinomina.py: ordine giusto delle foto (IMG_2 prima di IMG_10),
+     estensioni uniformi, nessun file sovrascritto
+   • py/vinile.py: non cancella più descrizioni e link audio scritti a mano
+   • Tolti file non più usati (js/script.js, js/flip-memory.js)
+   • Istruzioni aggiornate nel README

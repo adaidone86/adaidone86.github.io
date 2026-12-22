@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le mie Escursioni - Antonino Daidone</title>
+    <link rel="icon" type="image/png" href="../img/ico/banana.png">
+
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/flip-animation.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/body.css">
+    <link rel="stylesheet" href="css/trekking.css">
+    <link rel="stylesheet" href="css/cinema-mode.css">
+    <link rel="stylesheet" href="css/trekking-legenda.css">
+    <link rel="stylesheet" href="css/scroll-controls.css">
+
+    <link rel="stylesheet" href="css/search-component.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div id="quote-overlay" class="quote-overlay">
+    <div class="quote-content">
+        <span class="close-quote" title="Chiudi">&times;</span>
+        <p id="quote-text"></p>
+        <strong id="quote-author"></strong>
+    </div>
+</div>
+
+<div class="top-wrapper">
+    <header class="main-header">
+        <div class="profile-flip-container">
+            <div class="profile-flip-card">
+                <img src="../img/personali/foto-profilo.png" alt="Foto Profilo" class="profile-img front">
+                <img src="../img/trekking/trekking.jpg" alt="Foto Trekking" class="profile-img back">
+            </div>
+        </div>
+        <div class="header-text">
+            <h1>
+                Ciao, sono Antonino!!<br>
+                <span class="spostato-1">&nbsp;&nbsp;&nbsp;o Tonino!!</span><br>
+                <span class="spostato-2">o Nino!!</span>
+            </h1>
+            <p>Sentieri, vette e natura: il mio diario di cammino</p>
+        </div>
+    </header>
+
+    <nav class="hobby-nav">
+        <div class="quote-trigger-wrapper">
+            <button id="btn-random-quote" title="Clicca per una perla di saggezza">
+                <i class="fa-solid fa-lightbulb"></i> Ispirazione?
+            </button>
+        </div>
+        <ul>
+            <li><a href="index.html" class="hobby-link">Home 🏠</a></li>
+            <li><a href="lavoro.html" class="hobby-link">Lavoro 🏢</a></li>
+            <li><a class="hobby-link disabled">Trekking 🥾</a></li>
+            <li><a href="vinili.html" class="hobby-link">Vinili 💿</a></li>
+            <li><a href="setteh.html" class="hobby-link">Gioco del Setteh 7️⃣</a></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="page-container">
+    <section class="art-section" id="scroll-target">
+
+        <h2>Esploratore di Connessioni</h2>
+
+        <div class="relative-container">
+            <p>
+                Mi definirei un esploratore di connessioni e di spazi. La mia vita è un equilibrio tra il silenzio dei
+                sentieri durante il trekking e l'energia esplosiva della boxe: mi piace muovermi, scoprire cosa c'è
+                dopo la prossima curva e superare i miei limiti. Sono una persona profondamente empatica e riflessiva,
+                ma non senza una buona dose di ironia.
+            </p>
+            <hr style="width: 50%; border: 1px solid #ffdb58; margin: 20px auto;">
+            <div class="descrizione-approfondita">
+                <p>
+                    In questa sezione ho raccolto tutte le mie esperienze. Ogni <strong>card</strong> che
+                    vedi qui sotto rappresenta un'avventura diversa, suddivisa principalmente in due tipologie:
+                </p>
+                <br>
+                <ul style="list-style: none; padding: 0; margin: 20px auto; text-align: left; max-width: fit-content;">
+                    <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 1.5rem;">🏔️</span>
+                        <span><strong>Trekking Giornalieri:</strong> Escursioni intense concentrate in un'unica giornata.</span>
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 1.5rem;">⛺</span>
+                        <span><strong>Viaggi Multitappa:</strong> Veri e propri cammini di più giorni, dove il sentiero diventa casa.</span>
+                    </li>
+                </ul>
+                <br>
+                <p>
+                    Per molti di questi trekking ho indicato l'<strong>associazione o la guida</strong> che ha
+                    organizzato l'uscita: cliccando sul loro nome verrai riportato al sito ufficiale. Non ricevo
+                    compensi per questo, lo faccio perché credo nel valore della condivisione e spero che qualcuno di
+                    voi decida di unirsi a questi splendidi gruppi per camminare insieme!
+                </p>
+                <p>
+                    Cliccando su ogni card potrai accedere alla <strong>galleria fotografica</strong> con gli scatti più
+                    belli. E se cerchi qualcosa di specifico, usa pure la <strong>barra di ricerca</strong> che trovi
+                    fluttuante sopra il footer: ti aiuterà a trovare sentieri, vette o luoghi in un istante.
+                </p>
+            </div>
+        </div>
+
+        <div class="legenda-container">
+            <div class="legenda-item">
+                <div class="legenda-icon-wrapper">
+                    <img src="../img/trekking/c.png" alt="C">
+                </div>
+                <div class="legenda-text">
+                    <strong>Completato</strong>
+                    <p>Foto e dettagli disponibili.</p>
+                </div>
+            </div>
+
+            <div class="legenda-item">
+                <div class="legenda-icon-wrapper pulse-legenda">
+                    <img src="../img/trekking/w.png" alt="W">
+                </div>
+                <div class="legenda-text">
+                    <strong>In lavorazione</strong>
+                    <p>Contenuti in arrivo...</p>
+                </div>
+            </div>
+
+            <div class="legenda-item">
+                <div class="legenda-icon-wrapper" style="border-color: #777;">
+                    <img src="../img/trekking/p.png" alt="P">
+                </div>
+                <div class="legenda-text">
+                    <strong>In programma</strong>
+                    <p>Prossime escursioni.</p>
+                </div>
+            </div>
+        </div>
+        <hr style="width: 50%; border: none; border-top: 2px solid #ffdb58; margin: 30px auto;">
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="trek-search" placeholder="Cerca un sentiero, una vetta o un luogo...">
+            </div>
+        </div>
+
+        <div class="trek-grid" id="trek-grid">
+            <p style="color: #333;">Caricamento sentieri...</p>
+        </div>
+
+    </section>
+
+    <div class="scroll-controls">
+        <button class="scroll-btn up" onclick="scrollText(-300)">▲</button>
+        <button class="scroll-btn down" onclick="scrollText(300)">▼</button>
+    </div>
+</div>
+
+<div id="foto-modal" class="modal-cinema">
+    <span class="close-cinema" id="close-modal-btn">&times;</span>
+
+    <div class="modal-cinema-content">
+        <div class="modal-top-layout">
+            <div id="modal-desc-container">
+                <h2 id="modal-title"></h2>
+                <div id="modal-full-desc" class="custom-scrollbar"></div>
+            </div>
+
+            <div id="main-photo-container">
+                <img id="active-main-img" src="" alt="Foto Grande">
+            </div>
+        </div>
+
+        <div id="gallery-container" class="custom-scrollbar"></div>
+    </div>
+</div>
+
+<footer class="footer-minimal black-yellow">
+    <div class="footer-left">
+        Sito creato da Antonino Daidone - Aprile 2026 - Dicembre 2026
+    </div>
+
+    <div class="footer-center">
+        <div class="footer-icons">
+            <div class="icon-container">
+                <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61556644940973&locale=it_IT"
+                   target="_blank" class="icon-link" title="Profilo Facebook">
+                    <img src="../img/ico/fb.ico" alt="Facebook" class="social-custom-icon">
+                </a>
+            </div>
+
+            <div class="icon-container">
+                <a href="mailto:daidone.antonino.86@gmail.com" class="icon-link email-icon" title="Invia un'email">
+                    <img src="../img/ico/email.ico" alt="Email" class="social-custom-icon">
+                    <span class="tooltip">daidone.antonino.86@gmail.com</span>
+                </a>
+            </div>
+
+            <div class="icon-container">
+                <a href="https://www.instagram.com/daidone_antonino/" target="_blank" class="icon-link"
+                   title="Profilo Instagram">
+                    <img src="../img/ico/ig.ico" alt="Instagram" class="social-custom-icon">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-right">
+        Tutte le informazioni sono riservate ©
+    </div>
+</footer>
+
+<script src="js/flip-memory.js"></script>
+
+<script src="js/search-handler.js"></script>
+
+<script src="js/script-trekking.js"></script>
+
+<script src="js/scroll-handler.js"></script>
+<script src="js/quote-handler.js"></script>
+
+</body>
+</html>

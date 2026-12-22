@@ -1,0 +1,631 @@
+/**
+ * ADMIN.JS - Pagina di gestione (admin.html): aggiungi, modifica ed elimina
+ * vinili, trekking e citazioni direttamente nel Firebase Realtime Database.
+ * Appena salvi, le pagine del sito mostrano i dati nuovi (nessun commit).
+ *
+ * Chi può scrivere lo decidono le regole del database (firebase/database.rules.json):
+ * solo gli utenti con  admins/<uid> = true  (da impostare a mano nella console).
+ */
+(function () {
+    const $ = (id) => document.getElementById(id);
+    const esc = (t) => String(t ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+    // gg/mm/aaaa <-> aaaa-mm-gg (il campo data del browser usa il secondo formato)
+    const aIso = (it) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(it || ""); return m ? `${m[3]}-${m[2]}-${m[1]}` : ""; };
+    const daIso = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : ""; };
+    const comeLista = (x) => Array.isArray(x) ? x.filter(Boolean) : (x && typeof x === "object" ? Object.values(x) : []);
+    const slug = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "voce";
+
+    // Toglie i campi vuoti (Firebase non accetta undefined; null = cancella il campo)
+    function pulisci(obj) {
+        const out = {};
+        for (const [k, v] of Object.entries(obj)) {
+            if (v === undefined || v === null || v === "") continue;
+            if (Array.isArray(v)) { if (v.length) out[k] = v.map(x => (x && typeof x === "object") ? pulisci(x) : x); continue; }
+            if (typeof v === "object") { const p = pulisci(v); if (Object.keys(p).length) out[k] = p; continue; }
+            out[k] = v;
+        }
+        return out;
+    }
+
+    // Firebase non accetta "/" nei nomi dei campi: "km/dislivello" diventa "km_dislivello"
+    function chiaviPerFirebase(o) {
+        if (Array.isArray(o)) return o.map(chiaviPerFirebase);
+        if (o && typeof o === "object") {
+            const out = {};
+            for (const [k, v] of Object.entries(o)) out[k.replace(/[\/.#$\[\]]/g, "_")] = chiaviPerFirebase(v);
+            return out;
+        }
+        return o;
+    }
+
+    const stato = {
+        db: null,
+        raccolta: "vinili",
+        dati: { vinili: {}, trekking: {}, citazioni: {} },
+        idCorrente: null,     // null = nuovo elemento
+        originale: null
+    };
+
+    // =====================================================================
+    // MODULI: uno per raccolta
+    // =====================================================================
+    const RACCOLTE = {
+        vinili: {
+            nome: "vinile",
+            titolo: (v) => `${v.artista || "?"} – ${v.album || "?"}`,
+            dettaglio: (v) => [v.anno, v.genere].filter(Boolean).join(" · "),
+            ordina: (a, b) => String(a.artista || "").localeCompare(String(b.artista || ""), "it"),
+            disegna: disegnaVinile,
+            leggi: leggiVinile
+        },
+        trekking: {
+            nome: "trekking",
+            titolo: (t) => t.titolo || "?",
+            dettaglio: (t) => [t.tipo === "viaggio" ? `${t.date?.da || ""} → ${t.date?.al || ""}` : t.data, t.luogo].filter(Boolean).join(" · "),
+            ordina: (a, b) => dataOrd(b) - dataOrd(a),
+            disegna: disegnaTrekking,
+            leggi: leggiTrekking
+        },
+        citazioni: {
+            nome: "citazione",
+            titolo: (c) => `“${String(c.frase || "").slice(0, 60)}${String(c.frase || "").length > 60 ? "…" : ""}”`,
+            dettaglio: (c) => c.autore || "",
+            ordina: (a, b) => String(a.autore || "").localeCompare(String(b.autore || ""), "it"),
+            disegna: disegnaCitazione,
+            leggi: leggiCitazione
+        }
+    };
+
+    function dataOrd(t) {
+        const d = t.tipo === "viaggio" ? t.date?.da : t.data;
+        return new Date(aIso(d) || "1970-01-01").getTime();
+    }
+
+    const campo = (etichetta, html, classe = "") => `<label class="campo ${classe}"><span>${etichetta}</span>${html}</label>`;
+    const input = (id, valore, extra = "") => `<input id="${id}" value="${esc(valore)}" ${extra}>`;
+    const area = (id, valore, righe = 4) => `<textarea id="${id}" rows="${righe}">${esc(valore)}</textarea>`;
+
+    // ---------------- VINILI ----------------
+    function disegnaVinile(v = {}) {
+        const tracce = comeLista(v.tracklist);
+        return `
+            <div class="griglia">
+                ${campo("Artista *", input("f-artista", v.artista, 'required maxlength="100"'))}
+                ${campo("Album *", input("f-album", v.album, 'required maxlength="150"'))}
+                ${campo("Anno", input("f-anno", v.anno, 'inputmode="numeric" maxlength="4" placeholder="es. 1977"'))}
+                ${campo("Genere", input("f-genere", v.genere, 'list="lista-generi" maxlength="60" placeholder="es. Rock / Soul"'))}
+            </div>
+            <div class="riga-itunes">
+                <button type="button" class="btn" id="btn-itunes"><i class="fa-brands fa-apple"></i> Compila da iTunes</button>
+                <span class="nota">Con artista e album scritti, cerca copertina, anno, genere e tracklist.</span>
+            </div>
+            ${campo("Descrizione / aneddoto", area("f-descrizione", v.descrizione, 3))}
+            <div class="griglia griglia-cover">
+                ${campo("Copertina (indirizzo immagine)", input("f-cover", v.cover, 'placeholder="https://… oppure img/vinile/…/cover.jpg"'))}
+                <img id="anteprima-cover" class="anteprima" alt="" ${v.cover ? `src="${esc(Dati.url(v.cover))}"` : "hidden"}>
+            </div>
+            <div class="griglia griglia-cover">
+                ${campo("Retro della copertina (facoltativo)", input("f-retro", v.retro, 'placeholder="https://… oppure img/vinile/…/retro.jpg"'))}
+                <img id="anteprima-retro" class="anteprima" alt="" ${v.retro ? `src="${esc(Dati.url(v.retro))}"` : "hidden"}>
+            </div>
+            <p class="nota">Senza retro, sul sito il retro viene disegnato con titolo e tracklist.</p>
+            ${campo("Video YouTube (facoltativo)", input("f-video", v.video, 'placeholder="https://www.youtube.com/watch?v=…"'))}
+            <fieldset class="tracce">
+                <legend>Tracklist</legend>
+                <div class="tracce-testa"><span>Disco</span><span>Lato</span><span>N.</span><span>Titolo</span><span></span></div>
+                <div id="tracce-righe">${tracce.map(rigaTraccia).join("")}</div>
+                <button type="button" class="btn btn-piccolo" id="btn-traccia"><i class="fa-solid fa-plus"></i> Brano</button>
+            </fieldset>`;
+    }
+
+    function rigaTraccia(t = {}) {
+        return `<div class="traccia" data-audio="${esc(t.audio || "")}">
+            <input class="t-disco" value="${esc(t.disco ?? 1)}" inputmode="numeric" aria-label="Disco">
+            <input class="t-lato" value="${esc(t.lato ?? "A")}" maxlength="2" aria-label="Lato">
+            <input class="t-n" value="${esc(t.n ?? "")}" inputmode="numeric" aria-label="Numero">
+            <input class="t-titolo" value="${esc(t.titolo ?? "")}" aria-label="Titolo">
+            <button type="button" class="btn-x" title="Togli brano">✕</button>
+        </div>`;
+    }
+
+    function leggiVinile() {
+        const tracklist = [...document.querySelectorAll("#tracce-righe .traccia")].map(r => ({
+            disco: Number(r.querySelector(".t-disco").value) || 1,
+            lato: r.querySelector(".t-lato").value.trim().toUpperCase() || "A",
+            n: Number(r.querySelector(".t-n").value) || 0,
+            titolo: r.querySelector(".t-titolo").value.trim(),
+            audio: r.dataset.audio || ""
+        })).filter(t => t.titolo);
+        return {
+            artista: $("f-artista").value.trim(),
+            album: $("f-album").value.trim(),
+            anno: $("f-anno").value.trim(),
+            genere: $("f-genere").value.trim(),
+            descrizione: $("f-descrizione").value.trim(),
+            cover: $("f-cover").value.trim(),
+            retro: $("f-retro").value.trim(),
+            video: $("f-video").value.trim(),
+            tracklist: tracklist.length ? tracklist : null,
+            _obbligatori: { Artista: $("f-artista").value.trim(), Album: $("f-album").value.trim() }
+        };
+    }
+
+    async function compilaDaItunes() {
+        const artista = $("f-artista").value.trim(), album = $("f-album").value.trim();
+        if (!artista || !album) { mostraEsito("Scrivi prima artista e album.", "errore"); return; }
+        const btn = $("btn-itunes");
+        btn.disabled = true;
+        mostraEsito("Cerco su iTunes…");
+        try {
+            const q = encodeURIComponent(`${artista} ${album}`);
+            const r = await (await fetch(`https://itunes.apple.com/search?term=${q}&entity=album&limit=1&country=it`)).json();
+            const a = r.results && r.results[0];
+            if (!a) { mostraEsito("Album non trovato su iTunes: compila a mano.", "errore"); return; }
+
+            if (a.artworkUrl100) {
+                $("f-cover").value = a.artworkUrl100.replace("100x100bb", "600x600bb");
+                aggiornaAnteprima();
+            }
+            if (!$("f-anno").value && a.releaseDate) $("f-anno").value = a.releaseDate.slice(0, 4);
+            if (!$("f-genere").value && a.primaryGenreName) $("f-genere").value = a.primaryGenreName;
+
+            const righe = $("tracce-righe");
+            if (!righe.children.length || confirm("Sostituire la tracklist con quella di iTunes?")) {
+                const l = await (await fetch(`https://itunes.apple.com/lookup?id=${a.collectionId}&entity=song&country=it`)).json();
+                const brani = (l.results || []).filter(x => x.wrapperType === "track")
+                    .sort((x, y) => (x.discNumber - y.discNumber) || (x.trackNumber - y.trackNumber));
+                // Lato: per ogni disco, prima metà dei brani lato A, seconda metà lato B
+                const perDisco = {};
+                brani.forEach(b => { perDisco[b.discNumber] = (perDisco[b.discNumber] || 0) + 1; });
+                righe.innerHTML = brani.map(b => rigaTraccia({
+                    disco: b.discNumber || 1,
+                    lato: b.trackNumber <= Math.ceil(perDisco[b.discNumber] / 2) ? "A" : "B",
+                    n: b.trackNumber,
+                    titolo: b.trackName
+                })).join("");
+            }
+            mostraEsito(`Trovato: ${a.collectionName}. Controlla i campi e premi Salva.`, "ok");
+        } catch (e) {
+            mostraEsito("iTunes non risponde: riprova o compila a mano.", "errore");
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function aggiornaAnteprima(campoId = "f-cover", imgId = "anteprima-cover") {
+        const img = $(imgId);
+        const campo = $(campoId);
+        if (!img || !campo) return;
+        const url = campo.value.trim();
+        img.hidden = !url;
+        if (url) img.src = Dati.url(url);
+    }
+
+    // ---------------- TREKKING ----------------
+    function disegnaTrekking(t = {}) {
+        const viaggio = t.tipo === "viaggio";
+        const tappe = comeLista(t.tappe);
+        return `
+            <div class="griglia">
+                ${campo("Tipo", `<select id="f-tipo">
+                    <option value="giornaliero" ${!viaggio ? "selected" : ""}>🏔️ Giornaliero</option>
+                    <option value="viaggio" ${viaggio ? "selected" : ""}>⛺ Viaggio a tappe</option></select>`)}
+                ${campo("Stato", `<select id="f-stato">
+                    <option value="c" ${t.stato === "c" || !t.stato ? "selected" : ""}>✅ Completato (foto pronte)</option>
+                    <option value="w" ${t.stato === "w" ? "selected" : ""}>🛠️ In lavorazione</option>
+                    <option value="p" ${t.stato === "p" ? "selected" : ""}>📅 In programma</option></select>`)}
+                ${campo("Titolo *", input("f-titolo", t.titolo, 'required maxlength="150"'), "largo")}
+                ${campo("Luogo *", input("f-luogo", t.luogo, 'required maxlength="100"'))}
+                ${campo("Icona", input("f-icona", t.icona || "fa-mountain", 'list="lista-icone"') + `<i id="anteprima-icona" class="fa-solid ${esc(t.icona || "fa-mountain")}"></i>`, "con-icona")}
+            </div>
+
+            <div class="solo-giornaliero griglia" ${viaggio ? "hidden" : ""}>
+                ${campo("Data", input("f-data", aIso(t.data), 'type="date"'))}
+                ${campo("Km / dislivello", input("f-km", t.km_dislivello ?? t["km/dislivello"], 'placeholder="es. 11km/350m"'))}
+                ${campo("Cartella foto", input("f-cartella", t.cartella_foto, 'placeholder="img/trekking/nome-cartella"'))}
+                ${campo("Numero foto", input("f-numero", t.numero_foto, 'type="number" min="0"'))}
+            </div>
+            <div class="solo-viaggio griglia" ${viaggio ? "" : "hidden"}>
+                ${campo("Dal", input("f-da", aIso(t.date?.da), 'type="date"'))}
+                ${campo("Al", input("f-al", aIso(t.date?.al), 'type="date"'))}
+            </div>
+
+            ${campo("Descrizione breve (sulla card)", area("f-breve", t.descrizione_breve, 2))}
+            ${campo("Descrizione completa (riga vuota = nuovo paragrafo)", area("f-descrizione", t.descrizione, 6))}
+
+            <div class="griglia">
+                ${campo("Guida / organizzatore", input("f-guida-nome", t.guida_nome, 'list="lista-guide-nomi" placeholder="- se nessuna"'))}
+                ${campo("Logo guida", input("f-guida-foto", t.guida_foto, 'list="lista-guide-foto"'))}
+                ${campo("Sito della guida", input("f-guida-sito", t.guida_sito, 'type="url" placeholder="https://…"'), "largo")}
+            </div>
+
+            <fieldset class="tappe solo-viaggio" ${viaggio ? "" : "hidden"}>
+                <legend>Tappe del viaggio</legend>
+                <div id="tappe-righe">${tappe.map(rigaTappa).join("")}</div>
+                <button type="button" class="btn btn-piccolo" id="btn-tappa"><i class="fa-solid fa-plus"></i> Tappa</button>
+            </fieldset>
+            <p class="nota">📸 Le foto restano file del sito: mettile nella cartella, lancia
+               <code>py/rinomina.py</code> e <code>py/ottimizza-foto.py</code> e fai il commit.
+               Qui indichi solo cartella e numero di foto.</p>`;
+    }
+
+    function rigaTappa(tp = {}) {
+        return `<div class="tappa">
+            <div class="griglia">
+                ${campo("Giorno", `<input class="tp-giorno" type="date" value="${esc(aIso(tp.giorno))}">`)}
+                ${campo("Km / dislivello", `<input class="tp-km" value="${esc(tp.km_dislivello ?? tp["km/dislivello"] ?? "")}">`)}
+                ${campo("Cartella foto", `<input class="tp-cartella" value="${esc(tp.cartella_foto || "")}" placeholder="img/trekking/viaggio/g01">`)}
+                ${campo("Numero foto", `<input class="tp-numero" type="number" min="0" value="${esc(tp.numero_foto ?? "")}">`)}
+            </div>
+            ${campo("Descrizione della tappa", `<textarea class="tp-descrizione" rows="3">${esc(tp.descrizione_tappa || "")}</textarea>`)}
+            <button type="button" class="btn btn-piccolo btn-pericolo btn-togli-tappa">Togli tappa</button>
+        </div>`;
+    }
+
+    function leggiTrekking() {
+        const viaggio = $("f-tipo").value === "viaggio";
+        const num = (v) => v === "" ? null : Number(v);
+        const base = {
+            tipo: viaggio ? "viaggio" : "giornaliero",
+            stato: $("f-stato").value,
+            titolo: $("f-titolo").value.trim(),
+            luogo: $("f-luogo").value.trim(),
+            icona: $("f-icona").value.trim(),
+            descrizione_breve: $("f-breve").value.trim(),
+            descrizione: $("f-descrizione").value.trim(),
+            guida_nome: $("f-guida-nome").value.trim() || "-",
+            guida_foto: $("f-guida-foto").value.trim() || "-",
+            guida_sito: $("f-guida-sito").value.trim(),
+            "km/dislivello": null   // vecchio nome del campo: non si usa più
+        };
+        const obbligatori = { Titolo: base.titolo, Luogo: base.luogo };
+        if (viaggio) {
+            const tappe = [...document.querySelectorAll("#tappe-righe .tappa")].map(r => ({
+                giorno: daIso(r.querySelector(".tp-giorno").value),
+                km_dislivello: r.querySelector(".tp-km").value.trim(),
+                descrizione_tappa: r.querySelector(".tp-descrizione").value.trim(),
+                cartella_foto: r.querySelector(".tp-cartella").value.trim(),
+                numero_foto: num(r.querySelector(".tp-numero").value)
+            }));
+            obbligatori["Dal"] = $("f-da").value;
+            obbligatori["Al"] = $("f-al").value;
+            return { ...base, date: { da: daIso($("f-da").value), al: daIso($("f-al").value) }, tappe: tappe.length ? tappe : null,
+                     data: null, km_dislivello: null, cartella_foto: null, numero_foto: null, _obbligatori: obbligatori };
+        }
+        obbligatori["Data"] = $("f-data").value;
+        return { ...base, data: daIso($("f-data").value), km_dislivello: $("f-km").value.trim(),
+                 cartella_foto: $("f-cartella").value.trim(), numero_foto: num($("f-numero").value),
+                 date: null, tappe: null, _obbligatori: obbligatori };
+    }
+
+    // ---------------- CITAZIONI ----------------
+    function disegnaCitazione(c = {}) {
+        return `
+            ${campo("Frase *", area("f-frase", c.frase, 4))}
+            ${campo("Autore *", input("f-autore", c.autore, 'maxlength="100"'))}`;
+    }
+
+    function leggiCitazione() {
+        const frase = $("f-frase").value.trim(), autore = $("f-autore").value.trim();
+        return { frase, autore, _obbligatori: { Frase: frase, Autore: autore } };
+    }
+
+    // =====================================================================
+    // ELENCO E MODULO
+    // =====================================================================
+    function disegnaElenco() {
+        const conf = RACCOLTE[stato.raccolta];
+        const testo = $("elenco-cerca").value.toLowerCase().trim();
+        const voci = Object.entries(stato.dati[stato.raccolta] || {})
+            .map(([id, v]) => ({ ...v, id }))
+            .filter(v => !testo || JSON.stringify(v).toLowerCase().includes(testo))
+            .sort(conf.ordina);
+
+        $("elenco-conteggio").textContent = `${voci.length} ${voci.length === 1 ? conf.nome : "elementi"}`;
+        $("elenco-voci").innerHTML = voci.map(v => `
+            <li><button class="voce ${v.id === stato.idCorrente ? "attiva" : ""}" data-id="${esc(v.id)}">
+                <strong>${esc(conf.titolo(v))}</strong><small>${esc(conf.dettaglio(v))}</small>
+            </button></li>`).join("") || `<li class="nota">Nessun elemento. Premi “Nuovo” oppure importa i dati attuali.</li>`;
+    }
+
+    function apriModulo(id) {
+        const conf = RACCOLTE[stato.raccolta];
+        const elemento = id ? stato.dati[stato.raccolta][id] : null;
+        stato.idCorrente = id || null;
+        stato.originale = elemento ? JSON.parse(JSON.stringify(elemento)) : null;
+
+        $("modulo-titolo").textContent = elemento ? `Modifica ${conf.nome}` : `Nuovo ${conf.nome}`;
+        $("modulo").innerHTML = conf.disegna(elemento || {});
+        $("btn-elimina").hidden = !elemento;
+        nascondiEsito();
+        disegnaElenco();
+        collegaModulo();
+
+        if (window.matchMedia("(max-width: 768px)").matches) {
+            document.querySelector(".modulo").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }
+
+    function collegaModulo() {
+        // Vinili
+        const btnItunes = $("btn-itunes");
+        if (btnItunes) btnItunes.onclick = compilaDaItunes;
+        const cover = $("f-cover");
+        if (cover) cover.oninput = () => aggiornaAnteprima("f-cover", "anteprima-cover");
+        const retro = $("f-retro");
+        if (retro) retro.oninput = () => aggiornaAnteprima("f-retro", "anteprima-retro");
+        const btnTraccia = $("btn-traccia");
+        if (btnTraccia) btnTraccia.onclick = () => {
+            const righe = $("tracce-righe");
+            const ultima = righe.lastElementChild;
+            const prossimo = ultima ? (Number(ultima.querySelector(".t-n").value) || 0) + 1 : 1;
+            righe.insertAdjacentHTML("beforeend", rigaTraccia({
+                disco: ultima ? ultima.querySelector(".t-disco").value : 1,
+                lato: ultima ? ultima.querySelector(".t-lato").value : "A",
+                n: prossimo
+            }));
+            righe.lastElementChild.querySelector(".t-titolo").focus();
+        };
+
+        // Trekking
+        const tipo = $("f-tipo");
+        if (tipo) tipo.onchange = () => {
+            const viaggio = tipo.value === "viaggio";
+            document.querySelectorAll(".solo-viaggio").forEach(el => el.hidden = !viaggio);
+            document.querySelectorAll(".solo-giornaliero").forEach(el => el.hidden = viaggio);
+        };
+        const icona = $("f-icona");
+        if (icona) icona.oninput = () => { $("anteprima-icona").className = `fa-solid ${icona.value.trim()}`; };
+        const btnTappa = $("btn-tappa");
+        if (btnTappa) btnTappa.onclick = () => {
+            $("tappe-righe").insertAdjacentHTML("beforeend", rigaTappa());
+        };
+    }
+
+    // Pulsanti ✕ dentro il modulo (brani e tappe aggiunti al volo)
+    document.addEventListener("click", (e) => {
+        const x = e.target.closest(".btn-x");
+        if (x) x.closest(".traccia").remove();
+        const t = e.target.closest(".btn-togli-tappa");
+        if (t && confirm("Togliere questa tappa?")) t.closest(".tappa").remove();
+    });
+
+    async function salva() {
+        const conf = RACCOLTE[stato.raccolta];
+        const letto = conf.leggi();
+        const mancanti = Object.entries(letto._obbligatori || {}).filter(([, v]) => !v).map(([k]) => k);
+        delete letto._obbligatori;
+        if (mancanti.length) { mostraEsito(`Manca: ${mancanti.join(", ")}.`, "errore"); return; }
+
+        // Si parte dall'originale per non perdere campi che il modulo non mostra (es. link audio)
+        const base = { ...(stato.originale || {}) };
+        delete base.id;
+        const nuovo = pulisci({ ...base, ...letto, aggiornato: Date.now() });
+
+        const btn = $("btn-salva");
+        btn.disabled = true;
+        try {
+            const ref = stato.db.ref(stato.raccolta);
+            if (stato.idCorrente) {
+                await ref.child(stato.idCorrente).set(nuovo);
+            } else {
+                const nuovoRef = ref.push();
+                await nuovoRef.set(nuovo);
+                stato.idCorrente = nuovoRef.key;
+            }
+            stato.originale = nuovo;
+            $("modulo-titolo").textContent = `Modifica ${conf.nome}`;
+            $("btn-elimina").hidden = false;
+            mostraEsito("Salvato ✓ — è già visibile sul sito.", "ok");
+            disegnaElenco();
+        } catch (e) {
+            mostraEsito(messaggioErrore(e), "errore");
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    async function elimina() {
+        if (!stato.idCorrente) return;
+        const conf = RACCOLTE[stato.raccolta];
+        if (!confirm(`Eliminare definitivamente questo ${conf.nome} dal sito?\n\n${conf.titolo(stato.originale || {})}`)) return;
+        try {
+            await stato.db.ref(`${stato.raccolta}/${stato.idCorrente}`).remove();
+            apriModulo(null);
+            mostraEsito("Eliminato.", "ok");
+        } catch (e) {
+            mostraEsito(messaggioErrore(e), "errore");
+        }
+    }
+
+    // =====================================================================
+    // IMPORTA E BACKUP
+    // =====================================================================
+    async function importa(raccolta) {
+        const esito = $("esito-importa");
+        try {
+            const elenco = await Dati.daFile(raccolta);
+            const esistenti = await stato.db.ref(raccolta).get();
+            if (esistenti.exists()) {
+                const n = Object.keys(esistenti.val()).length;
+                if (!confirm(`Nel database ci sono già ${n} ${raccolta}.\nSostituirli con i ${elenco.length} del file? (quelli aggiunti da qui andrebbero persi)`)) return;
+            }
+            const usati = new Set();
+            const oggetto = {};
+            elenco.forEach((el, i) => {
+                let chiave = raccolta === "vinili" ? (el.cartella || slug(`${el.artista}-${el.album}`))
+                    : raccolta === "trekking" ? slug(`${el.titolo}-${el.data || el.date?.da || ""}`)
+                    : slug(`${el.autore}-${i + 1}`);
+                while (usati.has(chiave)) chiave += "-x";
+                usati.add(chiave);
+                oggetto[chiave] = pulisci(chiaviPerFirebase({ ...el, aggiornato: Date.now() }));
+            });
+            await stato.db.ref(raccolta).set(oggetto);
+            esito.className = "esito ok";
+            esito.textContent = `Importati ${elenco.length} ${raccolta} ✓ — il sito ora li legge dal database.`;
+        } catch (e) {
+            esito.className = "esito errore";
+            esito.textContent = messaggioErrore(e);
+        }
+        esito.hidden = false;
+    }
+
+    async function backup() {
+        const copia = {};
+        for (const r of Object.keys(RACCOLTE)) {
+            const snap = await stato.db.ref(r).get();
+            copia[r] = snap.val() || {};
+        }
+        const blob = new Blob([JSON.stringify(copia, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `backup-sito-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+    }
+
+    // =====================================================================
+    // AVVISI ED ESITI
+    // =====================================================================
+    function mostraEsito(testo, tipo = "") {
+        const el = $("esito");
+        el.className = `esito ${tipo}`;
+        el.textContent = testo;
+        el.hidden = false;
+    }
+    function nascondiEsito() { $("esito").hidden = true; }
+
+    function avviso(html) {
+        $("avviso").innerHTML = html;
+        $("avviso").hidden = !html;
+    }
+
+    function messaggioErrore(e) {
+        const codice = (e && (e.code || e.message)) || "";
+        if (/PERMISSION_DENIED|permission/i.test(codice)) return "Permesso negato: il tuo account non è abilitato a scrivere (vedi admins/ nelle istruzioni).";
+        if (/network|offline/i.test(codice)) return "Connessione assente: riprova.";
+        return "Errore: " + codice;
+    }
+
+    const ERRORI_LOGIN = {
+        "auth/invalid-credential": "Email o password non corrette.",
+        "auth/wrong-password": "Email o password non corrette.",
+        "auth/user-not-found": "Email o password non corrette.",
+        "auth/invalid-email": "Email non valida.",
+        "auth/too-many-requests": "Troppi tentativi: aspetta qualche minuto.",
+        "auth/network-request-failed": "Connessione assente."
+    };
+
+    // =====================================================================
+    // AVVIO
+    // =====================================================================
+    async function avvia() {
+        if (!window.FIREBASE_CONFIG) {
+            avviso(`<strong>Firebase non è ancora collegato.</strong><br>
+                Incolla la configurazione del progetto in <code>js/firebase-config.js</code>
+                (istruzioni nel README, sezione “FIREBASE”). Finché non lo fai, il sito usa i file JSON.`);
+            return;
+        }
+
+        let fb;
+        try {
+            fb = await Dati.firebase(["auth", "database"]);
+        } catch (e) {
+            avviso("Impossibile caricare Firebase: controlla la connessione e ricarica la pagina.");
+            return;
+        }
+        stato.db = fb.database();
+        const auth = fb.auth();
+
+        $("form-login").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const err = $("login-errore");
+            err.hidden = true;
+            try {
+                await auth.signInWithEmailAndPassword($("login-email").value.trim(), $("login-password").value);
+            } catch (ex) {
+                err.textContent = ERRORI_LOGIN[ex.code] || ("Accesso non riuscito: " + (ex.code || ex.message));
+                err.hidden = false;
+            }
+        });
+        $("btn-esci").onclick = () => auth.signOut();
+
+        let ascoltatori = [];
+        auth.onAuthStateChanged(async (utente) => {
+            ascoltatori.forEach(off => off());
+            ascoltatori = [];
+            avviso("");
+            $("sez-login").hidden = !!utente;
+            $("sez-gestione").hidden = true;
+            $("admin-utente").hidden = !utente;
+            if (!utente) return;
+
+            $("admin-email").textContent = utente.email;
+            let abilitato = false;
+            try {
+                abilitato = (await stato.db.ref(`admins/${utente.uid}`).get()).val() === true;
+            } catch (e) { abilitato = false; }
+
+            if (!abilitato) {
+                avviso(`<strong>Account non ancora abilitato a modificare il sito.</strong><br>
+                    Nella console di Firebase → Realtime Database → Dati, aggiungi il nodo
+                    <code>admins</code> con dentro <code>${esc(utente.uid)}</code> = <code>true</code>, poi ricarica.`);
+                return;
+            }
+
+            $("sez-gestione").hidden = false;
+            for (const r of Object.keys(RACCOLTE)) {
+                const ref = stato.db.ref(r);
+                const cb = ref.on("value", snap => {
+                    stato.dati[r] = snap.val() || {};
+                    if (r === "vinili") aggiornaSuggerimenti();
+                    if (r === "trekking") aggiornaSuggerimenti();
+                    if (r === stato.raccolta) disegnaElenco();
+                });
+                ascoltatori.push(() => ref.off("value", cb));
+            }
+            apriModulo(null);
+        });
+
+        // Schede
+        document.querySelectorAll(".scheda").forEach(btn => btn.addEventListener("click", () => {
+            document.querySelectorAll(".scheda").forEach(b => b.classList.toggle("attiva", b === btn));
+            const scheda = btn.dataset.scheda;
+            const importaAperto = scheda === "importa";
+            $("area-importa").hidden = !importaAperto;
+            $("area-raccolta").hidden = importaAperto;
+            if (!importaAperto) {
+                stato.raccolta = scheda;
+                $("elenco-cerca").value = "";
+                apriModulo(null);
+            }
+        }));
+
+        $("elenco-cerca").addEventListener("input", disegnaElenco);
+        $("elenco-voci").addEventListener("click", (e) => {
+            const voce = e.target.closest(".voce");
+            if (voce) apriModulo(voce.dataset.id);
+        });
+        $("btn-nuovo").onclick = () => apriModulo(null);
+        $("btn-annulla").onclick = () => apriModulo(stato.idCorrente);
+        $("btn-salva").onclick = salva;
+        $("btn-elimina").onclick = elimina;
+        $("modulo").addEventListener("submit", (e) => { e.preventDefault(); salva(); });
+        document.querySelectorAll("[data-importa]").forEach(b => b.onclick = () => importa(b.dataset.importa));
+        $("btn-backup").onclick = () => backup().catch(e => alert(messaggioErrore(e)));
+    }
+
+    // Suggerimenti: generi e guide già usati
+    function aggiornaSuggerimenti() {
+        const generi = new Set(Object.values(stato.dati.vinili).map(v => v.genere).filter(Boolean));
+        $("lista-generi").innerHTML = [...generi].sort().map(g => `<option value="${esc(g)}">`).join("");
+        const guide = new Set(Object.values(stato.dati.trekking).map(t => t.guida_nome).filter(g => g && g !== "-"));
+        $("lista-guide-nomi").innerHTML = [...guide].sort().map(g => `<option value="${esc(g)}">`).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", avvia);
+})();

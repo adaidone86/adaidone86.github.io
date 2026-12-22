@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinili — Antonino Daidone</title>
+    <meta name="description" content="La collezione di vinili di Antonino Daidone: dal rock al soul, dal jazz al blues, con tracklist e anteprime da ascoltare.">
+    <link rel="icon" type="image/png" href="../img/ico/banana.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Ogni CSS ha due versioni: desktop (oltre 768px) e telefono (fino a 768px). Il browser usa solo quella giusta. -->
+    <link rel="stylesheet" href="css/desktop/base.css" media="not all and (max-width: 768px)">
+    <link rel="stylesheet" href="css/mobile/base.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="css/desktop/vinili.css" media="not all and (max-width: 768px)">
+    <link rel="stylesheet" href="css/mobile/vinili.css" media="(max-width: 768px)">
+</head>
+<body data-pagina="vinili"
+      data-etichetta="🍌 Il lato banana"
+      data-titolo="Vinili"
+      data-sottotitolo="Solchi vissuti: la mia terapia a 33 giri."
+      data-retro="../img/vinile/vinili.jpg"
+      data-retro-alt="Vinili sul piatto">
+<script src="js/layout.js"></script>
+
+<main>
+    <!-- INTRODUZIONE -->
+    <section class="blocco stretto">
+        <div class="contenitore due-colonne">
+            <div class="testo capolettera compare">
+                <p>
+                    Quando non sono in viaggio, la musica è il filo conduttore delle mie giornate: la ascolto in ogni
+                    sua forma, in un momento di riflessione da solo o come sottofondo con amici e parenti. La curiosità
+                    mi ha spinto anche a provare la chitarra da autodidatta: per ora strimpello con risultati
+                    discutibili, ma la passione è decisamente più forte della tecnica.
+                </p>
+                <p>
+                    Il <strong>rock</strong> è e sarà sempre il mio primo amore, ma negli ultimi anni ho riscoperto il
+                    fascino dell'analogico attraverso il <strong>vinile</strong>. Il ritorno al supporto fisico mi ha
+                    portato verso nuovi orizzonti: il soul, l'R&amp;B e il jazz.
+                </p>
+            </div>
+            <aside class="scheda generi compare">
+                <h3>🎧 Sul mio piatto</h3>
+                <p>Una selezione dei dischi che hanno segnato il mio percorso e che girano più spesso. Apri un disco per leggere la tracklist e ascoltare un'anteprima.</p>
+                <div class="etichette"><span class="forte">Rock</span><span>Soul</span><span>R&amp;B</span><span>Jazz</span><span>Blues</span><span>Pop</span></div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- COLLEZIONE -->
+    <section class="blocco stretto bianco" id="collezione">
+        <div class="contenitore">
+            <div class="titolo-sezione compare"><span class="numero">💿</span><h2>La collezione</h2></div>
+            <div class="strumenti">
+                <div class="cerca">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="vinyl-search" placeholder="Cerca un artista, un album o un genere…" aria-label="Cerca tra i vinili">
+                </div>
+                <div class="filter-container" aria-label="Filtra per genere">
+                    <button class="filter-btn active" data-genre="all">Tutti</button>
+                    <button class="filter-btn" data-genre="Rock">Rock</button>
+                    <button class="filter-btn" data-genre="Soul">Soul</button>
+                    <button class="filter-btn" data-genre="R&amp;B">R&amp;B</button>
+                    <button class="filter-btn" data-genre="Jazz">Jazz</button>
+                    <button class="filter-btn" data-genre="Pop">Pop</button>
+                    <button class="filter-btn" data-genre="Blues">Blues</button>
+                </div>
+            </div>
+
+            <div id="loader-container">
+                <div class="spinner"></div>
+                <p>Sto spolverando i vinili…</p>
+            </div>
+
+            <!-- La cesta: i dischi in piedi uno dietro l'altro, come in un negozio di dischi -->
+            <div class="negozio">
+                <div class="cesta" id="cesta" tabindex="0" role="listbox"
+                     aria-label="Cesta dei vinili: usa le frecce per sfogliare e Invio per tirare fuori il disco">
+                    <div class="cesta-fondo" aria-hidden="true"></div>
+                    <div class="cesta-dischi" id="cesta-dischi"></div>
+                    <div class="cesta-fronte" aria-hidden="true"><span>VINILI</span></div>
+                </div>
+
+                <aside class="cartellino" id="cartellino" aria-live="polite">
+                    <span class="periodo" id="cart-conta">—</span>
+                    <h3 id="cart-album">…</h3>
+                    <p class="cart-artista" id="cart-artista"></p>
+                    <div class="etichette" id="cart-dettagli"></div>
+                    <div class="cart-sfoglia">
+                        <button class="btn-icona" id="cart-prec" aria-label="Disco precedente"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="btn btn-banana" id="cart-ascolta">🎵 Tiralo fuori</button>
+                        <button class="btn-icona" id="cart-succ" aria-label="Disco successivo"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <button class="btn cart-guarda" id="cart-guarda" type="button">👀 Guardalo da vicino</button>
+                    <p class="nota">Sfoglia con la rotellina, trascinando i dischi o con le frecce ← →.
+                        Tira su il disco davanti per guardarlo da vicino (anche il retro),
+                        cliccalo per metterlo sul giradischi.</p>
+                </aside>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Il disco tirato su dalla cesta: si gira col mouse per vedere fronte e retro.
+     Un clic sul disco apre il giradischi. -->
+<div class="ispeziona" id="ispeziona" hidden role="dialog" aria-modal="true" aria-label="Guarda il disco da vicino">
+    <div class="ispeziona-palco" id="ispeziona-palco">
+        <button class="ispeziona-disco" id="ispeziona-disco" type="button" aria-label="Ascolta questo disco">
+            <span class="faccia fronte"><img id="ispeziona-fronte" alt=""></span>
+            <span class="faccia retro" id="ispeziona-retro"></span>
+            <span class="costa" aria-hidden="true"></span>
+        </button>
+    </div>
+    <p class="ispeziona-aiuto">↔️ Trascinalo per girarlo e guardare il retro · 👆 cliccalo per ascoltarlo</p>
+    <div class="ispeziona-azioni">
+        <button class="salta" id="ispeziona-gira" type="button">🔄 Giralo</button>
+        <button class="salta salta-pieno" id="ispeziona-ascolta" type="button">🎵 Ascoltalo</button>
+        <button class="salta" id="ispeziona-giu" type="button">⬇️ Rimettilo nella cesta</button>
+    </div>
+</div>
+
+<div id="vinyl-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+        <span class="close-modal" title="Chiudi (Esc)">&times;</span>
+
+        <!-- La scena: il disco esce dalla copertina, va sul giradischi, il braccio scende e il disco gira -->
+        <div class="scena-cornice" id="scena-cornice">
+            <div class="scena" id="scena">
+                <button class="scena-copertina" id="scena-copertina" type="button" aria-label="Tira fuori il disco dalla copertina"><img id="scena-cover" alt=""></button>
+                <div class="giradischi">
+                    <div class="piatto" aria-hidden="true"></div>
+                    <span class="perno" aria-hidden="true"></span>
+                    <button class="accensione" id="accensione" type="button" aria-pressed="false" title="Accendi il giradischi">
+                        <span class="accensione-icona" aria-hidden="true">⏻</span>
+                        <span class="accensione-testo">ON</span>
+                    </button>
+                    <span class="manopola" aria-hidden="true">33⅓</span>
+                    <span class="spia" aria-hidden="true"></span>
+                </div>
+                <div class="disco" id="scena-disco" aria-hidden="true">
+                    <div class="disco-ribalta" id="disco-ribalta">
+                        <div class="disco-giro"><div class="etichetta"><img id="scena-etichetta" alt=""><span class="lato-lettera" id="lato-lettera">A</span></div></div>
+                    </div>
+                </div>
+                <div class="braccio" id="braccio" aria-hidden="true"><span class="braccio-asta"></span><span class="braccio-testina"></span></div>
+                <span class="braccio-base" aria-hidden="true"></span>
+                <div class="note" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span><span>♬</span></div>
+            </div>
+        </div>
+
+        <!-- Il gioco: cosa fare adesso, e la scorciatoia per andare dritti alle canzoni -->
+        <div class="gioco-barra">
+            <p class="suggerimento" id="suggerimento" aria-live="polite"></p>
+            <div class="gioco-azioni">
+                <button class="salta" id="gira-disco" type="button" hidden>🔄 Gira il disco</button>
+                <button class="salta" id="riponi" type="button" hidden>📦 Rimettilo nella cesta</button>
+                <button class="salta" id="salta" type="button">Salta ⏭</button>
+            </div>
+        </div>
+        <!-- I lati del disco: si cambiano solo quando il disco non è sul giradischi -->
+        <div class="lati" id="lati" aria-label="Lato del disco"></div>
+
+        <div class="modal-body">
+            <div class="modal-info">
+                <h2 id="modal-title">Titolo Album</h2>
+                <h3 id="modal-artist">Artista</h3>
+                <p id="modal-description">Descrizione...</p>
+            </div>
+            <div class="modal-video-container" id="modal-video" hidden></div>
+        </div>
+    </div>
+</div>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/dati.js"></script>
+<script src="js/versione.js"></script>
+<script src="js/script-vinile.js"></script>
+<script src="js/quote-handler.js"></script>
+</body>
+</html>

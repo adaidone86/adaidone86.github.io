@@ -1,0 +1,44 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+
+    "vinili": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins/' + auth.uid).val() === true",
+      "$id": {
+        ".validate": "newData.hasChildren(['artista', 'album'])",
+        "artista": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+        "album":   { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 150" }
+      }
+    },
+
+    "trekking": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins/' + auth.uid).val() === true",
+      "$id": {
+        ".validate": "newData.hasChildren(['titolo', 'tipo'])",
+        "titolo": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 150" },
+        "tipo":   { ".validate": "newData.val() === 'giornaliero' || newData.val() === 'viaggio'" },
+        "stato":  { ".validate": "newData.val() === 'c' || newData.val() === 'w' || newData.val() === 'p'" }
+      }
+    },
+
+    "citazioni": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins/' + auth.uid).val() === true",
+      "$id": {
+        ".validate": "newData.hasChildren(['frase', 'autore'])",
+        "frase":  { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000" },
+        "autore": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" }
+      }
+    }
+  }
+}

@@ -28,7 +28,7 @@ Tutte le pagine di v2 hanno lo stesso stile (restyling): barra in alto, testata 
   data-retro     = immagine su cui gira la moneta della testata (parte da quella della pagina precedente)
   (le virgolette " dentro gli attributi vanno scritte &quot;)
 - Stile comune: v2/css/desktop/base.css (colori, caratteri, barra, testata, pulsanti, schede, footer, popup)
-  + un CSS per pagina: home.css, trekking.css (+ cinema-mode.css per la galleria), vinili.css,
+  + un CSS per pagina: home.css, trekking.css, escursione.css (pagina della singola uscita), vinili.css,
   progetti.css (Setteh e Bacheca). La pagina Lavoro usa solo base.css. Tutti esistono anche in v2/css/mobile/.
 - Classi utili già pronte in base.css: blocco / blocco stretto / bianco (sezioni), titolo-sezione,
   testo (+ capolettera), due-colonne, griglia-2/3/4, scheda, riquadro-giallo, etichette, linea-tempo,
@@ -37,6 +37,30 @@ Tutte le pagine di v2 hanno lo stesso stile (restyling): barra in alto, testata 
 - Link social ed email: solo in v2/js/layout.js. Versione nel footer: v2/js/versione.js.
 - Popup: Modal.open(el) / Modal.close(el) (in layout.js): dissolvenza, Esc, clic sullo sfondo.
 - Home: testi in v2/index.html, comportamento in v2/js/home.js (moneta, numeri e citazioni dai dati).
+- Vinili (js/script-vinile.js): i dischi stanno in una cesta di legno, in piedi uno dietro l'altro, e si
+  sfogliano con rotellina, trascinamento o frecce. Tirando SU il disco davanti (o con "Guardalo da
+  vicino") il disco si solleva al centro e si gira col mouse/dito per vedere il retro: se il vinile ha il
+  campo "retro" (immagine del retro della copertina) si vede quella, altrimenti un retro disegnato con
+  titolo e tracklist. Il retro si aggiunge dalla pagina admin ("Retro della copertina") oppure mettendo
+  retro.jpg nella cartella del disco e rilanciando py/indice-vinili.py. Un clic sul disco sollevato
+  apre il giradischi.
+  Cliccando il disco davanti si apre la scheda col
+  giradischi, che è un piccolo gioco: clic sulla copertina (il disco esce a metà), lo trascini fuori
+  (va in primo piano: qui si gira lato A / lato B, col pulsante o cliccando il disco), lo trascini sul
+  piatto, accendi col pulsante ⏻ sul giradischi (il disco gira), trascini il braccio sul disco
+  (compaiono le canzoni), clic su una canzone (la puntina scende sulla traccia e parte l'anteprima).
+  Tutto si fa anche al contrario: puntina a riposo, spegni, disco via dal piatto, sulla copertina
+  (torna a metà), clic sulla copertina (rientra) e "Rimettilo nella cesta". Col disco sul piatto il
+  lato non si cambia; con la puntina sul disco il disco non si toglie. "Salta" va dritto alle canzoni.
+  Lo stato del gioco è nell'oggetto `gioco` (parte 4 di script-vinile.js); le misure della scena
+  (760x380) sono nelle costanti lì accanto e in vinili.css: se si sposta qualcosa vanno cambiate insieme.
+  Le misure della scena (760x380) sono nelle costanti in cima alla parte 4 di script-vinile.js
+  e in vinili.css: se si sposta qualcosa nella scena vanno cambiate insieme. Non usa più Swiper.
+- Trekking: cliccando una card si apre v2/escursione.html?id=<chiave dell'uscita> (js/escursione.js):
+  racconto, poi le foto come polaroid collegate da una traccia che si disegna scorrendo, con un omino 🥾.
+  Nei viaggi ogni giorno è una tappa sul percorso. Si vedono le prime 20 foto (8 per giorno nei viaggi):
+  le altre col pulsante "Altre N foto". Cliccando una polaroid si apre la foto grande.
+  La chiave è quella del database; per le uscite lette dai file è titolo+data (Dati.idTrek in dati.js).
 - Sul telefono il menu diventa il pulsante ☰ (prima versione del telefono, da rifinire).
 ----------------------------------------------------------------------------------------------------------------------------------
 

@@ -1,0 +1,3160 @@
+[
+ {
+  "artista": "883",
+  "album": "Nord sud ovest est",
+  "anno": "1993",
+  "genere": "Pop",
+  "descrizione": "Il viaggio zaino in spalla della generazione anni '90.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Il Pappagallo"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Sei Un Mito"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Non Ci Spezziamo"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Come Mai"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Rotta X Casa Di Dio"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Nord Sud Ovest Est"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Ma Perché"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Weekend"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Cumuli"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Nella Notte"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Caterina (Aeroplano)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "L'ultimo bicchiere (Demo Version)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 13,
+    "titolo": "Sei un mito (Stefano Secchi Remix)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 14,
+    "titolo": "Come mai (Bliss Team Remix)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 15,
+    "titolo": "Nord sud ovest est (Datura Sonora Remix)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 16,
+    "titolo": "Nella notte (Molella Remix)"
+   }
+  ],
+  "cartella": "nord-sud-ovest-est",
+  "cover": "img/vinile/nord-sud-ovest-est/cover.jpg"
+ },
+ {
+  "artista": "AC/DC",
+  "album": "Back in Black",
+  "anno": "1980",
+  "genere": "Hard rock",
+  "descrizione": "Un muro di suono dedicato alla memoria di Bon Scott.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Hells Bells"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Shoot to Thrill"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "What Do You Do for Money Honey"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Givin the Dog a Bone"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Let Me Put My Love Into You"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Back In Black"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "You Shook Me All Night Long"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Have a Drink On Me"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Shake a Leg"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Rock and Roll Ain't Noise Pollution"
+   }
+  ],
+  "cartella": "back-in-black",
+  "cover": "img/vinile/back-in-black/cover.jpg"
+ },
+ {
+  "artista": "Adele",
+  "album": "21",
+  "anno": "2011",
+  "genere": "Pop soul",
+  "descrizione": "Emozioni crude e una potenza vocale senza precedenti.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Rolling in the Deep"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Rumour Has It"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Turning Tables"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Don't You Remember"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Set Fire to the Rain"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "He Won't Go"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Take It All"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "I'll Be Waiting"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "One and Only"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Lovesong"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Someone Like You"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "I Found a Boy"
+   }
+  ],
+  "cartella": "adele-21",
+  "cover": "img/vinile/adele-21/cover.jpg"
+ },
+ {
+  "artista": "Amy Winehouse",
+  "album": "Back To Black",
+  "anno": "2006",
+  "genere": "Contemporary R&B",
+  "descrizione": "Un'anima tormentata e una voce jazz prestata al soul moderno.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Rehab"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "You Know I'm No Good"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Me & Mr. Jones"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Just Friends"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Back to Black"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Love Is a Losing Game"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Tears Dry On Their Own"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Wake Up Alone"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Some Unholy War"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "He Can Only Hold Her"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Addicted"
+   }
+  ],
+  "cartella": "back-to-black-amy",
+  "cover": "img/vinile/back-to-black-amy/cover.jpg"
+ },
+ {
+  "artista": "Arctic Monkeys",
+  "album": "AM",
+  "anno": "2013",
+  "genere": "Indie rock",
+  "descrizione": "Riff magnetici e un sound notturno e sexy.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Do I Wanna Know?"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "R U Mine?"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "One for the Road"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Arabella"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "I Want It All"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "No. 1 Party Anthem"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Mad Sounds"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Fireside"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Why'd You Only Call Me When You're High?"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Snap Out of It"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Knee Socks"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "I Wanna Be Yours"
+   }
+  ],
+  "cartella": "am",
+  "cover": "img/vinile/am/cover.jpg"
+ },
+ {
+  "artista": "Articolo 31",
+  "album": "Italiano Medio",
+  "anno": "2003",
+  "genere": "Rap rock",
+  "descrizione": "L'ironia di J-Ax che fotografa i vizi dell'Italia.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Prima qualità"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Bestie mutanti"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "La mia ragazza Mena (feat. Bruno De Filippi)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "La canzone del dito"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Senza dubbio"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "La nuova stella del pop (numero 1 in Italia)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "A pugni col mondo"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Caravita"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "I consigli di un pirla"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "1972"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Manate"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Cara mia ex"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 13,
+    "titolo": "L'Italiano medio"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 14,
+    "titolo": "Sputate al re"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 15,
+    "titolo": "La finestra"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 16,
+    "titolo": "Commodore 64 Vs PC"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 17,
+    "titolo": "Il mio viaggio"
+   }
+  ],
+  "cartella": "italiano-medio",
+  "cover": "img/vinile/italiano-medio/cover.jpg"
+ },
+ {
+  "artista": "Corinne Bailey Rae",
+  "album": "Corinne Bailey Rae",
+  "anno": "2006",
+  "genere": "R&B",
+  "descrizione": "Soul delicato e solare, perfetto per il relax.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Like a Star"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Enchantment"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Put Your Records On"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Till It Happens to You"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Trouble Sleeping"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Call Me When You Get This"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Choux Pastry Heart"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Breathless"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "I'd Like To"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Butterfly"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Seasons Change"
+   }
+  ],
+  "cartella": "corinne-bailey-rae",
+  "cover": "img/vinile/corinne-bailey-rae/cover.jpg"
+ },
+ {
+  "artista": "Earth, Wind & Fire",
+  "album": "Greatest Hits Vol 1",
+  "anno": "1978",
+  "genere": "R&B",
+  "descrizione": "Il groove assoluto che ha fatto ballare il mondo intero.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Shining Star"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "That's the Way of the World"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "September"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Can't Hide Love"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Got to Get You Into My Life"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Sing a Song"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Gratitude"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Serpentine Fire"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Fantasy"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Kalimba Story"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Mighty Mighty"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Reasons"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 13,
+    "titolo": "Saturday Nite"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 14,
+    "titolo": "Let's Groove"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 15,
+    "titolo": "Boogie Wonderland (with The Emotions)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 16,
+    "titolo": "After the Love Has Gone"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 17,
+    "titolo": "Getaway"
+   }
+  ],
+  "cartella": "earth-wind-fire-hits",
+  "cover": "img/vinile/earth-wind-fire-hits/cover.jpg"
+ },
+ {
+  "artista": "Etta James",
+  "album": "At Last!",
+  "anno": "1960",
+  "genere": "R&B / Blues",
+  "descrizione": "La voce definitiva del blues e dell'R&B classico.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Anything To Say You're Mine"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "My Dearest Darling"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Trust In Me"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "A Sunday Kind of Love"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Tough Mary"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "I Just Want To Make Love To You"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "At Last"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "All I Could Do Was Cry"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Stormy Weather"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Girl of My Dreams"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "My Heart Cries (feat. Harvey Fuqua)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Spoonful"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 13,
+    "titolo": "It's a Crying Shame"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 14,
+    "titolo": "If I Can't Have You (feat. Harvey Fuqua)"
+   }
+  ],
+  "cartella": "at-last",
+  "cover": "img/vinile/at-last/cover.jpg"
+ },
+ {
+  "artista": "Evanescence",
+  "album": "Fallen",
+  "anno": "2003",
+  "genere": "Nu metal",
+  "descrizione": "Gothic rock potente con la voce angelica di Amy Lee.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Going Under"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Bring Me to Life"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Everybody's Fool"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "My Immortal"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Haunted"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Tourniquet"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Imaginary"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Taking Over Me"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Hello"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "My Last Breath"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Whisper"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "My Immortal (Band Version)"
+   }
+  ],
+  "cartella": "fallen",
+  "cover": "img/vinile/fallen/cover.jpg"
+ },
+ {
+  "artista": "Franz Ferdinand",
+  "album": "Franz Ferdinand",
+  "anno": "2004",
+  "genere": "Indie rock",
+  "descrizione": "Il disco che ha fatto ballare tutta l'Europa indie.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Jacqueline"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Tell Her Tonight"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Take Me Out"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "The Dark of the Matinée"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Auf Achse"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Cheating On You"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "This Fire"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Darts of Pleasure"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Michael"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Come On Home"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "40'"
+   }
+  ],
+  "cartella": "franz-ferdinand",
+  "cover": "img/vinile/franz-ferdinand/cover.jpg"
+ },
+ {
+  "artista": "Goo Goo Dolls",
+  "album": "Dizzy Up the Girl",
+  "anno": "1998",
+  "genere": "Rock alternativo",
+  "descrizione": "Contiene la celeberrima Iris, un pezzo di storia degli anni '90.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Dizzy"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Slide"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Broadway"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "January Friend"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Black Balloon"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Bullet Proof"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Amigone"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "All Eyes on Me"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Full Forever"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Acoustic #3"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Iris"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Extra Pale"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 13,
+    "titolo": "Hate This Place"
+   }
+  ],
+  "cartella": "dizzy-up-the-girl",
+  "cover": "img/vinile/dizzy-up-the-girl/cover.jpg"
+ },
+ {
+  "artista": "Goo Goo Dolls",
+  "album": "Chaos In Bloom",
+  "anno": "2022",
+  "genere": "Rock Alternativo",
+  "descrizione": "Il ritorno alle sonorità rock più classiche della band.",
+  "video": "",
+  "tracklist": [],
+  "cartella": "chaos-in-bloom",
+  "cover": "img/vinile/chaos-in-bloom/cover.jpg"
+ },
+ {
+  "artista": "Greta Van Fleet",
+  "album": "From The Fires",
+  "anno": "2017",
+  "genere": "Hard rock",
+  "descrizione": "Il ritorno del rock classico con una voce che ricorda i Led Zeppelin.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Safari Song"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Edge of Darkness"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Flower Power"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "A Change is Gonna Come"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Highway Tune"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Meet On the Ledge"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Talk On the Street"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Black Smoke Rising"
+   }
+  ],
+  "cartella": "from-the-fires",
+  "cover": "img/vinile/from-the-fires/cover.jpg"
+ },
+ {
+  "artista": "Guns N' Roses",
+  "album": "Appetite for destruction",
+  "anno": "1987",
+  "genere": "Hard rock",
+  "descrizione": "Energia pura, il miglior album d'esordio hard rock di sempre.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Appetite for Destruction"
+   }
+  ],
+  "cartella": "appetite-for-destruction",
+  "cover": "img/vinile/appetite-for-destruction/cover.jpg"
+ },
+ {
+  "artista": "Imagine Dragons",
+  "album": "Night Visions",
+  "anno": "2012",
+  "genere": "Rock alternativo",
+  "descrizione": "L'esordio che ha dominato le radio di tutto il mondo.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Radioactive"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Tiptoe"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "It's Time"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Demons"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "On Top of the World"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Amsterdam"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Hear Me"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Every Night"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Bleeding Out"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Underdog"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Nothing Left to Say / Rocks"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Working Man"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 13,
+    "titolo": "Fallen"
+   }
+  ],
+  "cartella": "night-visions",
+  "cover": "img/vinile/night-visions/cover.jpg"
+ },
+ {
+  "artista": "Jackson 5",
+  "album": "ABC",
+  "anno": "1970",
+  "genere": "R&B/Soul",
+  "descrizione": "L'energia contagiosa di un giovanissimo Michael Jackson.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "The Love You Save"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "One More Chance"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "ABC"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "2-4-6-8"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "(Come 'Round Here) I'm the One You Need"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Don't Know Why I Love You"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Never Had a Dream Come True"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "True Love Can Be Beautiful"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "La La (Means I Love You)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "I'll Bet You"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "I Found That Girl"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "The Young Folks"
+   }
+  ],
+  "cartella": "abc",
+  "cover": "img/vinile/abc/cover.jpg"
+ },
+ {
+  "artista": "King E. Ben",
+  "album": "Don'T Play That Song",
+  "anno": "1962",
+  "genere": "Soul",
+  "descrizione": "Puro soul anni '60, un classico intramontabile.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Don't Play That Song (You Lied)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Ecstasy"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "On the Horizon"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Show Me the Way"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Here Comes the Night"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "First Taste of Love"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Stand By Me"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Yes"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Young Boy Blues"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "The Hermit of Misty Mountain"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "I Promise Love"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Brace Yourself"
+   }
+  ],
+  "cartella": "dont-play-that-song",
+  "cover": "img/vinile/dont-play-that-song/cover.jpg"
+ },
+ {
+  "artista": "Lewis Capaldi",
+  "album": "Divinely Uninspired",
+  "anno": "2019",
+  "genere": "Pop/Soul",
+  "descrizione": "L'esordio record del re delle ballate moderne.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Grace (Instrumental)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Bruises (Instrumental)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Hold Me While You Wait (Instrumental)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Slide Away (Instrumental)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Maybe (Instrumental)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Forever (Instrumental)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "One (Instrumental)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Don't Get Me Wrong (Instrumental)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Hollywood (Instrumental)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Lost on You (Instrumental)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Fade (Instrumental)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Headspace (Instrumental)"
+   }
+  ],
+  "cartella": "divinely-uninspired",
+  "cover": "img/vinile/divinely-uninspired/cover.jpg"
+ },
+ {
+  "artista": "Lewis Capaldi",
+  "album": "Broken By Desire",
+  "anno": "2023",
+  "genere": "Pop/Soul",
+  "descrizione": "Canzoni d'amore struggenti e sincerità disarmante.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Forget Me"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Wish You The Best"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Pointless"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Heavenly Kind Of State Of Mind"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Haven't You Ever Been In Love Before?"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Love The Hell Out Of You"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Burning"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Any Kind Of Life"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "The Pretender"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Leave Me Slowly"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "How This Ends"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "How I'm Feeling Now"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 13,
+    "titolo": "How I'm Feeling Now (Orchestral Version)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 14,
+    "titolo": "Burning (Orchestral Version)"
+   }
+  ],
+  "cartella": "broken-by-desire",
+  "cover": "img/vinile/broken-by-desire/cover.jpg"
+ },
+ {
+  "artista": "Linkin Park",
+  "album": "From Zero",
+  "anno": "2024",
+  "genere": "Alternative metal",
+  "descrizione": "Il nuovo inizio dopo anni di silenzio.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Papercut"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "One Step Closer"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "With You"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Points of Authority"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Crawling"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Runaway"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "By Myself"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "In the End"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "A Place for My Head"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Forgotten"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Cure for the Itch"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Pushing Me Away"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 13,
+    "titolo": "High Voltage (Bonus Track)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 14,
+    "titolo": "My December (Bonus Track)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 15,
+    "titolo": "Pts.Of.Athrty (The Crystal Method Remix)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 16,
+    "titolo": "Papercut (Live at Milton Keynes)"
+   }
+  ],
+  "cartella": "from-zero",
+  "cover": "img/vinile/from-zero/cover.jpg"
+ },
+ {
+  "artista": "Mannarino",
+  "album": "Supersantos",
+  "anno": "2011",
+  "genere": "Folk rock",
+  "descrizione": "Storie di strada e poesia popolare romana.",
+  "video": "",
+  "tracklist": [],
+  "cartella": "supersantos",
+  "cover": "img/vinile/supersantos/cover.jpg"
+ },
+ {
+  "artista": "Metallica",
+  "album": "Metallica (The Black Album)",
+  "anno": "1991",
+  "genere": "Heavy metal",
+  "descrizione": "Il disco che ha portato il metal nelle classifiche mondiali.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Enter Sandman"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Sad But True"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Holier Than Thou"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "The Unforgiven"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Wherever I May Roam"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Don't Tread On Me"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Through the Never"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Nothing Else Matters"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Of Wolf and Man"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "The God That Failed"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "My Friend of Misery"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "The Struggle Within"
+   }
+  ],
+  "cartella": "metallica-black",
+  "cover": "img/vinile/metallica-black/cover.jpg"
+ },
+ {
+  "artista": "Michael Jackson",
+  "album": "Bad",
+  "anno": "1987",
+  "genere": "Pop / Dance",
+  "descrizione": "Il re del pop al suo apice creativo dopo Thriller.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Bad"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "The Way You Make Me Feel"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Speed Demon"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Liberian Girl"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Just Good Friends"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Another Part of Me"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Man In the Mirror"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "I Just Can't Stop Loving You"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Dirty Diana"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Smooth Criminal"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Leave Me Alone"
+   }
+  ],
+  "cartella": "bad",
+  "cover": "img/vinile/bad/cover.jpg"
+ },
+ {
+  "artista": "Miles Davis",
+  "album": "Kind of Blue",
+  "anno": "1959",
+  "genere": "Modal jazz",
+  "descrizione": "Il capolavoro del jazz modale, un disco che non stanca mai.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "So What"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Freddie Freeloader"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Blue In Green"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "All Blues"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Flamenco Sketches"
+   }
+  ],
+  "cartella": "kind-of-blue",
+  "cover": "img/vinile/kind-of-blue/cover.jpg"
+ },
+ {
+  "artista": "Muse",
+  "album": "Black Holes & Revelations",
+  "anno": "2006",
+  "genere": "Rock alternativo",
+  "descrizione": "Un mix epico di rock, elettronica e fantascienza.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Take a Bow"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Starlight"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Supermassive Black Hole"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Map of the Problematique"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Soldier's Poem"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Invincible"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Assassin"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Exo-Politics"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "City of Delusion"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Hoodoo"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Knights of Cydonia"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Glorious (Bonus Track)"
+   }
+  ],
+  "cartella": "black-holes",
+  "cover": "img/vinile/black-holes/cover.jpg"
+ },
+ {
+  "artista": "Nina Simone",
+  "album": "Little Girl Blue",
+  "anno": "1958",
+  "genere": "Jazz",
+  "descrizione": "L'eleganza e la forza di una delle voci più iconiche del jazz.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Mood Indigo (2021 - Stereo Remaster)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Don't Smoke in Bed (2021 - Stereo Remaster)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "He Needs Me (2021 - Stereo Remaster)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Little Girl Blue (2021 - Stereo Remaster)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Love Me or Leave Me (2021 - Stereo Remaster)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "My Baby Just Cares for Me (2021 - Stereo Remaster)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Good Bait (2021 - Stereo Remaster)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Plain Gold Ring (2021 - Stereo Remaster)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "You'll Never Walk Alone (2021 - Stereo Remaster)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "I Loves You, Porgy (2021 - Stereo Remaster)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Central Park Blues (2021 - Stereo Remaster)"
+   }
+  ],
+  "cartella": "little-girl-blue",
+  "cover": "img/vinile/little-girl-blue/cover.jpg"
+ },
+ {
+  "artista": "Nirvana",
+  "album": "Nevermind",
+  "anno": "1991",
+  "genere": "Grunge",
+  "descrizione": "Il disco che ha definito una generazione.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Nevermind"
+   }
+  ],
+  "cartella": "nevermind",
+  "cover": "img/vinile/nevermind/cover.jpg"
+ },
+ {
+  "artista": "Ozzy Osbourne",
+  "album": "Blizzard of Ozz",
+  "anno": "1980",
+  "genere": "Heavy metal",
+  "descrizione": "L'inizio della carriera solista del Principe delle Tenebre.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "I Don't Know"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Crazy Train"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Goodbye to Romance"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Dee"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Suicide Solution"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Mr. Crowley"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "No Bone Movies"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Revelation (Mother Earth)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Steal Away (The Night)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "You Looking at Me, Looking at You"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Goodbye to Romance (2010 Guitar & Vocal Mix)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "RR (Outtake from \"Blizzard of Ozz\" Sessions)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 13,
+    "titolo": "I Don't Know (Live from Blizzard of Ozz Tour)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 14,
+    "titolo": "Crazy Train (Live from Blizzard of Ozz Tour)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 15,
+    "titolo": "Mr. Crowley (Live from Blizzard of Ozz Tour)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 16,
+    "titolo": "Revelation (Mother Earth) [Live from Blizzard of Ozz Tour]"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 17,
+    "titolo": "Steal Away (The Night) [Live from Blizzard of Ozz Tour]"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 18,
+    "titolo": "Suicide Solution (Live from Blizzard of Ozz Tour)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 19,
+    "titolo": "You Said It All (Live)"
+   }
+  ],
+  "cartella": "blizzard-of-ozz",
+  "cover": "img/vinile/blizzard-of-ozz/cover.jpg"
+ },
+ {
+  "artista": "Pearl Jam",
+  "album": "Ten",
+  "anno": "1991",
+  "genere": "Grunge / Rock alternativo",
+  "descrizione": "L'anima di Seattle racchiusa in un disco potente e cupo.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Oceans (Live MTV Unplugged)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "State of Love and Trust (Live MTV Unplugged)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Alive (Live MTV Unplugged)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Black (Live MTV Unplugged)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Jeremy (Live MTV Unplugged)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Even Flow (Live MTV Unplugged)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Porch (Live MTV Unplugged)"
+   }
+  ],
+  "cartella": "ten",
+  "cover": "img/vinile/ten/cover.jpg"
+ },
+ {
+  "artista": "Pino Daniele",
+  "album": "Nero a Metà",
+  "anno": "1980",
+  "genere": "Blues / Canzone napoletana",
+  "descrizione": "Il blues mediterraneo che ha cambiato la musica italiana.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "I Say I' Sto Ccà"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Musica Musica"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Quanno Chiove"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Puozze Passà' Nu Guaio"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Voglio Di Più"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Appocundria"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "A Me Me Piace 'O Blues"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "E So' Cuntento 'E Sta'"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Nun Me Scoccià"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Alleria"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "A Testa In Giù"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Sotto 'O Sole"
+   }
+  ],
+  "cartella": "nero-a-meta",
+  "cover": "img/vinile/nero-a-meta/cover.jpg"
+ },
+ {
+  "artista": "Queen",
+  "album": "A Night At The Opera",
+  "anno": "1975",
+  "genere": "Progressive rock",
+  "descrizione": "L'opera rock definitiva, contiene Bohemian Rhapsody.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Death On Two Legs (Dedicated To...)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Lazing On a Sunday Afternoon"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "I'm In Love With My Car"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "You're My Best Friend"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "'39"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Sweet Lady"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Seaside Rendezvous"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "The Prophet's Song"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Love of My Life"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Good Company"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Bohemian Rhapsody"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "God Save the Queen"
+   }
+  ],
+  "cartella": "night-at-the-opera",
+  "cover": "img/vinile/night-at-the-opera/cover.jpg"
+ },
+ {
+  "artista": "Radiohead",
+  "album": "The Bends",
+  "anno": "1995",
+  "genere": "Alternative rock",
+  "descrizione": "Il passaggio verso il rock sperimentale e malinconico.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Planet Telex"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "The Bends"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "High and Dry"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Fake Plastic Trees"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Bones"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "(Nice Dream)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Just"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "My Iron Lung"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Bullet Proof ... I Wish I Was"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Black Star"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Sulk"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Street Spirit (Fade Out)"
+   }
+  ],
+  "cartella": "the-bends",
+  "cover": "img/vinile/the-bends/cover.jpg"
+ },
+ {
+  "artista": "Ray Charles",
+  "album": "What'd I Say",
+  "anno": "1959",
+  "genere": "R&B / Soul",
+  "descrizione": "Il disco che ha fuso gospel e blues creando il soul.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "What'd I Say, Pt. 1"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Jumpin' In the Morning"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "You Be My Baby (Stereo Version)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Tell Me How Do You Feel (Stereo Version)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "What Kind of Man Are You"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Rockhouse, Pts. 1 & 2"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Roll With My Baby"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Tell All the World About You (Stereo Version)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "My Bonnie (Stereo Version)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "That's Enough"
+   }
+  ],
+  "cartella": "whatd-i-say",
+  "cover": "img/vinile/whatd-i-say/cover.jpg"
+ },
+ {
+  "artista": "Ray Charles",
+  "album": "Genius Sings The Blues",
+  "anno": "1961",
+  "genere": "R&B / Blues / Soul",
+  "descrizione": "Ray Charles nel suo elemento naturale: il blues.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Early In the Mornin'"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Hard Times (No One Knows Better Than I)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "The Midnight Hour"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "(Night Time Is) The Right Time"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Feelin' Sad"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Ray's Blues"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "I'm Movin' On (Stereo Version)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "I Believe to My Soul"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Nobody Cares"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Mr. Charles' Blues"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Some Day Baby (LP Version)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "I Wonder Who"
+   }
+  ],
+  "cartella": "genius-sings-the-blues",
+  "cover": "img/vinile/genius-sings-the-blues/cover.jpg"
+ },
+ {
+  "artista": "Sam Smith",
+  "album": "In The Lonely Hour",
+  "anno": "2014",
+  "genere": "Pop / Soul / R&B",
+  "descrizione": "Una voce incredibile che arriva dritta al cuore.",
+  "video": "",
+  "tracklist": [],
+  "cartella": "in-the-lonely-hour",
+  "cover": "img/vinile/in-the-lonely-hour/cover.jpg"
+ },
+ {
+  "artista": "Santana",
+  "album": "Moonflower",
+  "anno": "1977",
+  "genere": "Rock",
+  "descrizione": "Un mix perfetto di energia live e precisione in studio.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Dawn / Go Within"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Carnaval (Live)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Let the Children Play (Live)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Jugando (Live)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "I'll Be Waiting"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Zulu"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Bahia"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Black Magic Woman / Gypsy Queen (Live)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Dance Sister Dance (Baila Mi Hermana) [Live]"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Europa (Earth's Cry Heaven's Smile) [Live]"
+   },
+   {
+    "disco": 2,
+    "lato": "A",
+    "n": 1,
+    "titolo": "She's Not There"
+   },
+   {
+    "disco": 2,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Flor d'Luna (Moonflower)"
+   },
+   {
+    "disco": 2,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Soul Sacrifice / Head, Hands & Feet (Live)"
+   },
+   {
+    "disco": 2,
+    "lato": "A",
+    "n": 4,
+    "titolo": "El Morocco"
+   },
+   {
+    "disco": 2,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Transcendance"
+   },
+   {
+    "disco": 2,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Savor / Toussaint L'Overture (Live)"
+   }
+  ],
+  "cartella": "moonflower",
+  "cover": "img/vinile/moonflower/cover.jpg"
+ },
+ {
+  "artista": "The Cranberries",
+  "album": "No Need to Argue",
+  "anno": "1994",
+  "genere": "Rock Alternativo",
+  "descrizione": "Il disco di Zombie, un capolavoro di Dolores O'Riordan.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Ode To My Family (2025 Remastered)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "I Can't Be With You (2025 Remastered)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "Twenty One (2025 Remastered)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Zombie (2025 Remastered)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Empty (2025 Remastered)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Everything I Said (2025 Remastered)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "The Icicle Melts (2025 Remastered)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Disappointment (2025 Remastered)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Ridiculous Thoughts (2025 Remastered)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Dreaming My Dreams (2025 Remastered)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "Yeats' Grave (2025 Remastered)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Daffodil Lament (2025 Remastered)"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 13,
+    "titolo": "No Need To Argue (2025 Remastered)"
+   }
+  ],
+  "cartella": "no-need-to-argue",
+  "cover": "img/vinile/no-need-to-argue/cover.jpg"
+ },
+ {
+  "artista": "The Doors",
+  "album": "The Doors",
+  "anno": "1967",
+  "genere": "Rock psichedelico",
+  "descrizione": "L'esordio folgorante di Jim Morrison e soci.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Break On Through (To The Other Side)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Soul Kitchen"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "The Crystal Ship"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Twentieth Century Fox"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Alabama Song (Whisky Bar)"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Light My Fire"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Back Door Man"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "I Looked At You"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "End Of The Night"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Take It As It Comes"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "The End"
+   }
+  ],
+  "cartella": "the-doors",
+  "cover": "img/vinile/the-doors/cover.jpg"
+ },
+ {
+  "artista": "The Fray",
+  "album": "The Fray",
+  "anno": "2009",
+  "genere": "Rock alternativo",
+  "descrizione": "Melodie al pianoforte cariche di emozione.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Syndicate"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Absolute"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "You Found Me"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "Say When"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Never Say Never"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Where the Story Ends"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Enough for Now"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Ungodly Hour"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "We Build Then We Break"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "Happiness"
+   }
+  ],
+  "cartella": "the-fray",
+  "cover": "img/vinile/the-fray/cover.jpg"
+ },
+ {
+  "artista": "The Verve",
+  "album": "Urban Hymns",
+  "anno": "1997",
+  "genere": "Britpop",
+  "descrizione": "Contiene Bitter Sweet Symphony, un inno generazionale.",
+  "video": "",
+  "tracklist": [
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 1,
+    "titolo": "Bitter Sweet Symphony"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 2,
+    "titolo": "Sonnet"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 3,
+    "titolo": "The Rolling People"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 4,
+    "titolo": "The Drugs Don't Work"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 5,
+    "titolo": "Catching the Butterfly"
+   },
+   {
+    "disco": 1,
+    "lato": "A",
+    "n": 6,
+    "titolo": "Neon Wilderness"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 7,
+    "titolo": "Space and Time"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 8,
+    "titolo": "Weeping Willow"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 9,
+    "titolo": "Lucky Man"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 10,
+    "titolo": "One Day"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 11,
+    "titolo": "This Time"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 12,
+    "titolo": "Velvet Morning"
+   },
+   {
+    "disco": 1,
+    "lato": "B",
+    "n": 13,
+    "titolo": "Come On"
+   }
+  ],
+  "cartella": "urban-hymns",
+  "cover": "img/vinile/urban-hymns/cover.jpg"
+ },
+ {
+  "artista": "Tiromancino",
+  "album": "Ho Cambiato Tante Case",
+  "anno": "2021",
+  "genere": "Pop",
+  "descrizione": "Testi profondi e melodie avvolgenti di Federico Zampaglione.",
+  "video": "",
+  "tracklist": [],
+  "cartella": "ho-cambiato-tante-case",
+  "cover": "img/vinile/ho-cambiato-tante-case/cover.jpg"
+ }
+]

@@ -1,0 +1,104 @@
+/**
+ * DATI.JS - Da dove arrivano vinili, trekking e citazioni.
+ *
+ *   Dati.carica("vinili")  ->  Promise<{ elenco: [...], fonte: "firebase" | "file" }>
+ *
+ * - Se in js/firebase-config.js c'è la configurazione, legge dal Realtime Database
+ *   (nodi /vinili, /trekking, /citazioni): quello che inserisci dalla pagina admin
+ *   compare subito sul sito, senza commit.
+ * - Se Firebase non è configurato, non risponde o il nodo è vuoto,
+ *   usa i file JSON in dati/ (il sito funziona comunque).
+ *
+ * Ogni elemento letto dal database ha anche "id" (la sua chiave nel database).
+ * Usato anche da admin.js tramite Dati.firebase(["auth", "database"]).
+ */
+window.Dati = (function () {
+    const SDK = "https://www.gstatic.com/firebasejs/10.7.0/";
+    const FILE = {
+        vinili: "dati/vinili/vinili.json",
+        trekking: "dati/trekking/trekking.json",
+        citazioni: "dati/citazioni/citazioni.json"
+    };
+    const ATTESA_MAX = 6000; // ms: oltre, si passa ai file
+
+    const scriptCaricati = {};
+    function caricaScript(src) {
+        if (!scriptCaricati[src]) {
+            scriptCaricati[src] = new Promise((resolve, reject) => {
+                const s = document.createElement("script");
+                s.src = src;
+                s.onload = resolve;
+                s.onerror = () => reject(new Error("Impossibile caricare " + src));
+                document.head.appendChild(s);
+            });
+        }
+        return scriptCaricati[src];
+    }
+
+    /** Carica l'SDK di Firebase (solo i moduli che servono) e restituisce `firebase`, oppure null. */
+    async function caricaFirebase(moduli = ["database"]) {
+        if (!window.FIREBASE_CONFIG) return null;
+        await caricaScript(SDK + "firebase-app-compat.js");
+        await Promise.all(moduli.map(m => caricaScript(SDK + `firebase-${m}-compat.js`)));
+        if (!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
+        return firebase;
+    }
+
+    function conLimite(promessa, ms) {
+        return Promise.race([
+            promessa,
+            new Promise((_, reject) => setTimeout(() => reject(new Error("tempo scaduto")), ms))
+        ]);
+    }
+
+    async function daFirebase(raccolta) {
+        const fb = await window.Dati.firebase(["database"]);
+        if (!fb) return null;
+        const snap = await conLimite(fb.database().ref(raccolta).get(), ATTESA_MAX);
+        if (!snap.exists()) return null;
+        return Object.entries(snap.val()).map(([id, valore]) => ({ ...valore, id }));
+    }
+
+    async function daFile(raccolta) {
+        const res = await fetch(FILE[raccolta]);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const dati = await res.json();
+        return Array.isArray(dati) ? dati : [];
+    }
+
+    async function carica(raccolta) {
+        try {
+            const elenco = await daFirebase(raccolta);
+            if (elenco && elenco.length) return { elenco, fonte: "firebase" };
+        } catch (e) {
+            console.warn(`Firebase non disponibile per "${raccolta}", uso il file:`, e.message);
+        }
+        return { elenco: await daFile(raccolta), fonte: "file" };
+    }
+
+    /**
+     * Le pagine della versione 2 stanno in v2/, le immagini nella cartella img/ comune
+     * (la usano sia v1 che v2). Nei dati i percorsi sono scritti dalla radice del sito
+     * ("img/trekking/…"): qui diventano "../img/trekking/…". Indirizzi web completi restano uguali.
+     */
+    function url(percorso) {
+        const p = String(percorso || "");
+        if (!p || /^(https?:|data:|\/|\.\.\/)/i.test(p)) return p;
+        return "../" + p;
+    }
+
+    /**
+     * Identificativo di un'uscita (usato nell'indirizzo escursione.html?id=…).
+     * Dal database è la sua chiave; dai file è costruito come la chiave dell'importazione
+     * (titolo + data, in minuscolo e senza accenti), così l'indirizzo è lo stesso in entrambi i casi.
+     */
+    function slug(testo) {
+        return String(testo || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "voce";
+    }
+    function idTrek(t) {
+        return t.id || slug(`${t.titolo}-${t.data || (t.date && t.date.da) || ""}`);
+    }
+
+    return { carica, firebase: caricaFirebase, daFile, FILE, url, slug, idTrek };
+})();

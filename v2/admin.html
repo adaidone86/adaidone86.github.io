@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Gestione sito - Antonino Daidone</title>
+    <link rel="icon" type="image/png" href="../img/ico/banana.png">
+
+    <!-- Ogni CSS ha due versioni: desktop (oltre 768px) e telefono (fino a 768px). -->
+    <link rel="stylesheet" href="css/desktop/admin.css" media="not all and (max-width: 768px)">
+    <link rel="stylesheet" href="css/mobile/admin.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<header class="admin-top">
+    <a href="index.html" class="admin-logo" title="Torna al sito">🍌 Gestione sito</a>
+    <div class="admin-utente" id="admin-utente" hidden>
+        <span id="admin-email"></span>
+        <button class="btn btn-piccolo" id="btn-esci"><i class="fa-solid fa-right-from-bracket"></i> Esci</button>
+    </div>
+</header>
+
+<main class="admin-main">
+
+    <!-- Avvisi (configurazione mancante, account non abilitato, ...) -->
+    <div class="avviso" id="avviso" hidden></div>
+
+    <!-- LOGIN -->
+    <section class="riquadro login" id="sez-login" hidden>
+        <h1>Accedi</h1>
+        <p class="nota">Solo per Antonino: da qui si aggiungono e modificano vinili, trekking e citazioni.</p>
+        <form id="form-login">
+            <label>Email <input type="email" id="login-email" autocomplete="username" required></label>
+            <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
+            <button type="submit" class="btn btn-primario">Entra</button>
+            <p class="errore" id="login-errore" hidden></p>
+        </form>
+    </section>
+
+    <!-- AREA DI GESTIONE -->
+    <section id="sez-gestione" hidden>
+        <nav class="schede" role="tablist">
+            <button class="scheda attiva" data-scheda="vinili">💿 Vinili</button>
+            <button class="scheda" data-scheda="trekking">🥾 Trekking</button>
+            <button class="scheda" data-scheda="citazioni">💡 Citazioni</button>
+            <button class="scheda" data-scheda="importa">📦 Importa / Backup</button>
+        </nav>
+
+        <!-- Elenco + modulo, uguale per vinili / trekking / citazioni -->
+        <div class="area" id="area-raccolta">
+            <aside class="elenco riquadro">
+                <div class="elenco-testa">
+                    <input type="search" id="elenco-cerca" placeholder="Cerca...">
+                    <button class="btn btn-primario" id="btn-nuovo"><i class="fa-solid fa-plus"></i> Nuovo</button>
+                </div>
+                <p class="nota" id="elenco-conteggio"></p>
+                <ul id="elenco-voci"></ul>
+            </aside>
+
+            <section class="modulo riquadro">
+                <h2 id="modulo-titolo">Nuovo</h2>
+                <form id="modulo" novalidate></form>
+                <div class="azioni">
+                    <button class="btn btn-primario" id="btn-salva"><i class="fa-solid fa-floppy-disk"></i> Salva</button>
+                    <button class="btn" id="btn-annulla">Annulla</button>
+                    <button class="btn btn-pericolo" id="btn-elimina" hidden><i class="fa-solid fa-trash"></i> Elimina</button>
+                </div>
+                <p class="esito" id="esito" hidden></p>
+            </section>
+        </div>
+
+        <!-- Importa / backup -->
+        <div class="area riquadro" id="area-importa" hidden>
+            <h2>Importa i dati attuali</h2>
+            <p class="nota">
+                Da fare una volta sola, all'inizio: copia nel database i dati che oggi stanno nei file JSON del sito.
+                Se il database contiene già dei dati, ti viene chiesto se sostituirli.
+            </p>
+            <div class="azioni">
+                <button class="btn" data-importa="vinili">💿 Importa vinili</button>
+                <button class="btn" data-importa="trekking">🥾 Importa trekking</button>
+                <button class="btn" data-importa="citazioni">💡 Importa citazioni</button>
+            </div>
+
+            <h2>Copia di sicurezza</h2>
+            <p class="nota">Scarica tutto il contenuto del database in un file JSON, da tenere da parte.</p>
+            <div class="azioni">
+                <button class="btn" id="btn-backup"><i class="fa-solid fa-download"></i> Scarica backup</button>
+            </div>
+            <p class="esito" id="esito-importa" hidden></p>
+        </div>
+    </section>
+</main>
+
+<!-- Suggerimenti per i campi -->
+<datalist id="lista-icone">
+    <option value="fa-mountain">Montagna</option>
+    <option value="fa-fire-flame-curved">Vulcano / fuoco</option>
+    <option value="fa-map-location-dot">Mappa</option>
+    <option value="fa-tree">Bosco</option>
+    <option value="fa-briefcase">Zaino</option>
+    <option value="fa-snowflake">Neve</option>
+    <option value="fa-shoe-prints">Impronte</option>
+    <option value="fa-compass">Bussola</option>
+    <option value="fa-tent">Tenda</option>
+    <option value="fa-water">Mare</option>
+    <option value="fa-leaf">Foglia</option>
+    <option value="fa-seedling">Natura</option>
+    <option value="fa-map-signs">Indicazioni</option>
+</datalist>
+<datalist id="lista-guide-foto">
+    <option value="-">Nessuna guida</option>
+    <option value="img/trekking/escursionisti/av.png"></option>
+    <option value="img/trekking/escursionisti/cai.png"></option>
+    <option value="img/trekking/escursionisti/duemari.jpg"></option>
+    <option value="img/trekking/escursionisti/itinerrando.png"></option>
+    <option value="img/trekking/escursionisti/landscape.png"></option>
+    <option value="img/trekking/escursionisti/sgranar.png"></option>
+    <option value="img/trekking/escursionisti/wemeet.png"></option>
+</datalist>
+<datalist id="lista-generi"></datalist>
+<datalist id="lista-guide-nomi"></datalist>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/dati.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

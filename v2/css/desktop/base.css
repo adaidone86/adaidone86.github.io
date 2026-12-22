@@ -1,0 +1,220 @@
+/* VERSIONE DESKTOP (schermi più larghi di 768px): caricata solo lì.
+   Le modifiche qui NON toccano il telefono (css/mobile/base.css). */
+
+/* ============================================================
+   BASE.CSS - Lo stile comune a tutte le pagine della versione 2:
+   colori, caratteri, barra in alto, testata con la moneta,
+   sezioni, pulsanti, etichette, popup e footer.
+   Ogni pagina aggiunge solo il suo CSS (home.css, trekking.css, …).
+   ============================================================ */
+
+:root {
+    --giallo: #ffdb58;
+    --giallo-scuro: #e8b923;
+    --giallo-chiaro: #fff6d6;
+    --marrone: #7a5c00;
+    --inchiostro: #1a1a1a;
+    --testo: #3a3a3a;
+    --grigio: #6f6f6f;
+    --linea: #e9e4d8;
+    --carta: #fbf9f4;
+    --bianco: #ffffff;
+    --raggio: 16px;
+    --ombra: 0 10px 30px rgba(26, 26, 26, 0.08);
+    --font-titoli: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+    --font-testo: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html.popup-aperto { overflow: hidden; }
+body {
+    margin: 0;
+    font-family: var(--font-testo);
+    color: var(--testo);
+    background: var(--carta);
+    line-height: 1.65;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-titoli); color: var(--inchiostro); line-height: 1.15; margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; }
+.contenitore { width: min(1120px, 100% - 48px); margin: 0 auto; }
+
+/* ---------- Barra in alto ---------- */
+.barra {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(251, 249, 244, 0.88);
+    backdrop-filter: saturate(150%) blur(10px);
+    border-bottom: 1px solid var(--linea);
+    view-transition-name: barra;
+}
+.barra .contenitore { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-titoli); font-weight: 800; font-size: 1.15rem; color: var(--inchiostro); text-decoration: none; white-space: nowrap; }
+.logo .punto { width: 30px; height: 30px; border-radius: 50%; background: var(--giallo); display: grid; place-items: center; font-size: 1rem; }
+.menu { display: flex; align-items: center; gap: 26px; }
+.menu > a, .tendina > a { text-decoration: none; font-weight: 500; font-size: 0.95rem; color: var(--testo); position: relative; white-space: nowrap; }
+.menu > a::after, .tendina > a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--giallo-scuro); transform: scaleX(0); transition: transform 0.2s; }
+.menu > a:hover::after, .tendina > a:hover::after, .menu > a.attiva::after, .tendina > a.attiva::after { transform: scaleX(1); }
+.menu > a.attiva, .tendina > a.attiva { color: var(--inchiostro); font-weight: 600; }
+.freccina { font-size: 0.65rem; margin-left: 2px; }
+.menu .pillola { padding: 8px 16px; border-radius: 999px; background: var(--inchiostro); color: var(--giallo); font-weight: 600; }
+.menu .pillola::after { display: none; }
+.tendina { position: relative; }
+.tendina-voci {
+    position: absolute; top: 100%; left: -16px; margin-top: 14px; padding: 8px; min-width: 210px;
+    background: var(--bianco); border: 1px solid var(--linea); border-radius: 12px; box-shadow: var(--ombra);
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+}
+.tendina-voci::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; } /* ponte: il menu non si chiude passando col mouse */
+.tendina:hover .tendina-voci, .tendina:focus-within .tendina-voci { opacity: 1; visibility: visible; transform: none; }
+.tendina-voci a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; font-size: 0.95rem; }
+.tendina-voci a:hover { background: var(--giallo-chiaro); }
+.tendina-voci a.attiva { background: var(--giallo); font-weight: 600; }
+
+.btn-icona {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--linea); background: var(--bianco);
+    display: grid; place-items: center; cursor: pointer; color: var(--inchiostro); font-size: 0.95rem;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+.btn-icona:hover { background: var(--giallo); border-color: var(--giallo); }
+.menu-telefono { display: none; }
+.pannello-telefono[hidden] { display: none; }
+
+
+/* ---------- Testata delle pagine (titolo + moneta che gira) ---------- */
+.pagina-testa {
+    padding: 56px 0 48px;
+    background:
+        radial-gradient(circle at 85% 30%, rgba(255, 219, 88, 0.35), rgba(255, 219, 88, 0) 42%),
+        var(--carta);
+    border-bottom: 1px solid var(--linea);
+}
+.pagina-testa .contenitore { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+.pagina-testa h1 { font-size: clamp(2.4rem, 4.5vw, 3.6rem); letter-spacing: -0.02em; margin: 14px 0 4px; }
+.pagina-testa .frase { font-size: 1.2rem; margin: 10px 0 0; max-width: 46ch; }
+
+/* La moneta: parte dall'immagine della pagina precedente e gira su quella di questa pagina */
+.moneta-pagina { width: 190px; height: 190px; perspective: 1000px; }
+.moneta-giro {
+    position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+    animation: giroMoneta 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.4s forwards;
+}
+.moneta-giro .faccia {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    border: 6px solid var(--giallo); box-sizing: border-box; background: var(--inchiostro);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18); backface-visibility: hidden;
+}
+.moneta-giro .faccia.dietro { transform: rotateY(180deg); }
+@keyframes giroMoneta { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+
+/* ---------- Testi e componenti ---------- */
+.etichetta { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--giallo-chiaro); color: var(--marrone); font-weight: 600; font-size: 0.85rem; }
+.frase { font-size: 1.25rem; color: var(--testo); }
+.frase strong, .evidenzia { color: var(--inchiostro); background: linear-gradient(transparent 62%, var(--giallo) 62%); }
+
+section.blocco { padding: 80px 0; }
+section.blocco.stretto { padding: 56px 0; }
+section.bianco { background: var(--bianco); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.titolo-sezione { display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; }
+.titolo-sezione .numero { font-family: var(--font-titoli); color: var(--giallo-scuro); font-weight: 800; font-size: 1rem; }
+.titolo-sezione h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); letter-spacing: -0.01em; }
+.sottotitolo { color: var(--grigio); margin: -20px 0 36px; max-width: 62ch; }
+
+/* Testo lungo, comodo da leggere */
+.testo { max-width: 68ch; }
+.testo p { margin: 0 0 18px; }
+.testo strong { color: var(--inchiostro); }
+.testo.capolettera > p:first-child::first-letter { font-family: var(--font-titoli); font-weight: 800; font-size: 3.2rem; float: left; line-height: 0.9; margin: 6px 10px 0 0; color: var(--inchiostro); }
+
+.pulsanti { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s; border: 2px solid var(--inchiostro); font-family: inherit; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
+.btn-serio { background: var(--inchiostro); color: var(--bianco); }
+.btn-banana { background: var(--giallo); color: var(--inchiostro); }
+.btn-chiaro { background: transparent; color: var(--inchiostro); }
+
+.scheda { background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 24px; }
+.scheda h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.scheda p { margin: 0; color: var(--grigio); font-size: 0.95rem; line-height: 1.55; }
+.griglia-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.griglia-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.griglia-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.due-colonne { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
+
+/* Linea del tempo (Home e Lavoro) */
+.linea-tempo { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--linea); }
+.linea-tempo > li { position: relative; padding: 0 0 30px 28px; }
+.linea-tempo > li:last-child { padding-bottom: 0; }
+.linea-tempo > li::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bianco); border: 3px solid var(--giallo-scuro); }
+.linea-tempo > li.ora::before { background: var(--giallo); }
+.periodo { font-size: 0.82rem; font-weight: 600; color: var(--giallo-scuro); text-transform: uppercase; letter-spacing: 0.06em; }
+.linea-tempo h3 { font-size: 1.2rem; margin: 4px 0 6px; }
+.linea-tempo p { margin: 0 0 8px; color: var(--grigio); font-size: 0.97rem; }
+.linea-tempo ul { margin: 8px 0 0; padding-left: 18px; color: var(--grigio); font-size: 0.95rem; }
+.linea-tempo ul li { margin-bottom: 6px; }
+.linea-tempo strong { color: var(--testo); }
+
+/* Etichette (competenze, filtri, …) */
+.etichette { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.etichette span { padding: 6px 12px; border-radius: 999px; background: var(--carta); border: 1px solid var(--linea); font-size: 0.88rem; font-weight: 500; }
+.etichette span.forte { background: var(--inchiostro); color: var(--giallo); border-color: var(--inchiostro); }
+
+.riquadro-giallo { background: var(--giallo-chiaro); border: 1px solid #f3e1a0; border-radius: var(--raggio); padding: 24px; }
+.riquadro-giallo p { margin: 0 0 14px; font-size: 0.97rem; }
+.nota { font-size: 0.88rem; color: var(--grigio); }
+
+/* ---------- Comparsa scorrendo (solo con JavaScript attivo) ---------- */
+.js .compare { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .compare.visto { opacity: 1; transform: none; }
+
+/* ---------- Footer ---------- */
+.piede { border-top: 1px solid var(--linea); padding: 26px 0; font-size: 0.88rem; color: var(--grigio); background: var(--carta); }
+.piede .contenitore { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.piede-social { display: flex; gap: 10px; }
+.piede-social a { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--linea); text-decoration: none; color: var(--inchiostro); transition: background-color 0.15s; }
+.piede-social a:hover { background: var(--giallo); border-color: var(--giallo); }
+
+/* ---------- Popup (citazione, galleria trekking, vinile) ----------
+   Aperti e chiusi da Modal in js/layout.js: entrano ed escono in dissolvenza. */
+.quote-overlay, .modal, .modal-cinema { display: none; opacity: 0; transition: opacity 0.25s ease; }
+.quote-overlay.is-visible, .modal-cinema.is-visible { display: flex; }
+.modal.is-visible { display: block; overflow-y: auto; overscroll-behavior: contain; }
+.quote-overlay.is-open, .modal.is-open, .modal-cinema.is-open { opacity: 1; }
+.quote-content, .modal-content, .modal-cinema-content { transform: translateY(12px) scale(0.97); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.is-open .quote-content, .is-open .modal-content, .is-open .modal-cinema-content { transform: none; }
+
+/* Citazione */
+.quote-overlay {
+    position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center;
+    background: rgba(26, 26, 26, 0.85); padding: 24px;
+}
+.quote-content {
+    position: relative; max-width: 560px; width: 100%; padding: 48px 44px 40px; text-align: center;
+    background: var(--carta); border-radius: 20px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+#quote-text { font-family: var(--font-titoli); font-size: 1.7rem; line-height: 1.3; color: var(--inchiostro); margin: 0 0 18px; }
+#quote-text::before { content: "“"; display: block; color: var(--giallo-scuro); font-size: 3.5rem; line-height: 0.6; margin-bottom: 8px; }
+#quote-author { color: var(--marrone); font-weight: 600; }
+.close-quote { position: absolute; top: 12px; right: 16px; border: none; background: none; font-size: 2rem; line-height: 1; cursor: pointer; color: var(--grigio); }
+.close-quote:hover { color: var(--inchiostro); }
+
+/* ---------- Passaggio tra le pagine e accessibilità ---------- */
+@view-transition { navigation: auto; }
+:focus-visible { outline: 3px solid var(--giallo-scuro); outline-offset: 3px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    .js .compare { opacity: 1; transform: none; }
+}
+
+/* ---------- Piccoli componenti condivisi tra più pagine ---------- */
+.in-breve { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; font-size: 0.95rem; }
+.in-breve i { width: 22px; color: var(--marrone); }
+.scheda h3 i { color: var(--giallo-scuro); margin-right: 6px; }
+.scheda .etichette { margin: 12px 0 0; }
+.lavoro-tempo { max-width: 820px; }
+.chiusura { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+.chiusura h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 6px; }
+.chiusura .nota { margin: 0; }

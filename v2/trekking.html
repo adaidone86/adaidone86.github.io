@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trekking — Antonino Daidone</title>
+    <meta name="description" content="Il diario di cammino di Antonino Daidone: escursioni giornaliere e viaggi a tappe in Toscana, Sicilia e oltre, con le foto di ogni uscita.">
+    <link rel="icon" type="image/png" href="../img/ico/banana.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Ogni CSS ha due versioni: desktop (oltre 768px) e telefono (fino a 768px). Il browser usa solo quella giusta. -->
+    <link rel="stylesheet" href="css/desktop/base.css" media="not all and (max-width: 768px)">
+    <link rel="stylesheet" href="css/mobile/base.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="css/desktop/trekking.css" media="not all and (max-width: 768px)">
+    <link rel="stylesheet" href="css/mobile/trekking.css" media="(max-width: 768px)">
+</head>
+<body data-pagina="trekking"
+      data-etichetta="🍌 Il lato banana"
+      data-titolo="Trekking"
+      data-sottotitolo="Sentieri, vette e natura: il mio diario di cammino."
+      data-retro="../img/trekking/trekking.jpg"
+      data-retro-alt="Antonino in cammino">
+<script src="js/layout.js"></script>
+
+<main>
+    <!-- INTRODUZIONE -->
+    <section class="blocco stretto">
+        <div class="contenitore due-colonne">
+            <div class="testo capolettera compare">
+                <p>
+                    Mi definirei un esploratore di connessioni e di spazi. La mia vita è un equilibrio tra il silenzio
+                    dei sentieri e l'energia esplosiva della boxe: mi piace muovermi, scoprire cosa c'è dopo la prossima
+                    curva e superare i miei limiti. Sono una persona empatica e riflessiva, ma non senza una buona dose
+                    di ironia.
+                </p>
+                <p>
+                    Qui ho raccolto tutte le mie uscite: ogni <strong>card</strong> è un'avventura diversa. Aprendola
+                    trovi il racconto e il <strong>percorso fotografico</strong>, con gli scatti più belli in fila lungo la traccia.
+                </p>
+                <p>
+                    Per molte uscite ho indicato l'<strong>associazione o la guida</strong> che le ha organizzate: il
+                    nome porta al loro sito. Non ricevo compensi, lo faccio perché credo nella condivisione e spero che
+                    qualcuno di voi decida di camminare con questi splendidi gruppi.
+                </p>
+            </div>
+            <aside class="tipi compare">
+                <div class="scheda">
+                    <span class="icona-tipo">🏔️</span>
+                    <div><h3>Trekking giornalieri</h3><p>Escursioni intense, concentrate in un'unica giornata.</p></div>
+                </div>
+                <div class="scheda">
+                    <span class="icona-tipo">⛺</span>
+                    <div><h3>Viaggi a tappe</h3><p>Cammini di più giorni, dove il sentiero diventa casa: ogni giorno ha il suo racconto e le sue foto.</p></div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ESCURSIONI -->
+    <section class="blocco stretto bianco" id="escursioni">
+        <div class="contenitore">
+            <div class="titolo-sezione compare"><span class="numero">🥾</span><h2>Le mie uscite</h2></div>
+            <div class="strumenti">
+                <div class="cerca">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="trek-search" placeholder="Cerca un sentiero, una vetta o un luogo…" aria-label="Cerca tra le uscite">
+                </div>
+                <div class="legenda" aria-label="Legenda">
+                    <span><img src="../img/trekking/c.png" alt="">Completato</span>
+                    <span><img src="../img/trekking/w.png" alt="">In lavorazione</span>
+                    <span><img src="../img/trekking/p.png" alt="">In programma</span>
+                </div>
+            </div>
+            <div class="trek-grid" id="trek-grid">
+                <p>Caricamento sentieri…</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+
+<script src="js/firebase-config.js"></script>
+<script src="js/dati.js"></script>
+<script src="js/versione.js"></script>
+<script src="js/search-handler.js"></script>
+<script src="js/script-trekking.js"></script>
+<script src="js/quote-handler.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Antonino Daidone, Senior Back-End Developer Java a Firenze. Il lato serio (lavoro, competenze, CV) e il lato banana: trekking, vinili, giochi e progetti personali.">
+    <!-- Anteprima quando il link viene condiviso (WhatsApp, LinkedIn, …) -->
+    <meta property="og:title" content="Antonino Daidone — Sviluppatore Java e altro">
+    <meta property="og:description" content="Sviluppatore Java di giorno, esploratore di sentieri e collezionista di vinili nel tempo libero.">
+    <meta property="og:image" content="https://adaidone86.github.io/img/lavoro/lavoro.jpg">
+    <meta property="og:url" content="https://adaidone86.github.io/v2/index.html">
+    <meta property="og:type" content="website">
+    <title>Antonino Daidone — Sviluppatore Java e altro</title>
+    <link rel="icon" type="image/png" href="../img/ico/banana.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Ogni CSS ha due versioni: desktop (oltre 768px) e telefono (fino a 768px). Il browser usa solo quella giusta. -->
+    <link rel="stylesheet" href="css/desktop/base.css" media="not all and (max-width: 768px)">
+    <link rel="stylesheet" href="css/mobile/base.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="css/desktop/home.css" media="not all and (max-width: 768px)">
+    <link rel="stylesheet" href="css/mobile/home.css" media="(max-width: 768px)">
+</head>
+<body data-pagina="index">
+<script src="js/layout.js"></script>
+
+<main id="top">
+    <!-- APERTURA -->
+    <section class="apertura">
+        <div class="contenitore">
+            <div>
+                <span class="etichetta"><i class="fa-solid fa-location-dot"></i> Campi Bisenzio, Firenze</span>
+                <h1>Antonino Daidone</h1>
+                <div class="soprannomi">…o Tonino. O Nino. Fate voi.</div>
+                <p class="frase">
+                    <strong>Sviluppatore Java</strong> di giorno, esploratore di sentieri
+                    e collezionista di vinili nel tempo libero.
+                </p>
+                <div class="pulsanti">
+                    <a href="#lavoro" class="btn btn-serio" data-faccia="fronte"><i class="fa-solid fa-briefcase"></i> Il lato serio</a>
+                    <a href="#tempo-libero" class="btn btn-banana" data-faccia="retro">🍌 Il lato banana</a>
+                </div>
+            </div>
+            <div class="moneta-area">
+                <div class="moneta" id="moneta">
+                    <div class="moneta-dentro">
+                        <img src="../img/lavoro/lavoro.jpg" alt="Antonino al lavoro">
+                        <img class="dietro" src="../img/personali/foto-profilo.png" alt="Antonino nel tempo libero">
+                    </div>
+                </div>
+                <p class="moneta-nota">Due facce, stessa persona.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHI SONO -->
+    <section class="blocco" id="chi-sono">
+        <div class="contenitore">
+            <div class="titolo-sezione compare"><span class="numero">01</span><h2>Chi sono</h2></div>
+            <div class="chi-sono">
+                <div class="testo capolettera compare">
+                    <p>
+                        Sono nato a Erice nel 1986 e oggi vivo a Campi Bisenzio. Dopo gli studi all'Università di Palermo
+                        ho trasformato la passione per l'informatica in un mestiere: da quasi dieci anni progetto e
+                        sviluppo software nell'ecosistema Java, oggi come Senior Back-End Developer.
+                    </p>
+                    <p>
+                        Mi piace risolvere problemi complicati con soluzioni semplici, lavorare in squadra e capire
+                        il "perché" delle cose prima del "come". Fuori dall'ufficio cerco l'equilibrio tra il silenzio
+                        dei sentieri, l'energia della boxe e un disco che gira sul piatto.
+                    </p>
+                    <p>
+                        Questo sito è un po' biglietto da visita e un po' diario: da una parte trovi il lavoro,
+                        dall'altra tutto quello che mi diverte. Scegli tu da che lato girare la moneta.
+                    </p>
+                </div>
+                <div class="compare">
+                    <div class="numeri">
+                        <div class="numero-box"><strong>2016</strong><span>scrivo Java per lavoro</span></div>
+                        <div class="numero-box"><strong id="num-trekking">37</strong><span>escursioni e viaggi</span></div>
+                        <div class="numero-box"><strong id="num-vinili">42</strong><span>vinili sul piatto</span></div>
+                        <div class="numero-box giallo"><strong>∞</strong><span>pause banana</span></div>
+                    </div>
+                    <div class="banana-box">
+                        <img src="../img/home/banana-b&n.png" alt="">
+                        <div>
+                            <h3>Perché una banana?</h3>
+                            <p>È nata come battuta tra amici ed è diventata un simbolo: energia, un pizzico di follia
+                               e mai prendersi troppo sul serio. Al lavoro ho persino istituito la "pausa banana".</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IL LATO SERIO -->
+    <section class="blocco bianco" id="lavoro">
+        <div class="contenitore">
+            <div class="titolo-sezione compare"><span class="numero">02</span><h2>💼 Il lato serio</h2></div>
+            <p class="sottotitolo compare">Back-end, architetture e codice affidabile, in contesti di consulenza per il settore bancario e autostradale.</p>
+            <div class="due-colonne">
+                <ol class="linea-tempo compare">
+                    <li class="ora">
+                        <span class="periodo">Da luglio 2024 · oggi</span>
+                        <h3>Senior Back-End Developer — Nephele S.r.l.</h3>
+                        <p>Progetto MOVYON (Gruppo Autostrade per l'Italia): Java 21 e Spring Boot in un team Agile,
+                           test con JUnit/JaCoCo e coordinamento delle attività del team.</p>
+                    </li>
+                    <li>
+                        <span class="periodo">2016 · 2024</span>
+                        <h3>Consulente — Advancia Technology</h3>
+                        <p>Web service REST/SOAP per Cabel Holding & QUID, integrazioni ESB TIBCO per Findomestic,
+                           sviluppo full-stack per Infogroup (Intesa Sanpaolo).</p>
+                    </li>
+                    <li>
+                        <span class="periodo">Prima</span>
+                        <h3>Responsabile di punto vendita — Meridi Srl</h3>
+                        <p>Gestione delle responsabilità e del rapporto con il pubblico.</p>
+                    </li>
+                </ol>
+                <div class="competenze compare">
+                    <h3>Competenze</h3>
+                    <div class="etichette">
+                        <span class="forte">Java 21</span><span class="forte">Spring Boot</span><span>Spring MVC</span>
+                        <span>SQL</span><span>JAX-RS / JAX-WS</span><span>REST</span><span>SOAP</span><span>Microservizi</span>
+                    </div>
+                    <h3>Strumenti</h3>
+                    <div class="etichette">
+                        <span>Maven</span><span>Gradle</span><span>Git</span><span>JIRA</span><span>IntelliJ</span><span>Eclipse</span>
+                    </div>
+                    <div class="riquadro-giallo">
+                        <p>Tutti i dettagli su esperienze e formazione sono nel curriculum.</p>
+                        <div class="pulsanti">
+                            <a href="dati/lavoro/CV.pdf" download="CV_Antonino_Daidone.pdf" class="btn btn-serio"><i class="fa-solid fa-download"></i> Scarica il CV</a>
+                            <a href="lavoro.html" class="btn btn-chiaro">Pagina Lavoro <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IL LATO BANANA -->
+    <section class="blocco" id="tempo-libero">
+        <div class="contenitore">
+            <div class="titolo-sezione compare"><span class="numero">03</span><h2>🍌 Il lato banana</h2></div>
+            <p class="sottotitolo compare">Quello che faccio quando non scrivo codice. O quasi.</p>
+            <div class="griglia-4">
+                <a href="trekking.html" class="hobby compare">
+                    <div class="hobby-foto"><img src="../img/trekking/trekking.jpg" alt="Trekking" loading="lazy"></div>
+                    <div class="hobby-testo">
+                        <h3>Trekking</h3>
+                        <p>Sentieri, vette e viaggi a tappe: il diario di cammino con le foto di ogni uscita.</p>
+                        <span class="dato" id="dato-trekking">37 uscite · 3 viaggi a tappe</span>
+                    </div>
+                </a>
+                <a href="vinili.html" class="hobby compare">
+                    <div class="hobby-foto"><img src="../img/vinile/vinili.jpg" alt="Vinili" loading="lazy"></div>
+                    <div class="hobby-testo">
+                        <h3>Vinili</h3>
+                        <p>La mia terapia a 33 giri: dal rock al soul, con tracklist e anteprime da ascoltare.</p>
+                        <span class="dato" id="dato-vinili">42 dischi</span>
+                    </div>
+                </a>
+                <a href="setteh.html" class="hobby compare">
+                    <div class="hobby-foto icona"><img src="../img/setteh/setteh.png" alt="Gioco del Setteh" loading="lazy"></div>
+                    <div class="hobby-testo">
+                        <h3>Gioco del Setteh</h3>
+                        <p>Un gioco di carte nato da una "cazzata" tra fratelli, dove tutto ruota attorno al 7.</p>
+                        <span class="dato">demo in arrivo</span>
+                    </div>
+                </a>
+                <a href="bacheca.html" class="hobby compare">
+                    <div class="hobby-foto icona"><img src="../img/bacheca/bacheca.png" alt="Bacheca" loading="lazy"></div>
+                    <div class="hobby-testo">
+                        <h3>Bacheca</h3>
+                        <p>L'app che ho creato per organizzare le uscite del gruppo, senza perdersi nelle chat.</p>
+                        <span class="dato">progetto personale</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ISPIRAZIONE -->
+    <section class="blocco ispirazione">
+        <div class="contenitore compare">
+            <blockquote id="citazione">Avanti sempre, indietro mai.</blockquote>
+            <cite id="autore">— Antonino Daidone</cite>
+            <button id="altra-citazione"><i class="fa-solid fa-lightbulb"></i> Un'altra ispirazione</button>
+        </div>
+    </section>
+
+    <!-- CONTATTI -->
+    <section class="blocco contatti" id="contatti">
+        <div class="contenitore">
+            <div class="compare">
+                <div class="titolo-sezione" style="margin-bottom:14px"><span class="numero">04</span><h2>Parliamone</h2></div>
+                <p>Per una proposta di lavoro, una collaborazione, un consiglio su un sentiero o su un disco: scrivimi.</p>
+            </div>
+            <div class="canali compare">
+                <a class="canale" href="mailto:daidone.antonino.86@gmail.com"><i class="fa-solid fa-envelope"></i><div><strong>Email</strong><small>daidone.antonino.86@gmail.com</small></div></a>
+                <a class="canale" href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61556644940973&locale=it_IT" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i><div><strong>Facebook</strong><small>Antonino Daidone</small></div></a>
+                <a class="canale" href="https://www.instagram.com/daidone_antonino/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i><div><strong>Instagram</strong><small>@daidone_antonino</small></div></a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/dati.js"></script>
+<script src="js/versione.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

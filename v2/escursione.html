@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escursione — Antonino Daidone</title>
+    <meta name="description" content="Il racconto e le foto di un'uscita di trekking di Antonino Daidone, lungo il suo percorso.">
+    <link rel="icon" type="image/png" href="../img/ico/banana.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Ogni CSS ha due versioni: desktop (oltre 768px) e telefono (fino a 768px). Il browser usa solo quella giusta. -->
+    <link rel="stylesheet" href="css/desktop/base.css" media="not all and (max-width: 768px)">
+    <link rel="stylesheet" href="css/mobile/base.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="css/desktop/escursione.css" media="not all and (max-width: 768px)">
+    <link rel="stylesheet" href="css/mobile/escursione.css" media="(max-width: 768px)">
+</head>
+<body data-pagina="trekking" data-testata="no">
+<script src="js/layout.js"></script>
+
+<main id="escursione">
+    <!-- Testata: titolo, luogo, data, km e racconto (riempita da js/escursione.js) -->
+    <header class="esc-testa">
+        <div class="contenitore">
+            <a class="indietro" href="trekking.html"><i class="fa-solid fa-arrow-left"></i> Tutte le uscite</a>
+            <div class="esc-testa-griglia">
+                <div>
+                    <span class="etichetta" id="esc-tipo">🥾 Trekking</span>
+                    <h1 id="esc-titolo">Caricamento…</h1>
+                    <ul class="esc-dati" id="esc-dati"></ul>
+                    <div id="esc-guida"></div>
+                </div>
+                <div class="esc-icona" id="esc-icona" aria-hidden="true"><i class="fa-solid fa-mountain"></i></div>
+            </div>
+            <div class="testo capolettera esc-racconto" id="esc-racconto"></div>
+        </div>
+    </header>
+
+    <!-- Il percorso: polaroid (e tappe dei viaggi) collegate da una traccia che si disegna scorrendo -->
+    <section class="percorso-sezione">
+        <div class="contenitore">
+            <div class="percorso" id="percorso">
+                <svg class="traccia" id="traccia" aria-hidden="true">
+                    <defs>
+                        <mask id="traccia-maschera" maskUnits="userSpaceOnUse">
+                            <path id="traccia-rivela" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round"></path>
+                        </mask>
+                    </defs>
+                    <path id="traccia-ombra" class="traccia-ombra" fill="none"></path>
+                    <path id="traccia-linea" class="traccia-linea" fill="none" mask="url(#traccia-maschera)"></path>
+                </svg>
+                <div class="omino" id="omino" aria-hidden="true">🥾</div>
+                <div class="percorso-tappe" id="percorso-tappe"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arrivo e uscite vicine -->
+    <section class="blocco stretto bianco">
+        <div class="contenitore arrivo">
+            <div>
+                <h2>🏁 Fine del percorso</h2>
+                <p class="nota" id="esc-fine-nota">Grazie per aver camminato con me.</p>
+            </div>
+            <nav class="vicine" id="vicine" aria-label="Altre uscite"></nav>
+        </div>
+    </section>
+</main>
+
+<!-- Foto grande (si apre cliccando una polaroid) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto">
+    <div class="lightbox-dentro">
+        <button class="lb-chiudi" id="lb-chiudi" aria-label="Chiudi (Esc)">&times;</button>
+        <button class="lb-nav lb-prev" id="lb-prev" aria-label="Foto precedente (←)"><i class="fa-solid fa-chevron-left"></i></button>
+        <figure class="lb-polaroid">
+            <img id="lb-img" alt="">
+            <figcaption id="lb-didascalia"></figcaption>
+        </figure>
+        <button class="lb-nav lb-next" id="lb-next" aria-label="Foto successiva (→)"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+</div>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/dati.js"></script>
+<script src="js/versione.js"></script>
+<script src="js/escursione.js"></script>
+<script src="js/quote-handler.js"></script>
+</body>
+</html>
