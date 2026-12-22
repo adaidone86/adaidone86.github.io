@@ -65,11 +65,12 @@ Tutte le pagine di v2 hanno lo stesso stile (restyling): barra in alto, testata 
 ----------------------------------------------------------------------------------------------------------------------------------
 
 VERSIONI
-Ogni volta che le modifiche vanno in produzione si cambia versione:
+A ogni commit la versione aumenta di uno nell'ultimo numero (2.0.0 -> 2.0.1 -> 2.0.2 …):
   1. in v2/js/versione.js aumentare VERSIONE_SITO (è il numero mostrato nel footer)
-  2. creare il file versione/<numero> (es. versione/2.0.1, senza estensione)
-     con dentro tutte le modifiche applicate in quel rilascio
-versione/1.0.0 = il sito com'era online prima del rinnovo; versione/2.0.0 = il sito rifatto.
+  2. creare il file versione/<numero> (es. versione/2.0.2, senza estensione)
+     con dentro tutte le modifiche di quel commit
+versione/1.0.0 = il sito com'era online prima del rinnovo; versione/2.0.0 = il sito rifatto;
+dalla 2.0.1 in poi un file per ogni commit.
 
 Le due versioni sono DUE SITI SEPARATI che raccontano le stesse cose in modo diverso:
 - v2/ (attuale, creata a dicembre 2026): ci si arriva da adaidone86.github.io/

@@ -73,3 +73,30 @@
 .canale:hover { border-color: var(--giallo-scuro); transform: translateX(4px); }
 .canale i { width: 38px; height: 38px; border-radius: 50%; background: var(--giallo-chiaro); display: grid; place-items: center; color: var(--inchiostro); }
 .canale small { display: block; color: var(--grigio); }
+
+/* I due posti: casa (Campi Bisenzio) e radici (Paceco) */
+.luoghi { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* L'aereo che va da Campi Bisenzio a Paceco e ritorno, lungo un arco tratteggiato sopra le etichette.
+   La forma dell'arco (dove parte e dove arriva) la calcola home.js in base alla larghezza delle etichette. */
+.luoghi { position: relative; display: flex; align-items: center; gap: 8px; padding-top: 42px; }
+.rotta { position: absolute; left: 0; top: 0; width: 100%; height: 42px; pointer-events: none; }
+.rotta svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rotta-linea { fill: none; stroke: var(--giallo-scuro); stroke-width: 2; stroke-dasharray: 3 5; stroke-linecap: round; opacity: 0.7; animation: tratteggio 1.2s linear infinite; }
+@keyframes tratteggio { to { stroke-dashoffset: -16; } }
+.aereo {
+    position: absolute; left: 0; top: 0; font-size: 16px; color: var(--inchiostro);
+    offset-anchor: center; offset-rotate: auto; offset-distance: 0%;
+    animation: vola 7s ease-in-out infinite;
+}
+@keyframes vola {
+    0%   { offset-distance: 0%;   offset-rotate: auto; }
+    45%  { offset-distance: 100%; offset-rotate: auto; }
+    50%  { offset-distance: 100%; offset-rotate: reverse; }
+    95%  { offset-distance: 0%;   offset-rotate: reverse; }
+    100% { offset-distance: 0%;   offset-rotate: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .aereo { animation: none; offset-distance: 50%; }
+    .rotta-linea { animation: none; }
+}

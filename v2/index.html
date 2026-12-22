@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Antonino Daidone, Senior Back-End Developer Java a Firenze. Il lato serio (lavoro, competenze, CV) e il lato banana: trekking, vinili, giochi e progetti personali.">
+    <meta name="description" content="Antonino Daidone, Senior Back-End Developer Java a Firenze. Il lato banana (trekking, vinili, giochi e progetti personali) e il lato serio: lavoro, competenze, CV.">
     <!-- Anteprima quando il link viene condiviso (WhatsApp, LinkedIn, …) -->
     <meta property="og:title" content="Antonino Daidone — Sviluppatore Java e altro">
     <meta property="og:description" content="Sviluppatore Java di giorno, esploratore di sentieri e collezionista di vinili nel tempo libero.">
@@ -30,23 +30,31 @@
     <section class="apertura">
         <div class="contenitore">
             <div>
-                <span class="etichetta"><i class="fa-solid fa-location-dot"></i> Campi Bisenzio, Firenze</span>
+                <div class="luoghi">
+                    <!-- L'aereo che fa avanti e indietro tra i due posti, sopra le etichette (la rotta la calcola home.js) -->
+                    <span class="rotta" id="rotta" aria-hidden="true">
+                        <svg><path class="rotta-linea" id="rotta-linea"/></svg>
+                        <i class="fa-solid fa-plane aereo" id="aereo"></i>
+                    </span>
+                    <span class="etichetta" title="Dove ho casa"><i class="fa-solid fa-house"></i> Campi Bisenzio, Firenze</span>
+                    <span class="etichetta" title="Dove sono cresciuto e torno per le feste"><i class="fa-solid fa-heart"></i> Paceco, Trapani</span>
+                </div>
                 <h1>Antonino Daidone</h1>
                 <div class="soprannomi">…o Tonino. O Nino. Fate voi.</div>
                 <p class="frase">
-                    <strong>Sviluppatore Java</strong> di giorno, esploratore di sentieri
-                    e collezionista di vinili nel tempo libero.
+                    <strong>Esploratore di sentieri</strong> e collezionista di vinili quando posso,
+                    sviluppatore Java quando devo.
                 </p>
                 <div class="pulsanti">
-                    <a href="#lavoro" class="btn btn-serio" data-faccia="fronte"><i class="fa-solid fa-briefcase"></i> Il lato serio</a>
-                    <a href="#tempo-libero" class="btn btn-banana" data-faccia="retro">🍌 Il lato banana</a>
+                    <a href="#tempo-libero" class="btn btn-banana" data-faccia="fronte">🍌 Il lato banana</a>
+                    <a href="#lavoro" class="btn btn-serio" data-faccia="retro"><i class="fa-solid fa-briefcase"></i> Il lato serio</a>
                 </div>
             </div>
             <div class="moneta-area">
                 <div class="moneta" id="moneta">
                     <div class="moneta-dentro">
-                        <img src="../img/lavoro/lavoro.jpg" alt="Antonino al lavoro">
-                        <img class="dietro" src="../img/personali/foto-profilo.png" alt="Antonino nel tempo libero">
+                        <img src="../img/personali/foto-profilo.png" alt="Antonino nel tempo libero">
+                        <img class="dietro" src="../img/lavoro/lavoro.jpg" alt="Antonino al lavoro">
                     </div>
                 </div>
                 <p class="moneta-nota">Due facce, stessa persona.</p>
@@ -61,7 +69,8 @@
             <div class="chi-sono">
                 <div class="testo capolettera compare">
                     <p>
-                        Sono nato a Erice nel 1986 e oggi vivo a Campi Bisenzio. Dopo gli studi all'Università di Palermo
+                        Sono nato a Erice nel 1986, sono cresciuto a Paceco (dove torno ogni volta che posso, feste
+                        comprese) e oggi ho casa a Campi Bisenzio. Dopo gli studi all'Università di Palermo
                         ho trasformato la passione per l'informatica in un mestiere: da quasi dieci anni progetto e
                         sviluppo software nell'ecosistema Java, oggi come Senior Back-End Developer.
                     </p>
@@ -71,8 +80,8 @@
                         dei sentieri, l'energia della boxe e un disco che gira sul piatto.
                     </p>
                     <p>
-                        Questo sito è un po' biglietto da visita e un po' diario: da una parte trovi il lavoro,
-                        dall'altra tutto quello che mi diverte. Scegli tu da che lato girare la moneta.
+                        Questo sito è un po' diario e un po' biglietto da visita: prima trovi tutto quello che mi
+                        diverte, poi il lavoro. Scegli tu da che lato girare la moneta.
                     </p>
                 </div>
                 <div class="compare">
@@ -95,10 +104,52 @@
         </div>
     </section>
 
-    <!-- IL LATO SERIO -->
-    <section class="blocco bianco" id="lavoro">
+    <!-- IL LATO BANANA -->
+    <section class="blocco bianco" id="tempo-libero">
         <div class="contenitore">
-            <div class="titolo-sezione compare"><span class="numero">02</span><h2>💼 Il lato serio</h2></div>
+            <div class="titolo-sezione compare"><span class="numero">02</span><h2>🍌 Il lato banana</h2></div>
+            <p class="sottotitolo compare">Quello che faccio quando non scrivo codice. O quasi.</p>
+            <div class="griglia-4">
+                <a href="trekking.html" class="hobby compare">
+                    <div class="hobby-foto"><img src="../img/trekking/trekking.jpg" alt="Trekking" loading="lazy"></div>
+                    <div class="hobby-testo">
+                        <h3>Trekking</h3>
+                        <p>Sentieri, vette e viaggi a tappe: il diario di cammino con le foto di ogni uscita.</p>
+                        <span class="dato" id="dato-trekking">37 uscite · 3 viaggi a tappe</span>
+                    </div>
+                </a>
+                <a href="vinili.html" class="hobby compare">
+                    <div class="hobby-foto"><img src="../img/vinile/vinili.jpg" alt="Vinili" loading="lazy"></div>
+                    <div class="hobby-testo">
+                        <h3>Vinili</h3>
+                        <p>La mia terapia a 33 giri: dal rock al soul, con tracklist e anteprime da ascoltare.</p>
+                        <span class="dato" id="dato-vinili">42 dischi</span>
+                    </div>
+                </a>
+                <a href="setteh.html" class="hobby compare">
+                    <div class="hobby-foto icona"><img src="../img/setteh/setteh.png" alt="Gioco del Setteh" loading="lazy"></div>
+                    <div class="hobby-testo">
+                        <h3>Gioco del Setteh</h3>
+                        <p>Un gioco di carte nato da una "cazzata" tra fratelli, dove tutto ruota attorno al 7.</p>
+                        <span class="dato">demo in arrivo</span>
+                    </div>
+                </a>
+                <a href="bacheca.html" class="hobby compare">
+                    <div class="hobby-foto icona"><img src="../img/bacheca/bacheca.png" alt="Bacheca" loading="lazy"></div>
+                    <div class="hobby-testo">
+                        <h3>Bacheca</h3>
+                        <p>L'app che ho creato per organizzare le uscite del gruppo, senza perdersi nelle chat.</p>
+                        <span class="dato">progetto personale</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- IL LATO SERIO -->
+    <section class="blocco" id="lavoro">
+        <div class="contenitore">
+            <div class="titolo-sezione compare"><span class="numero">03</span><h2>💼 Il lato serio</h2></div>
             <p class="sottotitolo compare">Back-end, architetture e codice affidabile, in contesti di consulenza per il settore bancario e autostradale.</p>
             <div class="due-colonne">
                 <ol class="linea-tempo compare">
@@ -138,48 +189,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- IL LATO BANANA -->
-    <section class="blocco" id="tempo-libero">
-        <div class="contenitore">
-            <div class="titolo-sezione compare"><span class="numero">03</span><h2>🍌 Il lato banana</h2></div>
-            <p class="sottotitolo compare">Quello che faccio quando non scrivo codice. O quasi.</p>
-            <div class="griglia-4">
-                <a href="trekking.html" class="hobby compare">
-                    <div class="hobby-foto"><img src="../img/trekking/trekking.jpg" alt="Trekking" loading="lazy"></div>
-                    <div class="hobby-testo">
-                        <h3>Trekking</h3>
-                        <p>Sentieri, vette e viaggi a tappe: il diario di cammino con le foto di ogni uscita.</p>
-                        <span class="dato" id="dato-trekking">37 uscite · 3 viaggi a tappe</span>
-                    </div>
-                </a>
-                <a href="vinili.html" class="hobby compare">
-                    <div class="hobby-foto"><img src="../img/vinile/vinili.jpg" alt="Vinili" loading="lazy"></div>
-                    <div class="hobby-testo">
-                        <h3>Vinili</h3>
-                        <p>La mia terapia a 33 giri: dal rock al soul, con tracklist e anteprime da ascoltare.</p>
-                        <span class="dato" id="dato-vinili">42 dischi</span>
-                    </div>
-                </a>
-                <a href="setteh.html" class="hobby compare">
-                    <div class="hobby-foto icona"><img src="../img/setteh/setteh.png" alt="Gioco del Setteh" loading="lazy"></div>
-                    <div class="hobby-testo">
-                        <h3>Gioco del Setteh</h3>
-                        <p>Un gioco di carte nato da una "cazzata" tra fratelli, dove tutto ruota attorno al 7.</p>
-                        <span class="dato">demo in arrivo</span>
-                    </div>
-                </a>
-                <a href="bacheca.html" class="hobby compare">
-                    <div class="hobby-foto icona"><img src="../img/bacheca/bacheca.png" alt="Bacheca" loading="lazy"></div>
-                    <div class="hobby-testo">
-                        <h3>Bacheca</h3>
-                        <p>L'app che ho creato per organizzare le uscite del gruppo, senza perdersi nelle chat.</p>
-                        <span class="dato">progetto personale</span>
-                    </div>
-                </a>
             </div>
         </div>
     </section>

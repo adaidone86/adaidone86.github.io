@@ -79,11 +79,11 @@
         <a class="logo" href="index.html" title="Torna alla Home"><span class="punto">🍌</span> Antonino Daidone</a>
         <nav class="menu" aria-label="Menu principale">
             <a href="${ancora("chi-sono")}">Chi sono</a>
-            <a href="lavoro.html"${attiva(pagina === "lavoro")}>Lavoro</a>
             <div class="tendina">
                 <a href="${ancora("tempo-libero")}"${nelTempoLibero ? ' class="attiva"' : ""}>Tempo libero <i class="fa-solid fa-chevron-down freccina"></i></a>
                 <div class="tendina-voci">${vociTempoLibero}</div>
             </div>
+            <a href="lavoro.html"${attiva(pagina === "lavoro")}>Lavoro</a>
             ${home ? "" : `<button class="btn-icona" id="btn-random-quote" title="Un'ispirazione a caso" aria-label="Un'ispirazione a caso"><i class="fa-solid fa-lightbulb"></i></button>`}
             <a href="${ancora("contatti")}" class="pillola">Contattami</a>
             <button class="btn-icona menu-telefono" id="menu-telefono" aria-label="Apri il menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
@@ -91,8 +91,8 @@
     </div>
     <nav class="pannello-telefono" id="pannello-telefono" aria-label="Menu" hidden>
         <a href="${ancora("chi-sono")}">Chi sono</a>
-        <a href="lavoro.html"${attiva(pagina === "lavoro")}>💼 Lavoro</a>
         ${vociTempoLibero}
+        <a href="lavoro.html"${attiva(pagina === "lavoro")}>💼 Lavoro</a>
         <a href="${ancora("contatti")}">✉️ Contatti</a>
     </nav>
 </header>`;
