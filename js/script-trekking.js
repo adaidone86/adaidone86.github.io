@@ -22,10 +22,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const uscite = elenco.filter(t => t && t.titolo)
                 .sort((a, b) => comeData(dataInizio(b)) - comeData(dataInizio(a)));
             Cartina.disegna(uscite, creaCard);
-            mostraNumeri(uscite.filter(t => t.stato !== "p"));   // quelle in programma non contano
+            const fatte = uscite.filter(t => t.stato !== "p");   // quelle in programma non contano
+            mostraNumeri(fatte);
+            fotoTipi(fatte);
         })
         .catch(err => {
             console.error("Errore caricamento trekking:", err);
+            fotoTipi([]);
             const pannello = document.querySelector(".cartina-pannello");
             if (pannello) pannello.innerHTML = "<p>Non riesco a caricare i trekking. Riprova tra poco.</p>";
         });
@@ -57,6 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ["☀️", somma("giorni"), "", "giorni in cammino"]
         ].map(([icona, n, unita, testo]) => `<div class="passo"><span aria-hidden="true">${icona}</span><strong>${it(n)}${unita}</strong><small>${testo}</small></div>`).join("");
 
+        mostraTipi(dati);
+
         const EVEREST = 8849, senza = dati.filter(d => !d.km && !d.metri).map(d => d.trek.luogo || d.trek.titolo);
         const volte = Math.round(metri / EVEREST * 10) / 10;
         document.getElementById("passi-nota").textContent = [
@@ -74,6 +79,56 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("numeri").hidden = false;
         giraNumeri(document.querySelectorAll("#passi strong"));
     }
+
+    /** Retro delle due schede: quante uscite e, sotto, l'ultima in giornata e i luoghi dei viaggi */
+    function mostraTipi(dati) {
+        const viaggi = dati.filter(d => d.trek.tipo === "viaggio"), giornate = dati.filter(d => d.trek.tipo !== "viaggio");
+        const scrivi = (id, numero, sotto) => {
+            const retro = document.querySelector(`#${id} .gira-retro`);
+            retro.querySelector(".gira-numero").textContent = numero;
+            retro.querySelector("small").textContent = sotto;
+        };
+        const giorno = (t) => String(t.data || "").split("/").reverse().join("");
+        if (giornate.length) {
+            const ultima = giornate.map(d => d.trek).reduce((a, b) => (giorno(b) > giorno(a) ? b : a));
+            scrivi("tipo-giornalieri", `${giornate.length} ${giornate.length === 1 ? "uscita" : "uscite"}`, `L'ultima: ${ultima.titolo}`);
+        }
+        if (viaggi.length) {
+            const giorni = viaggi.reduce((s, d) => s + d.giorni, 0);
+            const luoghi = [...new Set(viaggi.map(d => String(d.trek.luogo || d.trek.titolo).split(",")[0]))];
+            scrivi("tipo-tappe", `${viaggi.length} ${viaggi.length === 1 ? "viaggio" : "viaggi"}, ${giorni} giorni`, new Intl.ListFormat("it").format(luoghi));
+        }
+    }
+    /**
+     * Davanti alle due schede: a ogni apertura della pagina una foto a caso tra quelle pubblicate, una dalle uscite in
+     * giornata e una dai viaggi. Prima si sceglie l'uscita, poi la foto: così ogni uscita ha la stessa probabilità.
+     * Se qualcosa manca si usa la foto fissa scritta in data-riserva.
+     */
+    async function fotoTipi(fatte) {
+        let quante = {};
+        try {
+            const r = await fetch("dati/trekking/foto.json", { cache: "no-cache" });
+            if (r.ok) quante = await r.json();
+        } catch (e) { /* resta la foto di riserva */ }
+        const uno = (elenco) => elenco[Math.floor(Math.random() * elenco.length)];
+        const cartelleDi = (t) => (t.tipo === "viaggio" ? Object.values(t.tappe || {}) : [t])
+            .map(x => String((x && x.cartella_foto) || "").replace(/\/+$/, "")).filter(c => quante[c] > 0);
+        const scegli = (viaggi) => {
+            const cartelle = uno(fatte.filter(t => (t.tipo === "viaggio") === viaggi).map(cartelleDi).filter(c => c.length));
+            if (!cartelle) return "";
+            const foto = cartelle.flatMap(c => Array.from({ length: Math.min(quante[c], viaggi ? 6 : 12) }, (_, i) => `${c}/${i + 1}.webp`));
+            return Dati.url(uno(foto));
+        };
+        [["tipo-giornalieri", false], ["tipo-tappe", true]].forEach(([id, viaggi]) => {
+            const img = document.querySelector(`#${id} .gira-foto`);
+            if (!img) return;
+            img.onload = () => img.classList.add("pronta");
+            img.onerror = () => { img.onerror = null; img.src = img.dataset.riserva; };
+            img.src = scegli(viaggi) || img.dataset.riserva;
+        });
+    }
+    // Col mouse si girano da sole (CSS); con il tocco o la tastiera serve un clic
+    document.querySelectorAll(".gira").forEach(c => c.addEventListener("click", e => { if (e.pointerType !== "mouse") c.classList.toggle("girata"); }));
 
     /**
      * I numeri girano a caso e si fermano su quelli veri, una cifra alla volta da sinistra.

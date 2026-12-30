@@ -30,30 +30,54 @@
             <div class="due-colonne">
                 <div class="testo capolettera compare">
                     <p>
-                        Mi definirei un esploratore di connessioni e di spazi. La mia vita è un equilibrio tra il silenzio
-                        dei sentieri e l'energia esplosiva della boxe: mi piace muovermi, scoprire cosa c'è dopo la prossima
-                        curva e superare i miei limiti. Sono una persona empatica e riflessiva, ma non senza una buona dose
-                        di ironia.
+                        Cammino perché mi fa stare bene. Mi piacciono il silenzio del bosco, la fatica della salita e la
+                        curiosità di vedere cosa c'è dopo la prossima curva. A volte in cima c'è un panorama enorme, a volte
+                        solo nebbia: ne vale la pena lo stesso.
                     </p>
                     <p>
-                        Qui ho raccolto tutte le mie uscite: scegli una regione sulla <strong>cartina</strong>, poi una puntina. Aprendola
-                        trovi il racconto e il <strong>percorso fotografico</strong>, con gli scatti più belli in fila lungo la traccia.
+                        Mi piace anche farlo in compagnia. Su un sentiero si parla, si ride, si divide il pranzo, e spesso chi
+                        parte da sconosciuto torna da amico.
                     </p>
                     <p>
-                        Per molte uscite ho indicato l'<strong>associazione o la guida</strong> che le ha organizzate: il
-                        nome porta al loro sito. Non ricevo compensi, lo faccio perché credo nella condivisione e spero che
-                        qualcuno di voi decida di camminare con questi splendidi gruppi.
+                        Qui ho raccolto tutte le mie uscite: scegli una regione o una nazione sulla <strong>cartina</strong>, poi
+                        una puntina. Si apre la pagina con il <strong>racconto e le foto</strong>, in fila lungo il sentiero.
+                    </p>
+                    <p>
+                        Per alcune uscite trovi anche l'<strong>associazione o la guida</strong> che le ha organizzate, con il
+                        link al loro sito. Non ricevo compensi: lo scrivo perché con loro mi sono trovato bene e spero che
+                        qualcuno decida di provare.
                     </p>
                 </div>
+                <!-- Le due schede che si girano: foto a caso, numeri e ultima riga li mette js/script-trekking.js -->
                 <aside class="tipi compare">
-                    <div class="scheda">
-                        <span class="icona-tipo">🏔️</span>
-                        <div><h3>Trekking giornalieri</h3><p>Escursioni intense, concentrate in un'unica giornata.</p></div>
-                    </div>
-                    <div class="scheda">
-                        <span class="icona-tipo">⛺</span>
-                        <div><h3>Viaggi a tappe</h3><p>Cammini di più giorni, dove il sentiero diventa casa: ogni giorno ha il suo racconto e le sue foto.</p></div>
-                    </div>
+                    <button type="button" class="gira" id="tipo-giornalieri">
+                        <span class="gira-corpo">
+                            <span class="gira-fronte">
+                                <img class="gira-foto" alt="" data-riserva="img/trekking/giornalieri.webp">
+                                <strong>Trekking giornalieri</strong><span>Tutto in un'unica giornata</span>
+                                <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+                            </span>
+                            <span class="gira-retro">
+                                <strong class="gira-numero"></strong>
+                                <span>Zaino leggero, scarponi e un panino. Si parte la mattina e si torna la sera, stanchi e contenti.</span>
+                                <small></small>
+                            </span>
+                        </span>
+                    </button>
+                    <button type="button" class="gira" id="tipo-tappe">
+                        <span class="gira-corpo">
+                            <span class="gira-fronte">
+                                <img class="gira-foto" alt="" data-riserva="img/trekking/a-tappe.webp">
+                                <strong>Viaggi a tappe</strong><span>Più giorni, un passo alla volta</span>
+                                <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+                            </span>
+                            <span class="gira-retro">
+                                <strong class="gira-numero"></strong>
+                                <span>Lo zaino pesa di più, ma ogni giorno ha il suo sentiero, il suo racconto e le sue foto.</span>
+                                <small></small>
+                            </span>
+                        </span>
+                    </button>
                 </aside>
             </div>
         </div>
