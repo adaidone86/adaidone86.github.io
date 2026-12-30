@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // --- Numeri vivi ---
     const scrivi = (id, testo) => { const el = document.getElementById(id); if (el) el.textContent = testo; };
     Dati.carica("trekking").then(({ elenco }) => {
-        const trek = elenco.filter(t => t && t.titolo);
+        const trek = elenco.filter(t => t && t.titolo && t.stato !== "p");   // quelle in programma non contano
         const viaggi = trek.filter(t => t.tipo === "viaggio").length;
         scrivi("num-trekking", trek.length);
         scrivi("dato-trekking", `${trek.length} uscite · ${viaggi} ${viaggi === 1 ? "viaggio" : "viaggi"} a tappe`);

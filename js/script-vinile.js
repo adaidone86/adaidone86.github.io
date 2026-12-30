@@ -797,6 +797,37 @@
 
     let ultimaTraccia = null;   // { indice, totale, titolo } per rimettere giù la puntina dopo una pausa
 
+    // --- Ricerca dell'anteprima su iTunes ---
+    // Minuscolo, senza accenti, punteggiatura e parti tra parentesi ("(feat. …)", "[Remastered]")
+    const semplice = (t) => String(t || "").replace(/[([][^)\]]*[)\]]/g, " ").toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/['’`.]/g, "")
+        .replace(/[^a-z0-9]+/g, " ").replace(/^\s*the\s+/, "").trim();
+    const unoNellAltro = (a, b) => Boolean(a && b) && (` ${a} `.includes(` ${b} `) || ` ${b} `.includes(` ${a} `));
+
+    /** Tra i risultati, il brano giusto: stesso artista e titolo uguale (o quasi). Se non c'è, null: meglio niente che un'altra canzone. */
+    function scegliBrano(risultati, artista, titolo) {
+        const a = semplice(artista), t = semplice(titolo) || String(titolo).toLowerCase();
+        const suoi = (risultati || []).filter(r => r.previewUrl && unoNellAltro(semplice(r.artistName), a));
+        return suoi.find(r => semplice(r.trackName) === t) || suoi.find(r => unoNellAltro(semplice(r.trackName), t)) || null;
+    }
+
+    /** Prima il catalogo italiano (quello americano non ha molti artisti italiani), poi quello americano. */
+    async function cercaAnteprima(artista, titolo) {
+        const query = encodeURIComponent(`${artista} ${titolo.replace(/[([][^)\]]*[)\]]/g, " ").trim() || titolo}`);
+        // iTunes a volte rifiuta un singolo indirizzo (403): si prova anche il successivo prima di arrendersi
+        let rifiutate = 0;
+        const paesi = ["IT", "it", "US"];
+        for (const paese of paesi) {
+            if (paese === "it" && !rifiutate) continue;   // riserva: serve solo se "IT" è stato rifiutato
+            const res = await fetch(`https://itunes.apple.com/search?term=${query}&entity=song&limit=15&country=${paese}`);
+            if (!res.ok) { rifiutate++; continue; }
+            const brano = scegliBrano((await res.json()).results, artista, titolo);
+            if (brano) return brano.previewUrl;
+        }
+        if (rifiutate) throw new Error("iTunes ha rifiutato la ricerca");
+        return null;
+    }
+
     async function gestisciAudio(btn, audioFisso, artista, titolo, indice = 0, totale = 1) {
         // Stesso brano: play / pausa
         if (audioCorrente && bottoneCorrente === btn) {
@@ -815,7 +846,7 @@
 
         fermaAudio();
         const richiesta = ++richiestaAudio;
-        let url = audioFisso;
+        let url = audioFisso, errore = false;
         ultimaTraccia = { indice, totale, titolo };
         puntinaGiu(indice, totale, titolo);   // la puntina va subito sulla traccia
 
@@ -823,12 +854,10 @@
             impostaIcona(btn, 'carico');
             bottoneCorrente = btn;
             try {
-                const query = encodeURIComponent(`${artista} ${titolo}`);
-                const res = await fetch(`https://itunes.apple.com/search?term=${query}&entity=song&limit=1`);
-                const data = await res.json();
-                url = data && Array.isArray(data.results) && data.results[0] ? data.results[0].previewUrl : null;
+                url = await cercaAnteprima(artista, titolo);
             } catch (e) {
                 url = null;
+                errore = true;   // rete assente, o troppe ricerche ravvicinate
             }
             // Nel frattempo è stato cliccato un altro brano o chiuso il modal: questo non parte più
             if (richiesta !== richiestaAudio) {
@@ -841,7 +870,7 @@
             impostaIcona(btn, 'play');
             bottoneCorrente = null;
             puntinaSu();
-            alert("Anteprima non disponibile.");
+            aggiorna(errore ? "📡 iTunes non risponde: riprova tra un minuto" : `🤷 Non trovo l'anteprima di "${titolo}": prova con un'altra canzone`);
             return;
         }
 

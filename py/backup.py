@@ -1,6 +1,7 @@
 """
 Copia di sicurezza del database: scarica vinili, trekking e citazioni da Firebase in dati/backup.json.
-Da lanciare prima di un commit, quando hai cambiato qualcosa dalla pagina admin:
+Da lanciare prima di un commit, quando hai cambiato qualcosa dalla pagina admin
+(py/scegli-foto.py lo fa già da solo):
     python py/backup.py
 
 - Il sito usa questo file come riserva, se Firebase non risponde.
@@ -22,28 +23,33 @@ USCITA = os.path.join(SITO, "dati", "backup.json")
 RACCOLTE = ("vinili", "trekking", "citazioni")
 
 
+class ErroreBackup(Exception):
+    pass
+
+
 def indirizzo():
     with open(CONFIG, encoding="utf-8") as f:
         codice = re.sub(r"/\*.*?\*/|^\s*//.*?$", "", f.read(), flags=re.S | re.M)   # senza i commenti (hanno un esempio)
     trovato = re.search(r'databaseURL"?\s*:\s*"([^"]+)"', codice)
     if not trovato:
-        sys.exit("In js/firebase-config.js non trovo databaseURL.")
+        raise ErroreBackup("In js/firebase-config.js non trovo databaseURL.")
     return trovato.group(1).rstrip("/")
 
 
-def main():
+def aggiorna(attesa=20):
+    """Scarica le raccolte e, se è cambiato qualcosa, riscrive il backup. Restituisce le righe da mostrare."""
     base = indirizzo()
     nuovo = {}
     for r in RACCOLTE:
         try:
-            with urllib.request.urlopen(f"{base}/{r}.json", timeout=20) as risposta:
+            with urllib.request.urlopen(f"{base}/{r}.json", timeout=attesa) as risposta:
                 dati = json.load(risposta)
         except Exception as e:
-            sys.exit(f"Non riesco a leggere {r}: {e}\nIl backup di prima non è stato toccato.")
+            raise ErroreBackup(f"Non riesco a leggere {r}: {e}\nIl backup di prima non è stato toccato.")
         if isinstance(dati, list):      # Firebase restituisce una lista se le chiavi sono 0, 1, 2...
             dati = {str(i): v for i, v in enumerate(dati) if v}
         if not dati:
-            sys.exit(f"Su Firebase {r} è vuoto: per sicurezza il backup di prima non è stato toccato.")
+            raise ErroreBackup(f"Su Firebase {r} è vuoto: per sicurezza il backup di prima non è stato toccato.")
         nuovo[r] = dati
 
     vecchio = {}
@@ -51,20 +57,29 @@ def main():
         with open(USCITA, encoding="utf-8") as f:
             vecchio = json.load(f)
     if vecchio and all(vecchio.get(r) == nuovo[r] for r in RACCOLTE):
-        print("Il backup è già aggiornato: niente da cambiare.")
-        return
+        return []
 
+    righe = []
     for r in RACCOLTE:
         prima, ora = vecchio.get(r, {}), nuovo[r]
         cambiate = sum(1 for k in ora if k in prima and ora[k] != prima[k])
-        print(f"{r}: {len(ora)} voci (+{len(ora.keys() - prima.keys())} nuove, {cambiate} cambiate, -{len(prima.keys() - ora.keys())} tolte)")
+        righe.append(f"{r}: {len(ora)} voci (+{len(ora.keys() - prima.keys())} nuove, {cambiate} cambiate, -{len(prima.keys() - ora.keys())} tolte)")
 
     provvisorio = USCITA + ".tmp"
     with open(provvisorio, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"creato": datetime.now().astimezone().isoformat(timespec="seconds"), **nuovo}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     os.replace(provvisorio, USCITA)
-    print("Aggiornato dati/backup.json. Ora puoi fare il commit.")
+    return righe
+
+
+def main():
+    try:
+        righe = aggiorna()
+    except ErroreBackup as e:
+        sys.exit(str(e))
+    print("\n".join(righe + ["Aggiornato dati/backup.json. Ora puoi fare il commit."]) if righe
+          else "Il backup è già aggiornato: niente da cambiare.")
 
 
 if __name__ == "__main__":

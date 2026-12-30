@@ -40,6 +40,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
     trek.tappe = comeLista(trek.tappe);
+
+    // Quante foto ci sono davvero in ogni cartella: lo scrive py/scegli-foto.py. Senza quel file vale il numero nel database
+    let conteggio = null;
+    try {
+        const r = await fetch("dati/trekking/foto.json", { cache: "no-cache" });
+        if (r.ok) conteggio = await r.json();
+    } catch (e) { /* si usa numero_foto */ }
+    const numeroFoto = (x) => Number(conteggio ? conteggio[String(x.cartella_foto || "").replace(/\/+$/, "")] : x.numero_foto) || 0;
     const viaggio = trek.tipo === "viaggio" && trek.tappe.length > 0;
 
     // --- 2. Testata ---
@@ -48,9 +56,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     $("esc-tipo").textContent = viaggio ? "⛺ Viaggio a tappe" : "🏔️ Trekking giornaliero";
     $("esc-icona").innerHTML = `<i class="fa-solid ${esc(trek.icona || "fa-mountain")}"></i>`;
 
+    // Quante foto si vedono al massimo: poche e belle, così la pagina si scorre volentieri fino in fondo.
+    // Se nella cartella ce ne sono di più, le altre non compaiono.
+    const MAX_FOTO = 12;          // uscita di un giorno
+    const MAX_FOTO_GIORNO = 6;    // per ogni giorno di un viaggio
+    const quanteFoto = (x, massimo) => Math.min(numeroFoto(x), massimo);
+
     const fotoTotali = viaggio
-        ? trek.tappe.reduce((s, tp) => s + (Number(tp.numero_foto) || 0), 0)
-        : Number(trek.numero_foto) || 0;
+        ? trek.tappe.reduce((s, tp) => s + quanteFoto(tp, MAX_FOTO_GIORNO), 0)
+        : quanteFoto(trek, MAX_FOTO);
     const dati = [];
     if (trek.luogo && trek.luogo !== "-") dati.push(`<li><i class="fa-solid fa-location-dot"></i> ${esc(trek.luogo)}</li>`);
     dati.push(`<li><i class="fa-regular fa-calendar"></i> ${viaggio ? `Dal ${esc(trek.date?.da)} al ${esc(trek.date?.al)}` : esc(trek.data)}</li>`);
@@ -77,14 +91,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     const nodi = [];
     nodi.push(`<div class="nodo punto partenza"><span>📍 Partenza</span></div>`);
 
-    // Per non avere pagine lunghissime (Madeira ha quasi 500 foto) se ne mostrano le prime "limite":
-    // le altre compaiono col pulsante "Altre N foto". La foto grande le sfoglia comunque tutte.
     let gruppi = 0;
-    const aggiungiFoto = (cartella, quante, etichetta, limite) => {
+    const aggiungiFoto = (cartella, quante, etichetta) => {
         const base = Dati.url(cartella);
         const gruppo = gruppi++;
         for (let i = 1; i <= quante; i++) {
-            const nascosta = i > limite;
             const indice = foto.length;
             foto.push({
                 gruppo, prima: i === 1,
@@ -92,17 +103,17 @@ document.addEventListener("DOMContentLoaded", async () => {
                 mini: [`${base}/mini/${i}.webp`, `${base}/${i}.webp`, `${base}/${i}.jpg`],
                 didascalia: `${etichetta} · ${i}/${quante}`
             });
-            const inclinazione = ((indice * 37) % 9) - 4;   // da -4° a +4°, sempre uguale per la stessa foto
+            // Da 3° a 6°, sempre uguale per la stessa foto, e sempre verso il sentiero:
+            // così lo tocca solo la punta in basso (vedi ricalcola)
+            const aSinistra = lato++ % 2 === 1;
+            const inclinazione = (3 + (indice * 37) % 4) * (aSinistra ? -1 : 1);
             nodi.push(`
-                <figure class="nodo polaroid ${lato++ % 2 ? "sinistra" : "destra"}${nascosta ? " in-attesa" : ""}" data-foto="${indice}" data-gruppo="${gruppo}" style="--giro:${inclinazione}deg">
+                <figure class="nodo polaroid ${aSinistra ? "sinistra" : "destra"}" data-foto="${indice}" style="--giro:${inclinazione}deg">
                     <button class="pol-foto" aria-label="Apri la foto ${i}">
                         <img data-foto-img="${indice}" alt="${esc(trek.titolo)} - foto ${i}" loading="${i === 1 ? "eager" : "lazy"}" decoding="async" width="320" height="320">
                     </button>
                     <figcaption>${esc(etichetta)} · ${i}</figcaption>
                 </figure>`);
-        }
-        if (quante > limite) {
-            nodi.push(`<div class="nodo altre"><button class="btn btn-banana" data-gruppo="${gruppo}">📸 Altre ${quante - limite} foto${etichetta.startsWith("Giorno") ? " del " + esc(etichetta.toLowerCase()) : ""}</button></div>`);
         }
     };
 
@@ -118,10 +129,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                         <div class="giorno-testo">${paragrafi(tp.descrizione_tappa)}</div>
                     </div>
                 </div>`);
-            aggiungiFoto(tp.cartella_foto, Number(tp.numero_foto) || 0, `Giorno ${g + 1}`, 8);
+            aggiungiFoto(tp.cartella_foto, quanteFoto(tp, MAX_FOTO_GIORNO), `Giorno ${g + 1}`);
         });
     } else {
-        aggiungiFoto(trek.cartella_foto, Number(trek.numero_foto) || 0, trek.luogo && trek.luogo !== "-" ? trek.luogo : trek.titolo, 20);
+        aggiungiFoto(trek.cartella_foto, quanteFoto(trek, MAX_FOTO), trek.luogo && trek.luogo !== "-" ? trek.luogo : trek.titolo);
     }
     if (!foto.length) nodi.push(FOTO_IN_ARRIVO);
     nodi.push(`<div class="nodo punto arrivo"><span>🏁 Arrivo</span></div>`);
@@ -141,7 +152,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             else {
                 // Le foto sono numerate da 1 senza buchi: se manca la prima, la cartella è vuota e spariscono tutte
                 foto.filter(x => x === f || (f.prima && x.gruppo === f.gruppo)).forEach(x => { x.mancante = true; x.el.remove(); });
-                if (f.prima) contenitoreTappe.querySelector(`.altre [data-gruppo="${f.gruppo}"]`)?.closest(".altre").remove();
                 if (foto.every(x => x.mancante) && !contenitoreTappe.querySelector(".in-arrivo")) {   // il numero di foto è scritto, ma i file non ci sono ancora
                     arrivo.insertAdjacentHTML("beforebegin", FOTO_IN_ARRIVO);
                     osserva.observe(arrivo.previousElementSibling);
@@ -157,30 +167,17 @@ document.addEventListener("DOMContentLoaded", async () => {
             img.srcset = `${f.mini[0]} 320w, ${f.grande[0]} 1600w`;
             img.src = f.mini[0];
         };
-        if (!f.el.classList.contains("in-attesa")) f.mostra();   // le altre si caricano quando compaiono
+        f.mostra();
         f.el.querySelector(".pol-foto").addEventListener("click", () => apriFoto(i));
-    });
-
-    // "Altre N foto": mostra il resto del gruppo e allunga la traccia
-    contenitoreTappe.addEventListener("click", (e) => {
-        const btn = e.target.closest(".altre button");
-        if (!btn) return;
-        contenitoreTappe.querySelectorAll(`.polaroid.in-attesa[data-gruppo="${btn.dataset.gruppo}"]`).forEach(el => {
-            el.classList.remove("in-attesa");
-            foto[Number(el.dataset.foto)].mostra();
-            osserva.observe(el);
-        });
-        btn.closest(".altre").remove();
-        ricalcolaPresto();
     });
 
     // Comparsa delle tappe mentre scorri
     const osserva = new IntersectionObserver(voci => voci.forEach(v => {
         if (v.isIntersecting) { v.target.classList.add("visto"); osserva.unobserve(v.target); }
     }), { threshold: 0.15 });
-    contenitoreTappe.querySelectorAll(".nodo:not(.in-attesa)").forEach(n => osserva.observe(n));
+    contenitoreTappe.querySelectorAll(".nodo").forEach(n => osserva.observe(n));
 
-    // --- 4. La traccia: una curva che passa per il centro di ogni tappa ---
+    // --- 4. La traccia: passa per i giorni e di fianco alle foto, che la toccano solo con una punta ---
     const percorso = $("percorso");
     const svg = $("traccia");
     const linea = $("traccia-linea");
@@ -189,11 +186,49 @@ document.addEventListener("DOMContentLoaded", async () => {
     const omino = $("omino");
     let lunghezza = 0;
 
+    /**
+     * Il lato della polaroid verso il sentiero: l'angolo in alto e la punta in basso, che sporge di più.
+     * Si calcola da misure e inclinazione, così non cambia durante le animazioni.
+     * verso: da che parte sta il sentiero (1 = a destra della foto, -1 = a sinistra)
+     */
+    function latoInterno(polaroid) {
+        let x = polaroid.offsetWidth / 2, y = polaroid.offsetHeight / 2;
+        for (let e = polaroid; e && e !== percorso; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+        const verso = polaroid.classList.contains("sinistra") ? 1 : -1;
+        const giro = parseFloat(polaroid.style.getPropertyValue("--giro")) * Math.PI / 180;
+        const angolo = (dx, dy) => ({
+            x: x + dx * Math.cos(giro) - dy * Math.sin(giro),
+            y: y + dx * Math.sin(giro) + dy * Math.cos(giro)
+        });
+        const meta = verso * polaroid.offsetWidth / 2, alta = polaroid.offsetHeight / 2;
+        return { alto: angolo(meta, -alta), punta: angolo(meta, alta), verso };
+    }
+
     function ricalcola() {
         const box = percorso.getBoundingClientRect();
-        const punti = [...contenitoreTappe.querySelectorAll(".nodo:not(.in-attesa)")].map(n => {
-            const r = (n.querySelector(".giorno-numero, .pol-foto, span") || n).getBoundingClientRect();
-            return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+        const punti = [];
+        let fotoPrima = null;   // la punta della foto precedente, se la tappa prima era una foto
+        contenitoreTappe.querySelectorAll(".nodo").forEach(n => {
+            if (!n.classList.contains("polaroid")) {
+                const r = (n.querySelector(".giorno-numero, span") || n).getBoundingClientRect();
+                punti.push({ x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top });
+                fotoPrima = null;
+                return;
+            }
+            const { alto, punta, verso } = latoInterno(n);
+            const ultimo = punti[punti.length - 1];
+            const raggio = omino.offsetWidth / 2;
+            if (!ultimo || alto.y > ultimo.y) {
+                punti.push({ x: alto.x + verso * (raggio + 11), y: ultimo ? Math.max(ultimo.y, alto.y - raggio / 2) : alto.y });   // scende di fianco alla foto
+            } else if (fotoPrima) {
+                // Foto affiancate: tra una punta e l'altra il sentiero fa un'ansa nello spazio vuoto di fronte
+                punti.push({
+                    x: fotoPrima.x + verso * box.width * 0.07,
+                    y: (fotoPrima.y + punta.y - (fotoPrima.y - alto.y)) / 2
+                });
+            }
+            fotoPrima = { x: punta.x + verso * 6, y: punta.y };
+            punti.push(fotoPrima);
         });
         svg.setAttribute("width", box.width);
         svg.setAttribute("height", box.height);
@@ -249,6 +284,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     // --- 5. Foto grande ---
     const lightbox = $("lightbox");
     const lbImg = $("lb-img");
+
+    // Niente "Salva immagine" dal menu né trascinamento. Scoraggia, non impedisce: per quello c'è la firma sulle foto
+    // (py/ottimizza-foto.py). Il resto della pagina funziona come sempre.
+    ["contextmenu", "dragstart"].forEach(tipo => document.addEventListener(tipo, (e) => {
+        if (e.target.closest?.(".pol-foto, .lb-polaroid")) e.preventDefault();
+    }));
     let attuale = -1, richiesta = 0;
 
     function carica(urls) {
@@ -323,7 +364,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             <strong>${esc(t.titolo)}</strong>
         </a>` : "";
     $("vicine").innerHTML = link(visitabili[pos - 1], "prec") + link(visitabili[pos + 1], "succ")
-        + `<a class="btn btn-chiaro" href="trekking.html#escursioni">Tutte le uscite</a>`;
+        + `<a class="btn btn-chiaro" href="trekking.html#cartina">Tutte le uscite</a>`;
 
     function mostraErrore(testo) {
         $("esc-titolo").textContent = "Uscita non trovata";

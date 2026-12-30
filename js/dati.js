@@ -72,7 +72,39 @@ window.Dati = (function () {
         return inElenco((await backup())[raccolta]);
     }
 
+    /**
+     * Un'uscita "In programma" (p) con la data ormai passata e le foto già nel sito è stata fatta:
+     * vale come completata (c), anche se nel database nessuno ha cambiato lo stato.
+     * Senza foto resta "In programma": magari è saltata.
+     */
+    async function segnaFatte(elenco) {
+        const giorno = (testo) => {
+            const [g, m, a] = String(testo || "").split("/").map(Number);
+            return a ? new Date(a, m - 1, g + 1) : null;   // la mezzanotte dopo: il giorno stesso non è ancora finita
+        };
+        const passate = elenco.filter(t => {
+            const fine = t.stato === "p" && giorno((t.date && (t.date.al || t.date.da)) || t.data || t.date);
+            return fine && fine <= new Date();
+        });
+        if (!passate.length) return elenco;
+        try {
+            const res = await fetch("dati/trekking/foto.json", { cache: "no-cache" });
+            const foto = res.ok ? await res.json() : {};
+            passate.forEach(t => {
+                const cartelle = [t, ...Object.values(t.tappe || {})].map(x => String((x && x.cartella_foto) || "").replace(/\/+$/, ""));
+                if (cartelle.some(c => foto[c] > 0)) t.stato = "c";
+            });
+        } catch (e) { /* senza conteggio delle foto restano "In programma" */ }
+        return elenco;
+    }
+
     async function carica(raccolta) {
+        const esito = await leggi(raccolta);
+        if (raccolta === "trekking") await segnaFatte(esito.elenco);
+        return esito;
+    }
+
+    async function leggi(raccolta) {
         try {
             const elenco = await daFirebase(raccolta);
             if (elenco && elenco.length) return { elenco, fonte: "firebase" };

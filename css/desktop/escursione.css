@@ -35,7 +35,7 @@ a.esc-guida:hover span { text-decoration: underline; text-decoration-color: var(
 /* ---------- Il percorso ---------- */
 .percorso-sezione { padding: 30px 0 60px; overflow-x: clip; }
 .percorso { position: relative; max-width: 1120px; margin: 0 auto; }
-.percorso-tappe { position: relative; z-index: 1; display: flex; flex-direction: column; padding: 10px 0 20px; }
+.percorso-tappe { position: relative; display: flex; flex-direction: column; padding: 10px 0 20px; }
 
 /* La traccia: sotto un sentiero giallo che mostra la strada, sopra la linea tratteggiata
    che si "disegna" mentre scorri (mascherata dal tratto #traccia-rivela) */
@@ -54,7 +54,7 @@ a.esc-guida:hover span { text-decoration: underline; text-decoration-color: var(
 }
 
 /* Tutte le tappe compaiono in dissolvenza */
-.nodo { opacity: 0; transition: opacity 0.6s ease, transform 0.6s ease; }
+.nodo { position: relative; opacity: 0; transition: opacity 0.6s ease, transform 0.6s ease; }
 .nodo.visto { opacity: 1; }
 
 /* Partenza, arrivo e avvisi: etichette al centro della traccia */
@@ -76,13 +76,14 @@ a.esc-guida:hover span { text-decoration: underline; text-decoration-color: var(
     font-family: var(--font-titoli); font-weight: 800; font-size: 1.8rem; color: var(--inchiostro);
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
 }
-.giorno-scheda { background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 20px 24px; box-shadow: var(--ombra); }
+/* Sopra l'omino: passa dietro al testo, non davanti */
+.giorno-scheda { position: relative; z-index: 4; background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 20px 24px; box-shadow: var(--ombra); }
 .giorno-testo p { margin: 8px 0 0; font-size: 0.95rem; }
 
 /* Le polaroid */
 /* Su desktop le polaroid sono grandi (440px): la foto viene dalla versione grande (vedi srcset in escursione.js) */
 .polaroid {
-    width: 440px; margin: -70px 0 0; padding: 18px 18px 0;
+    width: min(440px, 40%); margin: -70px 0 0; padding: 18px 18px 0;
     background: var(--bianco); border-radius: 3px;
     box-shadow: 0 12px 28px rgba(26, 26, 26, 0.18), 0 2px 4px rgba(26, 26, 26, 0.08);
     transform: translateY(24px) rotate(var(--giro, 0deg));
@@ -93,7 +94,7 @@ a.esc-guida:hover span { text-decoration: underline; text-decoration-color: var(
 .polaroid.sinistra { align-self: flex-start; margin-left: 3%; }
 .polaroid:hover { transform: rotate(0deg) scale(1.04); box-shadow: 0 20px 40px rgba(26, 26, 26, 0.25); z-index: 2; position: relative; }
 .pol-foto { display: block; width: 100%; padding: 0; border: none; cursor: zoom-in; background: #eee; aspect-ratio: 1 / 1; overflow: hidden; }
-.pol-foto img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.pol-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; pointer-events: none; }
 .polaroid figcaption {
     font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.75rem; color: #444;
     text-align: center; padding: 12px 4px 16px; line-height: 1.1;
@@ -132,6 +133,6 @@ a.esc-guida:hover span { text-decoration: underline; text-decoration-color: var(
 }
 
 /* Foto non ancora mostrate ("Altre N foto") e il loro pulsante sul percorso */
-.polaroid.in-attesa { display: none; }
-.altre { align-self: center; margin: 30px 0 34px; }
-.altre .btn { box-shadow: var(--ombra); }
+
+/* Le foto non si trascinano e sul telefono non esce "Salva immagine" tenendo premuto */
+.pol-foto, .pol-foto img, .lb-polaroid img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }

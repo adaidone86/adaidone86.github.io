@@ -2,8 +2,8 @@
    Le modifiche qui NON toccano il telefono (css/mobile/trekking.css). */
 
 /* ============================================================
-   TREKKING.CSS - Pagina Trekking: tipi di avventura, barra di ricerca
-   con legenda degli stati e card delle escursioni.
+   TREKKING.CSS - Pagina Trekking: tipi di avventura, cartina con le card
+   delle uscite e numeri del cammino.
    (La galleria fotografica è in cinema-mode.css.)
    ============================================================ */
 
@@ -12,27 +12,25 @@
 .tipi .scheda { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; }
 .tipi .icona-tipo { width: 52px; height: 52px; border-radius: 50%; background: var(--giallo-chiaro); display: grid; place-items: center; font-size: 1.5rem; }
 
-/* ---------- Strumenti: ricerca + legenda ---------- */
-.strumenti {
-    position: sticky; top: 68px; z-index: 20;
-    display: flex; justify-content: space-between; align-items: center; gap: 24px;
-    padding: 16px 0; margin-bottom: 28px;
-    background: var(--bianco); border-bottom: 1px solid var(--linea);
+/* ---------- I numeri del cammino ---------- */
+.passi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.passo { padding: 26px 24px; background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); }
+.passo span { display: block; font-size: 1.7rem; margin-bottom: 10px; }
+.passo strong { display: block; font-family: var(--font-titoli); font-size: 2.3rem; line-height: 1.05; color: var(--inchiostro); white-space: nowrap; }
+.passo small { font-size: 0.95rem; color: var(--grigio); }
+.passo:nth-child(2) { background: var(--giallo); border-color: var(--giallo); }
+.passo:nth-child(2) small { color: #5c4600; }
+.passi-nota { margin: 20px 0 28px; color: var(--grigio); }
+.primati { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.primato {
+    display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: center; padding: 18px 22px; text-decoration: none;
+    color: var(--inchiostro); background: var(--bianco); border: 1px solid var(--linea); border-left: 6px solid #f58a1f; border-radius: 12px; transition: transform 0.15s, box-shadow 0.15s;
 }
-.cerca { position: relative; flex: 1; max-width: 460px; }
-.cerca i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--grigio); }
-.cerca input {
-    width: 100%; padding: 12px 16px 12px 44px; font: inherit; font-size: 0.97rem;
-    border: 1px solid var(--linea); border-radius: 999px; background: var(--carta); color: var(--inchiostro);
-    transition: border-color 0.15s, box-shadow 0.15s;
-}
-.cerca input:focus { outline: none; border-color: var(--giallo-scuro); box-shadow: 0 0 0 4px rgba(255, 219, 88, 0.35); }
+.primato:hover { transform: translateY(-3px); box-shadow: var(--ombra); }
+.primato small { grid-column: 1 / -1; color: var(--grigio); }
+.primato span { font-weight: 600; color: var(--marrone); white-space: nowrap; }
 
-.legenda { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.85rem; color: var(--grigio); }
-.legenda span { display: inline-flex; align-items: center; gap: 7px; }
-.legenda img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 2px solid var(--bianco); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); }
-
-/* ---------- Griglia delle card ---------- */
+/* ---------- Card delle uscite (escono dalle puntine; in griglia solo se la cartina non si carica) ---------- */
 .trek-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .trek-grid > p { grid-column: 1 / -1; color: var(--grigio); }
 
@@ -99,7 +97,7 @@
 .trek-item[style*="not-allowed"]:hover { transform: none; box-shadow: none; border-color: var(--linea); }
 
 @media (max-width: 1000px) {
-    .trek-grid { grid-template-columns: repeat(2, 1fr); }
+    .trek-grid, .passi { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* La card è un link alla pagina dell'uscita (escursione.html) */
@@ -124,7 +122,8 @@ a.trek-item { text-decoration: none; color: inherit; }
 .ingrandita .regione:not(.scelta) { opacity: 0; pointer-events: none; }
 .ingrandita .regione.scelta { cursor: default; }
 .ingrandita .regione.visitata.scelta .faccia { fill: #f79a3e; }
-.ingrandita .ombra-italia { opacity: 0; }
+.ingrandita .ombra-italia, .ingrandita .riquadro { opacity: 0; }
+.riquadro { fill: none; stroke: #cfcabd; stroke-width: 1.5px; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; transition: opacity 0.5s; } /* isole lontane */
 
 .cartina-puntine { position: absolute; inset: 0; pointer-events: none; }
 .puntina {
@@ -142,22 +141,35 @@ a.trek-item { text-decoration: none; color: inherit; }
 .puntina:is(:hover, :focus-visible, .scelta)::before { background: #c62828; }
 @keyframes puntina-cade { from { opacity: 0; transform: translateY(-60px); } to { opacity: 1; transform: none; } }
 
-.cartellino {
-    position: absolute; z-index: 5; width: 240px; padding: 14px 16px; pointer-events: auto;
-    display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem;
-    background: var(--bianco); border: 1px solid var(--linea); border-radius: 12px; box-shadow: 0 12px 30px rgba(26, 26, 26, 0.22);
+/* La card che esce dalla puntina girando in 3D (js/cartina.js) */
+.carta {
+    position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; pointer-events: auto; cursor: pointer;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9) 55%, rgba(255, 255, 255, 0)); animation: carta-velo 0.5s;
 }
-.cartellino strong { font-size: 0.95rem; line-height: 1.3; padding-right: 20px; color: var(--inchiostro); }
-.cartellino span, .cartellino em { color: var(--grigio); }
-.cartellino a { margin-top: 4px; font-weight: 600; color: var(--marrone); }
-.cartellino-chiudi { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border: 0; background: none; color: var(--grigio); cursor: pointer; }
+.carta-corpo { position: relative; width: min(340px, 84vw); perspective: 1300px; cursor: default; }
+.carta-giro { position: relative; transform-style: preserve-3d; animation: carta-esce 1.7s cubic-bezier(0.2, 0.75, 0.25, 1) backwards; }
+.carta .trek-item { min-height: 330px; opacity: 1; backface-visibility: hidden; box-shadow: 0 22px 50px rgba(26, 26, 26, 0.28); }
+.carta:not(.ferma) .trek-item { pointer-events: none; }
+.carta .trek-item:focus-visible { outline: 3px solid var(--giallo-scuro); outline-offset: 3px; }
+.carta-retro {
+    position: absolute; inset: 0; display: grid; place-items: center; transform: rotateY(180deg); backface-visibility: hidden;
+    color: var(--inchiostro); font-size: 5rem; background: var(--giallo); border: 10px solid var(--bianco); border-radius: var(--raggio);
+}
+.carta-chiudi {
+    position: absolute; top: -16px; right: -16px; width: 36px; height: 36px; border: 0; border-radius: 50%; cursor: pointer;
+    color: var(--giallo); background: var(--inchiostro); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); opacity: 0; transition: opacity 0.25s;
+}
+.carta.ferma .carta-chiudi { opacity: 1; }
+@keyframes carta-esce { from { transform: translate(var(--dx), var(--dy)) scale(0.05) rotateY(-900deg); } to { transform: translate(0, 0) scale(1) rotateY(0deg); } }
+@keyframes carta-velo { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .carta, .carta-giro { animation: none; } }
 
 .cartina-pannello h3 { font-size: 1.5rem; margin-bottom: 8px; }
 .cartina-pannello p { color: var(--grigio); margin: 0 0 18px; }
 .cartina-scelte { display: grid; gap: 10px; }
 .scelta-regione {
     display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; font: inherit; text-align: left;
-    color: var(--inchiostro); text-decoration: none; background: var(--bianco); border: 1px solid var(--linea); border-left: 6px solid #f58a1f; border-radius: 12px;
+    color: var(--inchiostro); text-decoration: none; background: var(--carta); border: 1px solid var(--linea); border-left: 6px solid #f58a1f; border-radius: 12px;
     transition: transform 0.15s, box-shadow 0.15s;
 }
 .scelta-regione span { font-size: 0.88rem; color: var(--grigio); }

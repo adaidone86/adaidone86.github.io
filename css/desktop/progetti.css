@@ -2,7 +2,7 @@
    Le modifiche qui NON toccano il telefono (css/mobile/progetti.css). */
 
 /* ============================================================
-   PROGETTI.CSS - Pagine Gioco del Setteh e Bacheca:
+   PROGETTI.CSS - Pagine Gioco del Setteh, Bacheca e Tanto altro:
    funzioni in schede, galleria di schermate, blocco "sette".
    ============================================================ */
 
@@ -45,3 +45,7 @@
     font-family: var(--font-titoli); font-weight: 800;
 }
 .passi strong { color: var(--inchiostro); }
+
+/* Foto delle passioni (Tanto altro) */
+.foto-passione { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--raggio); display: block; }
+.foto-attesa { aspect-ratio: 4 / 3; display: grid; place-items: center; border: 2px dashed var(--giallo-scuro); border-radius: var(--raggio); background: var(--giallo-chiaro); color: var(--marrone); font-weight: 600; }

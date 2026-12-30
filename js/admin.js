@@ -15,6 +15,7 @@
     // gg/mm/aaaa <-> aaaa-mm-gg (il campo data del browser usa il secondo formato)
     const aIso = (it) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(it || ""); return m ? `${m[3]}-${m[2]}-${m[1]}` : ""; };
     const daIso = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : ""; };
+    const giornoDopo = (iso) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
     const comeLista = (x) => Array.isArray(x) ? x.filter(Boolean) : (x && typeof x === "object" ? Object.values(x) : []);
 
     // Toglie i campi vuoti (Firebase non accetta undefined; null = cancella il campo)
@@ -217,8 +218,6 @@
             <div class="solo-giornaliero griglia" ${viaggio ? "hidden" : ""}>
                 ${campo("Data", input("f-data", aIso(t.data), 'type="date"'))}
                 ${campo("Km / dislivello", input("f-km", t.km_dislivello ?? t["km/dislivello"], 'placeholder="es. 11km/350m"'))}
-                ${campo("Cartella foto", input("f-cartella", t.cartella_foto, 'placeholder="img/trekking/nome-cartella"'))}
-                ${campo("Numero foto", input("f-numero", t.numero_foto, 'type="number" min="0"'))}
             </div>
             <div class="solo-viaggio griglia" ${viaggio ? "" : "hidden"}>
                 ${campo("Dal", input("f-da", aIso(t.date?.da), 'type="date"'))}
@@ -239,22 +238,48 @@
                 <div id="tappe-righe">${tappe.map(rigaTappa).join("")}</div>
                 <button type="button" class="btn btn-piccolo" id="btn-tappa"><i class="fa-solid fa-plus"></i> Tappa</button>
             </fieldset>
-            <p class="nota">📸 Le foto restano file del sito: mettile nella cartella, lancia
-               <code>py/rinomina.py</code> e <code>py/ottimizza-foto.py</code> e fai il commit.
-               Qui indichi solo cartella e numero di foto.</p>`;
+            <p class="nota">📸 Le foto si scelgono sul PC con <code>python py/scegli-foto.py</code>, poi si fa il commit:
+               cartella e numero di foto si sistemano da soli.</p>`;
     }
 
     function rigaTappa(tp = {}) {
-        return `<div class="tappa">
+        return `<div class="tappa" data-cartella="${esc(tp.cartella_foto || "")}" data-numero="${esc(tp.numero_foto ?? "")}">
             <div class="griglia">
                 ${campo("Giorno", `<input class="tp-giorno" type="date" value="${esc(aIso(tp.giorno))}">`)}
                 ${campo("Km / dislivello", `<input class="tp-km" value="${esc(tp.km_dislivello ?? tp["km/dislivello"] ?? "")}">`)}
-                ${campo("Cartella foto", `<input class="tp-cartella" value="${esc(tp.cartella_foto || "")}" placeholder="img/trekking/viaggio/g01">`)}
-                ${campo("Numero foto", `<input class="tp-numero" type="number" min="0" value="${esc(tp.numero_foto ?? "")}">`)}
             </div>
             ${campo("Descrizione della tappa", `<textarea class="tp-descrizione" rows="3">${esc(tp.descrizione_tappa || "")}</textarea>`)}
             <button type="button" class="btn btn-piccolo btn-pericolo btn-togli-tappa">Togli tappa</button>
         </div>`;
+    }
+
+    /**
+     * Cartella delle foto di un'uscita nuova: img/trekking/<titolo>. Chi ce l'ha già la tiene, anche se cambia titolo.
+     * Se il nome è già di un'altra uscita si aggiunge un numero.
+     */
+    function cartellaNuova(titolo) {
+        const usate = new Set();
+        Object.entries(stato.dati.trekking || {}).forEach(([id, t]) => {
+            if (id === stato.idCorrente) return;
+            [t, ...comeLista(t.tappe)].forEach(x => {
+                const parti = String(x.cartella_foto || "").split("/");
+                if (parti.length > 2) usate.add(parti.slice(0, 3).join("/"));
+            });
+        });
+        const base = `img/trekking/${Dati.slug(titolo)}`;
+        let cartella = base;
+        for (let n = 2; usate.has(cartella); n++) cartella = `${base}-${n}`;
+        return cartella;
+    }
+    /** Le tappe senza cartella prendono la successiva del viaggio: …/g01, …/g02, … */
+    function cartelleTappe(tappe, titolo) {
+        const prima = tappe.find(tp => tp.cartella_foto);
+        const base = prima ? prima.cartella_foto.replace(/\/[^/]*$/, "") : cartellaNuova(titolo);
+        // Si parte dopo il numero più alto (anche dei giorni appena tolti): una cartella vecchia può contenere ancora foto
+        const numero = (tp) => Number(/\/g(\d+)$/.exec(tp.cartella_foto || "")?.[1]) || 0;
+        let n = Math.max(0, ...tappe.map(numero), ...comeLista(stato.originale?.tappe).map(numero));
+        tappe.forEach(tp => { if (!tp.cartella_foto) tp.cartella_foto = `${base}/g${String(++n).padStart(2, "0")}`; });
+        return tappe;
     }
 
     function leggiTrekking() {
@@ -281,9 +306,10 @@
                 giorno: daIso(r.querySelector(".tp-giorno").value),
                 km_dislivello: r.querySelector(".tp-km").value.trim(),
                 descrizione_tappa: r.querySelector(".tp-descrizione").value.trim(),
-                cartella_foto: r.querySelector(".tp-cartella").value.trim(),
-                numero_foto: num(r.querySelector(".tp-numero").value)
+                cartella_foto: r.dataset.cartella,
+                numero_foto: num(r.dataset.numero)   // vecchio campo: ora conta dati/trekking/foto.json
             }));
+            if (base.titolo) cartelleTappe(tappe, base.titolo);
             obbligatori["Dal"] = $("f-da").value;
             obbligatori["Al"] = $("f-al").value;
             return { ...base, date: { da: daIso($("f-da").value), al: daIso($("f-al").value) }, tappe: tappe.length ? tappe : null,
@@ -291,7 +317,7 @@
         }
         obbligatori["Data"] = $("f-data").value;
         return { ...base, data: daIso($("f-data").value), km_dislivello: $("f-km").value.trim(),
-                 cartella_foto: $("f-cartella").value.trim(), numero_foto: num($("f-numero").value),
+                 cartella_foto: stato.originale?.cartella_foto || (base.titolo ? cartellaNuova(base.titolo) : null),
                  date: null, tappe: null, _obbligatori: obbligatori };
     }
 
@@ -375,7 +401,8 @@
         if (icona) icona.oninput = () => { $("anteprima-icona").className = `fa-solid ${icona.value.trim()}`; };
         const btnTappa = $("btn-tappa");
         if (btnTappa) btnTappa.onclick = () => {
-            $("tappe-righe").insertAdjacentHTML("beforeend", rigaTappa());
+            const righe = $("tappe-righe"), ultimo = righe.lastElementChild?.querySelector(".tp-giorno").value;
+            righe.insertAdjacentHTML("beforeend", rigaTappa({ giorno: ultimo ? daIso(giornoDopo(ultimo)) : daIso($("f-da").value) }));
         };
     }
 
@@ -411,6 +438,8 @@
                 stato.idCorrente = nuovoRef.key;
             }
             stato.originale = nuovo;
+            // Le tappe nuove tengono la cartella appena ricevuta, anche se poi si aggiungono o tolgono giorni
+            document.querySelectorAll("#tappe-righe .tappa").forEach((r, i) => { r.dataset.cartella = nuovo.tappe?.[i]?.cartella_foto || ""; });
             $("modulo-titolo").textContent = `Modifica ${conf.nome}`;
             $("btn-elimina").hidden = false;
             mostraEsito("Salvato ✓ — è già visibile sul sito.", "ok");
@@ -566,6 +595,7 @@
 
             $("sez-gestione").hidden = false;
             if (window.AdminVisite) AdminVisite.avvia(stato.db);
+            let daAprire = new URLSearchParams(location.search);   // link da py/scegli-foto.py: si usa una volta sola
             for (const r of Object.keys(RACCOLTE)) {
                 const ref = stato.db.ref(r);
                 const cb = ref.on("value", snap => {
@@ -573,6 +603,7 @@
                     if (r === "vinili") aggiornaSuggerimenti();
                     if (r === "trekking") aggiornaSuggerimenti();
                     if (r === stato.raccolta) disegnaElenco();
+                    if (r === "trekking" && daAprire) { const q = daAprire; daAprire = null; apriDaIndirizzo(q); }
                 });
                 ascoltatori.push(() => ref.off("value", cb));
             }
@@ -607,6 +638,27 @@
         $("modulo").addEventListener("submit", (e) => { e.preventDefault(); salva(); });
         document.querySelectorAll("[data-importa]").forEach(b => b.onclick = () => importa(b.dataset.importa));
         $("btn-backup").onclick = () => backup().catch(e => alert(messaggioErrore(e)));
+    }
+
+    /**
+     * admin.html?trekking=<id>                           apre quell'uscita
+     * admin.html?nuovo=1&titolo=…&da=aaaa-mm-gg&al=…     prepara un'uscita nuova (con le tappe, se dura più giorni)
+     */
+    function apriDaIndirizzo(q) {
+        const id = q.get("trekking"), nuovo = q.has("nuovo");
+        if (!nuovo && !(id && stato.dati.trekking[id])) return;
+        document.querySelector('.scheda[data-scheda="trekking"]').click();
+        history.replaceState(null, "", location.pathname);   // ricaricando la pagina non si riparte da capo
+        if (!nuovo) return apriModulo(id);
+        const da = daIso(q.get("da")), al = daIso(q.get("al"));
+        const bozza = { titolo: q.get("titolo") || "", stato: "c", data: da };
+        if (da && al && q.get("al") > q.get("da")) {
+            Object.assign(bozza, { tipo: "viaggio", date: { da, al }, tappe: [] });
+            for (let g = q.get("da"); g <= q.get("al") && bozza.tappe.length < 40; g = giornoDopo(g)) bozza.tappe.push({ giorno: daIso(g) });
+        }
+        $("modulo").innerHTML = RACCOLTE.trekking.disegna(bozza);
+        collegaModulo();
+        mostraEsito("Controlla titolo e date, aggiungi luogo e descrizione, poi premi Salva.");
     }
 
     // Suggerimenti: generi e guide già usati

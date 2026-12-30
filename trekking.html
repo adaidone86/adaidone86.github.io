@@ -25,69 +25,61 @@
 <main>
     <!-- INTRODUZIONE -->
     <section class="blocco stretto">
-        <div class="contenitore due-colonne">
-            <div class="testo capolettera compare">
-                <p>
-                    Mi definirei un esploratore di connessioni e di spazi. La mia vita è un equilibrio tra il silenzio
-                    dei sentieri e l'energia esplosiva della boxe: mi piace muovermi, scoprire cosa c'è dopo la prossima
-                    curva e superare i miei limiti. Sono una persona empatica e riflessiva, ma non senza una buona dose
-                    di ironia.
-                </p>
-                <p>
-                    Qui ho raccolto tutte le mie uscite: ogni <strong>card</strong> è un'avventura diversa. Aprendola
-                    trovi il racconto e il <strong>percorso fotografico</strong>, con gli scatti più belli in fila lungo la traccia.
-                </p>
-                <p>
-                    Per molte uscite ho indicato l'<strong>associazione o la guida</strong> che le ha organizzate: il
-                    nome porta al loro sito. Non ricevo compensi, lo faccio perché credo nella condivisione e spero che
-                    qualcuno di voi decida di camminare con questi splendidi gruppi.
-                </p>
+        <div class="contenitore">
+            <div class="titolo-sezione compare"><span class="numero">01</span><h2>Perché cammino</h2></div>
+            <div class="due-colonne">
+                <div class="testo capolettera compare">
+                    <p>
+                        Mi definirei un esploratore di connessioni e di spazi. La mia vita è un equilibrio tra il silenzio
+                        dei sentieri e l'energia esplosiva della boxe: mi piace muovermi, scoprire cosa c'è dopo la prossima
+                        curva e superare i miei limiti. Sono una persona empatica e riflessiva, ma non senza una buona dose
+                        di ironia.
+                    </p>
+                    <p>
+                        Qui ho raccolto tutte le mie uscite: scegli una regione sulla <strong>cartina</strong>, poi una puntina. Aprendola
+                        trovi il racconto e il <strong>percorso fotografico</strong>, con gli scatti più belli in fila lungo la traccia.
+                    </p>
+                    <p>
+                        Per molte uscite ho indicato l'<strong>associazione o la guida</strong> che le ha organizzate: il
+                        nome porta al loro sito. Non ricevo compensi, lo faccio perché credo nella condivisione e spero che
+                        qualcuno di voi decida di camminare con questi splendidi gruppi.
+                    </p>
+                </div>
+                <aside class="tipi compare">
+                    <div class="scheda">
+                        <span class="icona-tipo">🏔️</span>
+                        <div><h3>Trekking giornalieri</h3><p>Escursioni intense, concentrate in un'unica giornata.</p></div>
+                    </div>
+                    <div class="scheda">
+                        <span class="icona-tipo">⛺</span>
+                        <div><h3>Viaggi a tappe</h3><p>Cammini di più giorni, dove il sentiero diventa casa: ogni giorno ha il suo racconto e le sue foto.</p></div>
+                    </div>
+                </aside>
             </div>
-            <aside class="tipi compare">
-                <div class="scheda">
-                    <span class="icona-tipo">🏔️</span>
-                    <div><h3>Trekking giornalieri</h3><p>Escursioni intense, concentrate in un'unica giornata.</p></div>
-                </div>
-                <div class="scheda">
-                    <span class="icona-tipo">⛺</span>
-                    <div><h3>Viaggi a tappe</h3><p>Cammini di più giorni, dove il sentiero diventa casa: ogni giorno ha il suo racconto e le sue foto.</p></div>
-                </div>
-            </aside>
         </div>
     </section>
 
     <!-- CARTINA 3D: js/cartina.js -->
-    <section class="blocco stretto" id="cartina">
+    <section class="blocco stretto bianco" id="cartina">
         <div class="contenitore">
-            <div class="titolo-sezione compare"><span class="numero">🗺️</span><h2>Dove ho camminato</h2></div>
+            <div class="titolo-sezione compare"><span class="numero">02</span><h2>Dove ho camminato</h2></div>
             <div class="cartina">
                 <div class="cartina-palco"></div>
                 <div class="cartina-pannello" aria-live="polite"><p>Carico la cartina…</p></div>
             </div>
-            <p class="cartina-fonte">Le puntine indicano la zona, non il punto esatto di partenza. Confini:
+            <p class="cartina-fonte">Le puntine indicano la zona, non il punto esatto di partenza. <span id="cartina-confini">Confini:
                 <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis</a>
-                su dati ISTAT, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY</a>, semplificati.</p>
+                su dati ISTAT, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY</a>, semplificati.</span></p>
         </div>
     </section>
 
-    <!-- ESCURSIONI -->
-    <section class="blocco stretto bianco" id="escursioni">
+    <!-- NUMERI: li calcola js/script-trekking.js dalle uscite fatte -->
+    <section class="blocco stretto" id="numeri" hidden>
         <div class="contenitore">
-            <div class="titolo-sezione compare"><span class="numero">🥾</span><h2>Le mie uscite</h2></div>
-            <div class="strumenti">
-                <div class="cerca">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="search" id="trek-search" placeholder="Cerca un sentiero, una vetta o un luogo…" aria-label="Cerca tra le uscite">
-                </div>
-                <div class="legenda" aria-label="Legenda">
-                    <span><img src="img/trekking/c.png" alt="">Completato</span>
-                    <span><img src="img/trekking/w.png" alt="">In lavorazione</span>
-                    <span><img src="img/trekking/p.png" alt="">In programma</span>
-                </div>
-            </div>
-            <div class="trek-grid" id="trek-grid">
-                <p>Caricamento sentieri…</p>
-            </div>
+            <div class="titolo-sezione compare"><span class="numero">03</span><h2>Passo dopo passo</h2></div>
+            <div class="passi" id="passi"></div>
+            <p class="passi-nota" id="passi-nota"></p>
+            <div class="primati" id="primati"></div>
         </div>
     </section>
 </main>
@@ -97,7 +89,6 @@
 <script src="js/visite.js"></script>
 <script src="js/dati.js"></script>
 <script src="js/versione.js"></script>
-<script src="js/search-handler.js"></script>
 <script src="js/cartina.js"></script>
 <script src="js/script-trekking.js"></script>
 <script src="js/quote-handler.js"></script>

@@ -41,6 +41,8 @@
 .competenze h3 { font-size: 1.05rem; margin-bottom: 12px; }
 
 /* ---------- Lato libero: card degli hobby ---------- */
+.griglia-hobby { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+@media (max-width: 1050px) { .griglia-hobby { grid-template-columns: repeat(3, 1fr); } }
 .hobby {
     background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); overflow: hidden;
     text-decoration: none; display: flex; flex-direction: column;

@@ -171,10 +171,10 @@ section.bianco { background: var(--bianco); border-top: 1px solid var(--linea); 
 .js .compare.visto { opacity: 1; transform: none; }
 
 /* ---------- Footer ---------- */
-.piede { border-top: 1px solid var(--linea); padding: 26px 0; font-size: 0.88rem; color: var(--grigio); background: var(--carta); }
+.piede { border-top: 4px solid var(--giallo); padding: 26px 0; font-size: 0.88rem; color: #cfcabd; background: var(--inchiostro); }
 .piede .contenitore { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .piede-social { display: flex; gap: 10px; }
-.piede-social a { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--linea); text-decoration: none; color: var(--inchiostro); transition: background-color 0.15s; }
+.piede-social a { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid #4a4a4a; text-decoration: none; color: var(--giallo); transition: background-color 0.15s; }
 .piede-social a:hover { background: var(--giallo); border-color: var(--giallo); }
 /* col mouse sopra, ogni contatto prende i colori del suo social (footer e "Parliamone" in Home) */
 .piede-social a:hover:has(.fa-envelope), .canale:hover .fa-envelope { background: #ea4335; border-color: #ea4335; color: #fff; }
@@ -294,7 +294,7 @@ section.blocco.stretto { padding: 40px 0; }
 .testo-privacy p, .testo-privacy li { line-height: 1.65; }
 .testo-privacy ul { padding-left: 20px; }
 .piede-privacy { color: inherit; text-decoration: underline; text-underline-offset: 3px; transition: color 0.15s; }
-.piede-privacy:hover { color: #d9640a; }
+.piede-privacy:hover { color: #ff9d3b; }
 
 /* Lavoro: sei schede di competenze */
 .griglia-competenze { display: grid; grid-template-columns: 1fr; gap: 18px; }

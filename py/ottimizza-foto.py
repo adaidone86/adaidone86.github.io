@@ -6,6 +6,7 @@ sottocartelle dei viaggi, es. madeira/g01/):
   - salva una copia dell'originale nella cartella di BACKUP (fuori dal sito)
   - crea N.webp       : lato lungo 1600 px, qualità 75  (foto grande della galleria)
   - crea mini/N.webp  : lato lungo 320 px,  qualità 70  (miniatura della striscia)
+  - scrive la firma (FIRMA) sopra tutte e due
   - cancella N.jpg dal sito (l'originale resta nel backup)
 
 Si può rilanciare quando vuoi: le foto già convertite vengono saltate.
@@ -16,27 +17,90 @@ Flusso per un nuovo trekking:
   1. copia le foto nella cartella e lancia rinomina.py lì dentro (1.jpg, 2.jpg, ...)
   2. lancia questo script dalla cartella principale del sito:
        python py/ottimizza-foto.py
-  3. nella pagina admin metti "Numero foto" = il numero dell'ultima foto
+Quante foto ha ogni cartella lo scrive da solo in dati/trekking/foto.json, che il sito legge.
 
 Richiede Pillow:  pip install pillow
 """
 import filecmp
+import json
 import os
 import re
 import shutil
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 SITO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARTELLA_FOTO = os.path.join(SITO, "img", "trekking")
 BACKUP = os.path.join(os.path.dirname(SITO), "foto-originali", "trekking")
+CONTEGGIO = os.path.join(SITO, "dati", "trekking", "foto.json")
 
 LATO_GRANDE, QUALITA_GRANDE = 1600, 75
 LATO_MINI, QUALITA_MINI = 320, 70
 
+# La firma sopra le foto: grande e leggera di traverso, piccola e leggibile in basso a destra
+FIRMA, FIRMA_SITO = "Antonino Daidone", "adaidone86.github.io"
+FORZA_FIRMA = 46   # da 0 (invisibile) a 255 (piena): quanto si vede quella di traverso
+
 FOTO_NUMERATA = re.compile(r"^\d+\.(jpe?g|png)$", re.IGNORECASE)
+
+
+def carattere(misura):
+    for nome in ("segoeuib.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"):
+        try:
+            return ImageFont.truetype(nome, misura)
+        except OSError:
+            pass
+    return ImageFont.load_default(misura)
+
+
+def firma(im, mia=True):
+    """Restituisce la foto con la firma. mia=False: senza ©, per le foto scattate da altri."""
+    largo, alto = im.size
+    lato = max(largo, alto)
+    velo = Image.new("RGBA", im.size, (0, 0, 0, 0))
+
+    # di traverso, al centro: tagliare un angolo non basta a toglierla
+    grande = carattere(max(12, round(min(largo, alto) * 0.105)))
+    x0, y0, x1, y1 = grande.getbbox(FIRMA)
+    margine = max(2, lato // 200)
+    riga = Image.new("RGBA", (x1 - x0 + 2 * margine, y1 - y0 + 2 * margine), (0, 0, 0, 0))
+    ImageDraw.Draw(riga).text((margine - x0, margine - y0), FIRMA, font=grande, fill=(255, 255, 255, FORZA_FIRMA),
+                              stroke_width=max(1, lato // 800), stroke_fill=(0, 0, 0, FORZA_FIRMA // 2))
+    riga = riga.rotate(24, expand=True, resample=Image.BICUBIC)
+    velo.alpha_composite(riga, (max(0, (largo - riga.width) // 2), max(0, (alto - riga.height) // 2)))
+
+    # in basso a destra (sulle miniature sarebbe illeggibile)
+    if lato > 600:
+        piccolo = carattere(round(lato * 0.017))
+        testo = f"{'© ' if mia else ''}{FIRMA} · {FIRMA_SITO}"
+        ImageDraw.Draw(velo).text((largo - lato * 0.015, alto - lato * 0.012), testo, font=piccolo, anchor="rb",
+                                  fill=(255, 255, 255, 215), stroke_width=max(1, lato // 800), stroke_fill=(0, 0, 0, 120))
+    return Image.alpha_composite(im.convert("RGBA"), velo).convert("RGB")
+
+
+def aggiorna_conteggio():
+    """Conta le foto pronte (1.webp, 2.webp, ... senza buchi) di ogni cartella e le scrive in foto.json."""
+    conteggio = {}
+    for cartella, sottocartelle, files in os.walk(CARTELLA_FOTO):
+        sottocartelle[:] = sorted(d for d in sottocartelle if d != "mini")
+        presenti, n = set(files), 0
+        while f"{n + 1}.webp" in presenti:
+            n += 1
+        if n:
+            conteggio[os.path.relpath(cartella, SITO).replace("\\", "/")] = n
+    testo = json.dumps(conteggio, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    try:
+        with open(CONTEGGIO, encoding="utf-8") as f:
+            if f.read() == testo:
+                return conteggio
+    except FileNotFoundError:
+        pass
+    with open(CONTEGGIO + ".tmp", "w", encoding="utf-8", newline="\n") as f:
+        f.write(testo)
+    os.replace(CONTEGGIO + ".tmp", CONTEGGIO)
+    return conteggio
 
 
 def trova_foto():
@@ -98,12 +162,12 @@ def converti_foto(percorso):
 
         g = im.copy()
         g.thumbnail((LATO_GRANDE, LATO_GRANDE), Image.LANCZOS)
-        g.save(grande, "WEBP", quality=QUALITA_GRANDE, method=6)
+        firma(g).save(grande, "WEBP", quality=QUALITA_GRANDE, method=6)
 
         os.makedirs(os.path.dirname(mini), exist_ok=True)
         m = im.copy()
         m.thumbnail((LATO_MINI, LATO_MINI), Image.LANCZOS)
-        m.save(mini, "WEBP", quality=QUALITA_MINI, method=6)
+        firma(m).save(mini, "WEBP", quality=QUALITA_MINI, method=6)
 
     # 3. via l'originale dal sito, solo se il backup e le due versioni esistono
     if os.path.exists(copia) and os.path.exists(grande) and os.path.exists(mini):
@@ -120,6 +184,7 @@ def main():
     problemi += [(p, "c'è un'altra foto con lo stesso numero e un'altra estensione") for p in sorted(doppie)]
     foto = [p for p in foto if p not in doppie]
     if not foto and not problemi:
+        aggiorna_conteggio()
         print("Nessuna foto da convertire: è tutto già ottimizzato.")
         return
     print(f"Foto da convertire: {len(foto)}")
@@ -135,6 +200,7 @@ def main():
             if i % 100 == 0 or i == len(foto):
                 print(f"  {i}/{len(foto)}  ({prima / 1e6:.0f} MB -> {dopo / 1e6:.0f} MB)")
 
+    aggiorna_conteggio()
     print(f"\nFatto: {prima / 1e9:.2f} GB -> {dopo / 1e6:.0f} MB")
     if problemi:
         print(f"\nATTENZIONE, {len(problemi)} foto lasciate dov'erano:")

@@ -1,5 +1,5 @@
 {
- "creato": "2026-12-30T14:03:54+01:00",
+ "creato": "2026-12-30T17:01:32+01:00",
  "vinili": {
   "abc": {
    "aggiornato": 1797878635449,
@@ -902,14 +902,76 @@
    ]
   },
   "chaos-in-bloom": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798640641909,
    "album": "Chaos In Bloom",
    "anno": "2022",
    "artista": "Goo Goo Dolls",
    "cartella": "chaos-in-bloom",
    "cover": "img/vinile/chaos-in-bloom/cover.jpg",
    "descrizione": "Il ritorno alle sonorità rock più classiche della band.",
-   "genere": "Rock Alternativo"
+   "genere": "Rock Alternativo",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Yeah, I Like You"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "War"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Save Me From Myself"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Let the Sun"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Loving Life"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 6,
+     "titolo": "Going Crazy"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Day After Day"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Past Mistakes"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "You Are the Answer"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Superstar"
+    }
+   ]
   },
   "corinne-bailey-rae": {
    "aggiornato": 1797878635449,
@@ -1776,24 +1838,160 @@
    ]
   },
   "ho-cambiato-tante-case": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798640642085,
    "album": "Ho Cambiato Tante Case",
    "anno": "2021",
    "artista": "Tiromancino",
    "cartella": "ho-cambiato-tante-case",
    "cover": "img/vinile/ho-cambiato-tante-case/cover.jpg",
    "descrizione": "Testi profondi e melodie avvolgenti di Federico Zampaglione.",
-   "genere": "Pop"
+   "genere": "Pop",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Ho cambiato tante case"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Domenica"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Avvicinandoti"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Eccoci papà"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "L'odore del mare (feat. Carmen Consoli)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Questa terra bellissima"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Tu e io"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Er musicista (feat. Franco126)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Lei"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Testaccio Blues"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Finché ti va"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Cerotti"
+    }
+   ]
   },
   "in-the-lonely-hour": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798640642199,
    "album": "In The Lonely Hour",
    "anno": "2014",
    "artista": "Sam Smith",
    "cartella": "in-the-lonely-hour",
    "cover": "img/vinile/in-the-lonely-hour/cover.jpg",
    "descrizione": "Una voce incredibile che arriva dritta al cuore.",
-   "genere": "Pop / Soul / R&B"
+   "genere": "Pop / Soul / R&B",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Money On My Mind"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Good Thing"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Stay With Me"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Leave Your Lover"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "I'm Not the Only One"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 6,
+     "titolo": "I've Told You Now"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Like I Can"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Life Support"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Not In That Way"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Lay Me Down"
+    }
+   ]
   },
   "italiano-medio": {
    "aggiornato": 1797878635449,
@@ -2696,14 +2894,82 @@
    ]
   },
   "supersantos": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798640642311,
    "album": "Supersantos",
    "anno": "2011",
    "artista": "Mannarino",
    "cartella": "supersantos",
    "cover": "img/vinile/supersantos/cover.jpg",
    "descrizione": "Storie di strada e poesia popolare romana.",
-   "genere": "Folk rock"
+   "genere": "Folk rock",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Rumba magica"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Serenata lacrimosa"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Statte zitta"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Quando l'amore se ne va"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "L'era della gran publicité"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Serenata silenziosa"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Maddalena"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Marylou"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Merlo rosso"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "L'onorevole"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "L'ultimo giorno dell'umanità"
+    }
+   ]
   },
   "ten": {
    "aggiornato": 1797878635449,
@@ -3157,6 +3423,425 @@
   }
  },
  "trekking": {
+  "-PA6e6TH5N4LdL6kS8jD": {
+   "aggiornato": 1798646036139,
+   "cartella_foto": "img/trekking/rifugio-calvi",
+   "data": "06/12/2026",
+   "descrizione": "Una giornata d'inverno in alta Val Brembana, durante il ponte dell'Immacolata. Si parte da Carona e si sale lungo la strada innevata, passando tra le case di pietra di Pagliari e davanti a una cascata ghiacciata.\n\nPiù in alto il bosco si apre, la neve aumenta e compaiono le cime delle Orobie. Si costeggia il lago di Fregabolgia, con la sua diga, fino al Rifugio Fratelli Calvi, a circa 2.000 metri.\n\nPranzo caldo al rifugio e poi giù per la stessa strada, con le montagne che si colorano d'arancione al tramonto.",
+   "descrizione_breve": "Da Carona al Rifugio Calvi, tra cascate ghiacciate, boschi innevati e le cime delle Orobie",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-mountain",
+   "km_dislivello": "16km/800m",
+   "lat": 46.0236,
+   "lon": 9.8768,
+   "luogo": "Carona (BG)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Rifugio Fratelli Calvi sulla neve"
+  },
+  "-PA6fmHzV_gZAJMwZPMj": {
+   "aggiornato": 1798646473686,
+   "cartella_foto": "img/trekking/lago-scaffaiolo-corno-alle-scale",
+   "data": "25/05/2025",
+   "descrizione": "Una giornata intera sul crinale tra Toscana ed Emilia. La mattina il Lago Scaffaiolo, poi giù nella faggeta fino alle cascate del Dardagna.\n\nDa lì si risale verso il Corno alle Scale, con la sua grande croce di ferro, e si torna lungo il crinale passando per la Croce Arcana.",
+   "descrizione_breve": "Dal lago di crinale alle cascate del Dardagna, fino alla croce del Corno alle Scale",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-mountain",
+   "km_dislivello": "-",
+   "lat": 44.1221,
+   "lon": 10.7744,
+   "luogo": "Cutigliano (PT)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Lago Scaffaiolo, cascate del Dardagna e Corno alle Scale"
+  },
+  "-PA6fmJaNZHP16LX1htH": {
+   "aggiornato": 1798646473788,
+   "cartella_foto": "img/trekking/lago-nero",
+   "data": "29/06/2025",
+   "descrizione": "Si parte nel bosco della Valle del Sestaione, tra torrenti e piccole cascate, e si sale finché gli alberi lasciano il posto ai prati fioriti.\n\nIn alto il crinale si apre su tutto l'Appennino, poi il lago, fermo e circondato dal verde.",
+   "descrizione_breve": "Dal bosco della Valle del Sestaione ai prati d'alta quota, con il lago tra il verde",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-water",
+   "km_dislivello": "-",
+   "lat": 44.1261,
+   "lon": 10.6645,
+   "luogo": "Abetone (PT)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Lago Nero"
+  },
+  "-PA6fmKz3YxecXwuWby_": {
+   "aggiornato": 1798646473877,
+   "cartella_foto": "img/trekking/abetone-libro-aperto",
+   "data": "27/07/2025",
+   "descrizione": "Un'estate sul crinale: si parte dall'Abetone e si sale verso il Libro Aperto, tra prati, rocce e panorami da tutte le parti.\n\nPranzo al sacco sulle rocce, ritorno nell'abetaia e un tavolo all'aperto per chiudere la giornata in compagnia.",
+   "descrizione_breve": "Dall'Abetone al Libro Aperto, camminando sul crinale con l'Appennino intorno",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-mountain",
+   "km_dislivello": "-",
+   "lat": 44.1447,
+   "lon": 10.665,
+   "luogo": "Abetone (PT)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Abetone, il Libro Aperto"
+  },
+  "-PA6fmMogeg9sQuM7wGP": {
+   "aggiornato": 1798646473995,
+   "cartella_foto": "img/trekking/foresta-del-teso-neve",
+   "data": "30/11/2025",
+   "descrizione": "La Foresta del Teso vestita d'inverno: faggi spogli, neve sul sentiero e i segni bianchi e rossi a fare da guida.\n\nUna pausa al sole sulle panche del rifugio e poi di nuovo in cammino, con le montagne che spuntano tra gli alberi.",
+   "descrizione_breve": "Una camminata nella faggeta innevata, tra silenzio, impronte e qualcosa di caldo",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-tree",
+   "km_dislivello": "-",
+   "lat": 44.0763,
+   "lon": 10.8841,
+   "luogo": "San Marcello Piteglio (PT)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Foresta del Teso sulla neve"
+  },
+  "-PA6fmOPR-b1ctmUPMuA": {
+   "aggiornato": 1798646474096,
+   "cartella_foto": "img/trekking/san-rossore",
+   "data": "22/02/2026",
+   "descrizione": "Una domenica di febbraio nel parco di San Rossore: prima la pineta, poi il bosco allagato, con gli alberi che si specchiano nell'acqua.\n\nPranzo al sacco sui tavoli tra gli alberi e, alla fine, la spiaggia deserta e il mare d'inverno.",
+   "descrizione_breve": "Pinete, bosco allagato e una spiaggia d'inverno nel parco di San Rossore",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-tree",
+   "km_dislivello": "-",
+   "lat": 43.7235,
+   "lon": 10.335,
+   "luogo": "San Rossore (PI)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "San Rossore, dal bosco al mare"
+  },
+  "-PA6fmPs6QWNkuX0snPU": {
+   "aggiornato": 1798646474190,
+   "cartella_foto": "img/trekking/cima-di-gioia",
+   "data": "08/03/2026",
+   "descrizione": "Le Alpi Apuane viste da vicino: la salita alla cima, poi la Cava di Gioia, con i blocchi di marmo, l'acqua turchese e un grande murale colorato su una parete bianca.\n\nPoi Colonnata, con il suo lardo, e per finire una sosta al mare.",
+   "descrizione_breve": "Tra le cave di marmo delle Apuane, un murale gigante e il lardo di Colonnata",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-mountain",
+   "km_dislivello": "-",
+   "lat": 44.0795,
+   "lon": 10.165,
+   "luogo": "Alpi Apuane",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Cima e Cava di Gioia"
+  },
+  "-PA6fmRNBg4de3i8k2W5": {
+   "aggiornato": 1798646474286,
+   "cartella_foto": "img/trekking/cammino-ghiacciaie",
+   "data": "02/06/2026",
+   "descrizione": "Un percorso nel verde lungo il Reno, sulle tracce di chi qui produceva il ghiaccio: i laghetti, i canali e la ghiacciaia con il tetto di paglia.\n\nPoi si entra nel bosco, tra torrenti, fiori e la nebbia leggera sulle colline.",
+   "descrizione_breve": "Nella valle del Reno, dove d'inverno si produceva e conservava il ghiaccio",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-map-signs",
+   "km_dislivello": "-",
+   "lat": 44.005,
+   "lon": 10.85,
+   "luogo": "Le Piastre (PT)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Il cammino delle Ghiacciaie"
+  },
+  "-PA6fmSwsLcscoHAipep": {
+   "aggiornato": 1798646474386,
+   "cartella_foto": "img/trekking/lucciolata-travalle",
+   "data": "05/06/2026",
+   "descrizione": "Una camminata diversa dal solito: si parte quando il sole scende, tra i campi e le strade bianche di Travalle, e si continua con il buio.\n\nNiente fretta e poche luci: è la sera delle lucciole.",
+   "descrizione_breve": "Una passeggiata al tramonto tra i campi, aspettando il buio e le lucciole",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-tree",
+   "km_dislivello": "-",
+   "lat": 43.875,
+   "lon": 11.15,
+   "luogo": "Travalle, Calenzano (FI)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Lucciolata a Travalle"
+  },
+  "-PA6fmUFYIF3mXMsa1L_": {
+   "aggiornato": 1798646474471,
+   "cartella_foto": "img/trekking/rifugio-vespaio",
+   "data": "12/06/2026",
+   "descrizione": "Un fine settimana al Vespaio, nella riserva dell'Acquerino-Cantagallo: tende montate sul prato, camminata nel bosco e serata intorno al fuoco.\n\nUn evento di Oltre Rotta Experience, con più festa che chilometri.",
+   "descrizione_breve": "Tende, bosco e falò al Vespaio, nella riserva dell'Acquerino-Cantagallo",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-tree",
+   "km_dislivello": "-",
+   "lat": 44.02,
+   "lon": 11.05,
+   "luogo": "Cantagallo (PO)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Rifugio Il Vespaio"
+  },
+  "-PA6fmVb4yH90hXvs-oF": {
+   "aggiornato": 1798646474557,
+   "cartella_foto": "img/trekking/rifugio-portafranca",
+   "data": "20/06/2026",
+   "descrizione": "Il primo caldo d'estate si combatte così: salendo nella faggeta sopra l'Orsigna, verso il Rifugio Portafranca.\n\nUna coperta per terra, il sole che filtra tra le foglie e nessuna voglia di tornare giù.",
+   "descrizione_breve": "Nella faggeta sopra l'Orsigna, con una lunga pausa all'ombra",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-tree",
+   "km_dislivello": "-",
+   "lat": 44.0857,
+   "lon": 10.8496,
+   "luogo": "Orsigna (PT)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Rifugio Portafranca"
+  },
+  "-PA6fmWwhN_I-nAUMQL-": {
+   "aggiornato": 1798646474642,
+   "cartella_foto": "img/trekking/bagni-di-lucca",
+   "data": "21/06/2026",
+   "descrizione": "Una domenica d'estate a Bagni di Lucca, più acqua che salita: il torrente, i sassi, l'ombra degli alberi e un vecchio ponte di pietra.\n\nSulla via del ritorno, le ortensie in fiore.",
+   "descrizione_breve": "Una domenica al fresco del torrente, tra sassi, ombra e ortensie",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-water",
+   "km_dislivello": "-",
+   "lat": 44.009,
+   "lon": 10.579,
+   "luogo": "Bagni di Lucca (LU)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Bagni di Lucca"
+  },
+  "-PA6fmYLhvWhVXfRler5": {
+   "aggiornato": 1798646474732,
+   "cartella_foto": "img/trekking/tendata-acquerino",
+   "data": "11/07/2026",
+   "descrizione": "Tende sul prato, bosco alle spalle e montagne davanti. La sera il cielo che cambia colore, poi il buio vero, con le torce e le stelle.\n\nLa sveglia è l'alba. Poi una camminata nel bosco, tra ruscelli e abeti altissimi.",
+   "descrizione_breve": "Una notte in tenda tra i boschi: tramonto, stelle e l'alba sul prato",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-tree",
+   "km_dislivello": "-",
+   "lat": 44.005,
+   "lon": 11.005,
+   "luogo": "Acquerino (PT)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Tendata all'Acquerino"
+  },
+  "-PA6fmZipzbHGV15zLmD": {
+   "aggiornato": 1798646474820,
+   "cartella_foto": "img/trekking/monte-ferrato",
+   "data": "23/08/2026",
+   "descrizione": "A due passi da Prato, ma sembra un altro posto: terra rossa, rocce scure e pini piegati dal vento.\n\nSi sale sotto il sole d'agosto, si passa da una cima all'altra e davanti c'è tutta la piana.",
+   "descrizione_breve": "Tra pini e rocce scure, con Prato e la piana sotto i piedi",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-mountain",
+   "km_dislivello": "-",
+   "lat": 43.9191,
+   "lon": 11.0771,
+   "luogo": "Prato",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Monte Ferrato"
+  },
+  "-PA6fmaIPjdPKCs-UNjg": {
+   "aggiornato": 1798646474921,
+   "cartella_foto": "img/trekking/pania-della-croce",
+   "data": "13/09/2026",
+   "descrizione": "La Pania della Croce, una delle cime più amate delle Apuane. Si parte nel bosco, si passa dal rifugio e poi comincia la roccia.\n\nIn vetta, a 1.858 metri, le nuvole vanno e vengono: un momento non si vede niente, quello dopo si vede tutto.",
+   "descrizione_breve": "In cima alla regina delle Apuane, tra roccia bianca e nuvole",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-mountain",
+   "km_dislivello": "-",
+   "lat": 44.0344,
+   "lon": 10.3241,
+   "luogo": "Alpi Apuane (LU)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Pania della Croce"
+  },
+  "-PA6fmgDDxsu0KvzN6C-": {
+   "aggiornato": 1798646475300,
+   "cartella_foto": "img/trekking/foresta-del-teso-rifugio",
+   "data": "20/09/2026",
+   "descrizione": "Di nuovo nella Foresta del Teso, questa volta senza neve: faggeta, poi il crinale con i prati e le montagne a perdita d'occhio.\n\nPranzo al rifugio e foto di gruppo prima di scendere.",
+   "descrizione_breve": "Faggi, crinale e pranzo al rifugio in compagnia",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-tree",
+   "km_dislivello": "-",
+   "lat": 44.0976,
+   "lon": 10.8534,
+   "luogo": "San Marcello Piteglio (PT)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Foresta del Teso e pranzo al rifugio"
+  },
+  "-PA6fmhVfsikoFFIQ7AC": {
+   "aggiornato": 1798646475382,
+   "cartella_foto": "img/trekking/certaldo-panchina-gigante",
+   "data": "11/10/2026",
+   "descrizione": "Una passeggiata di fine pomeriggio sulle colline di Certaldo, tra strade bianche, vigne e cipressi.\n\nLa meta è una panchina gigante rossa, da cui guardare il sole che scende. Il ritorno è sotto un cielo rosa e viola.",
+   "descrizione_breve": "Strade bianche, cipressi e il tramonto visto da una panchina enorme",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-map-location-dot",
+   "km_dislivello": "-",
+   "lat": 43.5638,
+   "lon": 11.05,
+   "luogo": "Certaldo (FI)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Certaldo, tramonto dalla panchina gigante"
+  },
+  "-PA6fmn4s3q5Z2ivoX23": {
+   "aggiornato": 1798646475739,
+   "cartella_foto": "img/trekking/lago-scaffaiolo-autunno",
+   "data": "17/10/2026",
+   "descrizione": "Il crinale in autunno: erba color oro, vento e nuvole basse. Si passa accanto ai vecchi cannoni della Croce Arcana e si prosegue fino al Lago Scaffaiolo.\n\nPrima nascosto nella nebbia, poi all'improvviso il lago compare.",
+   "descrizione_breve": "Il crinale color oro, i vecchi cannoni e il lago che appare nella nebbia",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-water",
+   "km_dislivello": "-",
+   "lat": 44.123,
+   "lon": 10.7773,
+   "luogo": "Cutigliano (PT)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Lago Scaffaiolo in autunno"
+  },
+  "-PA6fmoHt0YhTEm0RruT": {
+   "aggiornato": 1798646475816,
+   "cartella_foto": "img/trekking/poggibonsi-san-gimignano",
+   "data": "08/11/2026",
+   "descrizione": "Una camminata d'autunno nel cuore della Toscana: vigne gialle, cipressi e strade bianche, con le torri di San Gimignano che appaiono e scompaiono dietro le colline.\n\nLa giornata finisce proprio lì, in piazza, sotto le torri.",
+   "descrizione_breve": "Tra vigne, cipressi e strade bianche, con le torri sempre all'orizzonte",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-map-signs",
+   "km_dislivello": "-",
+   "lat": 43.4628,
+   "lon": 11.1198,
+   "luogo": "San Gimignano (SI)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Da Poggibonsi a San Gimignano"
+  },
+  "-PA6fmpTlWekXZb_FSs0": {
+   "aggiornato": 1798646475892,
+   "cartella_foto": "img/trekking/valle-del-diavolo",
+   "data": "14/11/2026",
+   "descrizione": "Sembra un altro pianeta: il terreno è bianco e rosso, il vapore esce dalle rocce e l'aria sa di zolfo.\n\nSi cammina sull'anello delle Biancane, tra soffioni, bosco d'autunno e le torri della geotermia all'orizzonte.",
+   "descrizione_breve": "Fumo, terra rossa e zolfo: l'anello delle Biancane, dove la terra respira",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-map-location-dot",
+   "km_dislivello": "-",
+   "lat": 43.1569,
+   "lon": 10.8579,
+   "luogo": "Monterotondo Marittimo (GR)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "La Valle del Diavolo"
+  },
+  "-PA6fmqhS5fgUOL0QpoZ": {
+   "aggiornato": 1798646475971,
+   "cartella_foto": "img/trekking/anello-montespertoli",
+   "data": "13/12/2026",
+   "descrizione": "Un anello sulle colline di Montespertoli in una domenica di dicembre: vigne spoglie, strade bianche, viali di cipressi e un castello con la torre merlata.\n\nCielo grigio e freddo, ma la compagnia era quella giusta.",
+   "descrizione_breve": "Un giro d'inverno tra vigne, borghi e castelli del Chianti fiorentino",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-map-signs",
+   "km_dislivello": "-",
+   "lat": 43.6528,
+   "lon": 11.0676,
+   "luogo": "Montespertoli (FI)",
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Anello di Montespertoli"
+  },
+  "-PA6fmrqANzQQ27JtdhD": {
+   "aggiornato": 1798646476044,
+   "date": {
+    "al": "17/08/2026",
+    "da": "07/08/2026"
+   },
+   "descrizione": "Cinque giorni a piedi da Sarria a Santiago de Compostela, 115 km tra campi, boschi, borghi di pietra e timbri sulla credenziale.\n\nDopo l'arrivo davanti alla Cattedrale, e un'eclissi di sole vista la sera stessa, il viaggio continua fino all'oceano: Muxía e Finisterre, dove il Cammino segna chilometro zero. Ultima fermata, Madrid.",
+   "descrizione_breve": "Gli ultimi 115 km a piedi fino a Santiago, poi l'oceano a Muxía e Finisterre",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-compass",
+   "lat": 42.8806,
+   "lon": -8.5445,
+   "luogo": "Galizia, Spagna",
+   "stato": "c",
+   "tappe": [
+    {
+     "cartella_foto": "img/trekking/cammino-santiago/g01",
+     "descrizione_tappa": "Da Sarria a Portomarín: la prima tappa, tra campi, muretti di pietra e la scalinata all'arrivo.",
+     "giorno": "08/08/2026",
+     "km_dislivello": "22km"
+    },
+    {
+     "cartella_foto": "img/trekking/cammino-santiago/g02",
+     "descrizione_tappa": "Da Portomarín a Palas de Rei: partenza al buio, alba sui campi e mucche sul sentiero.",
+     "giorno": "09/08/2026",
+     "km_dislivello": "25km"
+    },
+    {
+     "cartella_foto": "img/trekking/cammino-santiago/g03",
+     "descrizione_tappa": "Da Palas de Rei ad Arzúa: la tappa più lunga, tra boschi, ponti di pietra e saliscendi.",
+     "giorno": "10/08/2026",
+     "km_dislivello": "29km"
+    },
+    {
+     "cartella_foto": "img/trekking/cammino-santiago/g04",
+     "descrizione_tappa": "Da Arzúa a O Pedrouzo: nebbia al mattino, poi eucalipti e sole.",
+     "giorno": "11/08/2026",
+     "km_dislivello": "19km"
+    },
+    {
+     "cartella_foto": "img/trekking/cammino-santiago/g05",
+     "descrizione_tappa": "Da O Pedrouzo a Santiago de Compostela: l'arrivo davanti alla Cattedrale e, la sera, l'eclissi di sole.",
+     "giorno": "12/08/2026",
+     "km_dislivello": "20km"
+    },
+    {
+     "cartella_foto": "img/trekking/cammino-santiago/g06",
+     "descrizione_tappa": "Muxía: il santuario sul mare, le rocce e il tramonto sull'oceano.",
+     "giorno": "13/08/2026",
+     "km_dislivello": "-"
+    },
+    {
+     "cartella_foto": "img/trekking/cammino-santiago/g07",
+     "descrizione_tappa": "Finisterre: il faro e la pietra del chilometro zero, dove finisce il Cammino.",
+     "giorno": "14/08/2026",
+     "km_dislivello": "-"
+    }
+   ],
+   "tipo": "viaggio",
+   "titolo": "Cammino di Santiago, Muxía e Finisterre"
+  },
   "abbraccio-wild-grill-13-10-2024": {
    "aggiornato": 1797878635449,
    "cartella_foto": "img/trekking/cascata-abbraccio",

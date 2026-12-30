@@ -7,7 +7,7 @@
  *   - Modal: apertura e chiusura morbide dei popup
  *
  * Ogni pagina indica solo ciò che cambia, con degli attributi sul <body>:
- *   data-pagina      = nome della pagina (index, lavoro, trekking, vinili, setteh, bacheca)
+ *   data-pagina      = nome della pagina (index, lavoro, trekking, vinili, setteh, bacheca, tanto-altro)
  *   data-titolo      = titolo grande della testata (es. "Trekking")
  *   data-sottotitolo = frase sotto il titolo
  *   data-etichetta   = etichetta sopra il titolo (es. "🍌 Il lato libero")
@@ -27,7 +27,8 @@
         { pagina: "trekking", href: "trekking.html", testo: "🥾 Trekking" },
         { pagina: "vinili",   href: "vinili.html",   testo: "💿 Vinili" },
         { pagina: "setteh",   href: "setteh.html",   testo: "7️⃣ Gioco del Setteh", inPausa: true },
-        { pagina: "bacheca",  href: "bacheca.html",  testo: "📅 Bacheca", inPausa: true }
+        { pagina: "bacheca",  href: "bacheca.html",  testo: "📅 Bacheca", inPausa: true },
+        { pagina: "tanto-altro", href: "tanto-altro.html", testo: "🥊 Tanto altro…", inPausa: true }
     ];
 
     const FOTO_PROFILO = "img/personali/foto-libero.webp";
@@ -50,8 +51,10 @@
     // --- Pagine in pausa ---
     // inPausa: true (in TEMPO_LIBERO) spegne la pagina: voce del menu e scheda della Home grigie e non cliccabili,
     // e chi apre l'indirizzo diretto finisce nella Home. Per riaccenderla basta togliere inPausa.
+    // Per lavorarci mentre è spenta: aprirla sul PC (localhost) con ?anteprima in fondo all'indirizzo.
     const inPausa = TEMPO_LIBERO.filter(v => v.inPausa);
-    if (inPausa.some(v => v.pagina === pagina)) {
+    const anteprima = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("anteprima");
+    if (!anteprima && inPausa.some(v => v.pagina === pagina)) {
         window.PAGINA_IN_PAUSA = true; // js/visite.js non la conta
         document.documentElement.style.visibility = "hidden";
         const q = new URLSearchParams(location.search);

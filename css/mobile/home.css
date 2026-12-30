@@ -41,6 +41,9 @@
 .competenze h3 { font-size: 1.05rem; margin-bottom: 12px; }
 
 /* ---------- Lato libero: card degli hobby ---------- */
+.griglia-hobby .hobby:last-child:nth-child(odd) { grid-column: 1 / -1; } /* se sono dispari, l'ultima occupa tutta la riga */
+.griglia-hobby .hobby:last-child:nth-child(odd) .hobby-foto { aspect-ratio: 5 / 2; }
+.griglia-hobby .hobby:last-child:nth-child(odd) .hobby-foto img { width: 28%; }
 .hobby {
     background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); overflow: hidden;
     text-decoration: none; display: flex; flex-direction: column;

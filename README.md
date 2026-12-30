@@ -20,13 +20,13 @@ Tutte le pagine hanno lo stesso stile (restyling): barra in alto, testata con la
           data-retro="img/trekking/copertina.webp"
           data-retro-alt="Antonino in cammino">
     <script src="js/layout.js"></script>
-  data-pagina    = index, lavoro, trekking, vinili, setteh, bacheca (accende la voce giusta del menu;
+  data-pagina    = index, lavoro, trekking, vinili, setteh, bacheca, tanto-altro (accende la voce giusta del menu;
                    con "index" non c'è la testata: la Home ha la sua apertura)
   data-retro     = immagine su cui gira la moneta della testata (parte da quella della pagina precedente)
   (le virgolette " dentro gli attributi vanno scritte &quot;)
 - Stile comune: css/desktop/base.css (colori, caratteri, barra, testata, pulsanti, schede, footer, popup)
   + un CSS per pagina: home.css, trekking.css, escursione.css (pagina della singola uscita), vinili.css,
-  progetti.css (Setteh e Bacheca). La pagina Lavoro usa solo base.css. Tutti esistono anche in css/mobile/.
+  progetti.css (Setteh, Bacheca e Tanto altro). La pagina Lavoro usa solo base.css. Tutti esistono anche in css/mobile/.
 - Classi utili già pronte in base.css: blocco / blocco stretto / bianco (sezioni), titolo-sezione,
   testo (+ capolettera), due-colonne, griglia-2/3/4, scheda, riquadro-giallo, etichette, linea-tempo,
   btn btn-serio / btn-banana / btn-chiaro, compare (compare in dissolvenza scorrendo).
@@ -53,17 +53,18 @@ Tutte le pagine hanno lo stesso stile (restyling): barra in alto, testata con la
   (760x380) sono nelle costanti lì accanto e in vinili.css: se si sposta qualcosa vanno cambiate insieme.
   Le misure della scena (760x380) sono nelle costanti in cima alla parte 4 di script-vinile.js
   e in vinili.css: se si sposta qualcosa nella scena vanno cambiate insieme. Non usa più Swiper.
-- Trekking: cliccando una card si apre escursione.html?id=<chiave dell'uscita> (js/escursione.js):
+- Trekking: i numeri in fondo (uscite, km, salita, giorni) si calcolano da soli dal campo "Km / dislivello", senza le uscite in programma.
+- Trekking: cliccando una card sulla cartina si apre escursione.html?id=<chiave dell'uscita> (js/escursione.js):
   racconto, poi le foto come polaroid collegate da una traccia che si disegna scorrendo, con un omino 🥾.
-  Nei viaggi ogni giorno è una tappa sul percorso. Si vedono le prime 20 foto (8 per giorno nei viaggi):
-  le altre col pulsante "Altre N foto". Cliccando una polaroid si apre la foto grande.
+  Nei viaggi ogni giorno è una tappa sul percorso. Si vedono al massimo 12 foto (6 per giorno nei
+  viaggi): MAX_FOTO e MAX_FOTO_GIORNO in js/escursione.js. Cliccando una polaroid si apre la foto grande.
   La chiave è quella del database; per le uscite lette dai file è titolo+data (Dati.idTrek in dati.js).
 - Sul telefono il menu diventa il pulsante ☰ (prima versione del telefono, da rifinire).
 ----------------------------------------------------------------------------------------------------------------------------------
 
 VERSIONI
 A ogni commit la versione aumenta di uno nell'ultimo numero (2.0.0 -> 2.0.1 -> 2.0.2 …):
-  1. in js/versione.js aumentare VERSIONE_SITO (è il numero mostrato nel footer)
+  1. in js/versione.js aumentare VERSIONE_SITO e scrivere la data in AGGIORNATO_IL (si vedono nel footer)
   2. creare il file versione/<numero> (es. versione/2.0.2, senza estensione)
      con dentro tutte le modifiche di quel commit
 versione/1.0.0 = il sito com'era online prima del rinnovo; versione/2.0.0 = il sito rifatto;
@@ -99,8 +100,8 @@ Messa in funzione (una volta sola):
      (copia nel database i dati di dati/backup.json)
 
 Da sapere:
-- Le foto dei trekking restano file del sito (cartella + py/rinomina.py + py/ottimizza-foto.py + commit):
-  dalla pagina admin si indicano solo cartella e numero di foto.
+- Le foto dei trekking restano file del sito (si scelgono con py/scegli-foto.py, poi commit):
+  cartella e numero di foto si sistemano da soli.
 - Per i vinili la copertina è un indirizzo: "Compila da iTunes" la trova da solo
   (insieme ad anno, genere e tracklist); in alternativa img/vinile/<cartella>/cover.jpg.
 - Nel database "km/dislivello" si chiama "km_dislivello" (Firebase non accetta la / nei nomi): il sito legge entrambi.
@@ -121,7 +122,7 @@ Le pagine li richiamano in coppia, e il browser applica solo quello della larghe
 
 BACKUP DEL DATABASE (dati/backup.json)
 Prima di un commit, se hai cambiato qualcosa dalla pagina admin:
-  python py/backup.py
+  python py/backup.py      (non serve se hai appena usato py/scegli-foto.py: lo fa da solo)
 Legge vinili, trekking e citazioni da Firebase e riscrive dati/backup.json (se una lettura fallisce non tocca nulla).
 Senza Python: pagina admin -> Backup -> Scarica backup, e metti il file in dati/ al posto di quello vecchio.
 - Il sito lo usa come riserva se Firebase non risponde; dalla pagina admin si può anche ripristinare.
@@ -135,13 +136,29 @@ Nel sito NON ci sono più le foto originali: ci sono
   <cartella_foto>/N.webp       foto grande (lato lungo 1600 px)
   <cartella_foto>/mini/N.webp  miniatura della striscia (320 px)
 Gli originali sono in C:\Users\adaid\git\PERSONALE\SITO\foto-originali\trekking (fuori dal sito, non su git).
-Per un nuovo trekking:
+PUBBLICARE UN TREKKING (dal PC)
+  1. metti le foto in Desktop/Personale/Foto/Trekking, in una cartella che comincia con la data (2025-03-08 - ...)
+  2. python py/scegli-foto.py   (si apre http://localhost:8790)
+     Se l'uscita è nuova la trovi in fondo, sotto "Non ancora sul sito": "Crea l'uscita nella pagina admin" apre
+     l'admin con titolo e date già scritti; aggiungi luogo e descrizioni, Salva, e torna alla pagina delle foto.
+  3. clicca le foto (12 per uscita, 6 al giorno nei viaggi), mettile in ordine e premi "Prepara per il sito".
+     "Vedi la pagina sul sito" mostra il risultato in locale.
+  4. commit
+Lo strumento fa da solo: riduce e numera le foto, toglie i dati nascosti (posizione GPS), scrive quante sono in
+dati/trekking/foto.json, aggiorna dati/backup.json. L'archivio viene solo letto.
+  Le scelte restano in ../scelte-foto.json; le foto messe a mano che vengono sostituite vanno in ../foto-tolte.
+  La cartella delle foto la crea l'admin dal titolo. Il vecchio campo numero_foto del database non si usa più
+  (vale solo se foto.json non si carica).
+A MANO, per un nuovo trekking:
   1. copia le foto in img/trekking/<nuova-cartella>
   2. python py/rinomina.py img/trekking/<nuova-cartella>     (diventano 1.jpg, 2.jpg, ...; se ci sono già foto
                                                               ottimizzate continua dal numero successivo)
   3. python py/ottimizza-foto.py                              (crea webp + miniature, sposta gli originali nel backup)
-  4. nella pagina admin: Cartella foto = img/trekking/<nuova-cartella>, Numero foto = quante sono
+  La cartella è quella scritta nel database (cartella_foto): la mostra dati/backup.json
 Per aggiungere foto a un trekking già pubblicato i passi sono gli stessi, nella stessa cartella.
+La firma sulle foto la mettono da soli scegli-foto.py e ottimizza-foto.py (testo e forza: FIRMA e FORZA_FIRMA in
+ottimizza-foto.py). Le foto con "-WA" nel nome (WhatsApp) scelte con scegli-foto.py hanno la firma senza ©.
+Foto con altre persone riconoscibili: solo se hanno detto di sì (lo promette anche privacy.html).
 ottimizza-foto.py non sovrascrive mai una foto esistente: se un numero è già usato la lascia dov'è e lo segnala.
 Numerazione sempre da 1 e senza buchi: se manca la foto 1 la pagina considera vuota tutta la cartella.
 Serve Pillow:  pip install pillow
@@ -155,9 +172,12 @@ py/vinile.py NON sovrascrive gli info.json esistenti (SOVRASCRIVI_JSON = False).
 CARTINA 3D DEI TREKKING (js/cartina.js)
 - Una regione diventa arancione da sola quando ha almeno un'uscita fatta; a righe se ha solo uscite in programma.
 - Posizione di un'uscita: campi Latitudine e Longitudine nella pagina admin; se vuoti vale dati/trekking/coordinate.json
-  (chiave dell'uscita: [latitudine, longitudine]). Senza posizione l'uscita resta solo nelle card.
+  (chiave dell'uscita: [latitudine, longitudine]). Senza posizione l'uscita compare solo come pulsante accanto alla cartina.
 - I confini sono in dati/trekking/regioni.json, creato da py/cartina-regioni.py (dati ISTAT via openpolis, CC BY:
   la fonte scritta sotto la cartina va lasciata).
+- Spagna e Portogallo hanno una cartina loro (spagna.json e portogallo.json, da geoBoundaries: CC BY 4.0 e ODbL 1.0, anche
+  qui la fonte va lasciata). Per una nazione nuova servono i suoi confini: si aggiunge a NAZIONI in py/cartina-regioni.py
+  e in js/cartina.js. Finché manca, l'uscita ha un pulsante che apre direttamente la sua pagina.
 
 PAGINA TREKKING
 Di seguito le icone da poter usare per la pagina trekking:
@@ -184,6 +204,7 @@ Ricordo che il campo:
 "c" = completato
 "w" = work in progress
 "p" = programmato
+      (se la data è passata e le foto sono nel sito, js/dati.js lo tratta da solo come completato)
 
 ------------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------------------------------------
@@ -209,6 +230,7 @@ private placesUrl: string =
 PAGINE IN PAUSA
 - In js/layout.js, elenco TEMPO_LIBERO: "inPausa: true" spegne una pagina (menu e scheda della Home grigi, indirizzo
   diretto che rimanda alla Home). Per riaccenderla togliere inPausa: il resto torna com'era da solo.
+- Per vederla mentre è spenta, sul PC: aggiungere ?anteprima all'indirizzo (es. tanto-altro.html?anteprima).
 
 VISITE (contatore senza cookie)
 - js/visite.js, incluso in tutte le pagine pubbliche della versione 2: a ogni pagina vista scrive un record nel nodo
