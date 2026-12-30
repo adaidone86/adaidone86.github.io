@@ -57,15 +57,12 @@
       ],
       "$id": {
         ".write": "(!data.exists() && newData.exists()) || (auth != null && root.child('admins/' + auth.uid).val() === true && !newData.exists())",
-        ".validate": "newData.hasChildren(['t', 'e', 'v', 'p'])",
+        ".validate": "newData.hasChildren(['t', 'e', 'p'])",
         "t": {
           ".validate": "newData.val() === now"
         },
         "e": {
           ".validate": "newData.val() === 'vista' || newData.val() === 'cv' || newData.val() === 'contatto' || newData.val() === 'durata'"
-        },
-        "v": {
-          ".validate": "newData.isString() && newData.val().length <= 20"
         },
         "p": {
           ".validate": "newData.isString() && newData.val().length <= 100"
@@ -90,9 +87,6 @@
         },
         "x": {
           ".validate": "newData.isString() && newData.val().length <= 20"
-        },
-        "w": {
-          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9999"
         },
         "n": {
           ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3600"

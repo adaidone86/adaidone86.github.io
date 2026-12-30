@@ -163,5 +163,5 @@ for v in vinili:
 
 print("\n✨ Procedura completata con successo!")
 
-# Aggiorna l'elenco unico usato dalla pagina (v2/dati/vinili/vinili.json)
+# Aggiorna l'elenco unico usato dalla pagina (dati/vinili/vinili.json)
 subprocess.run([sys.executable, os.path.join(SITO, "py", "indice-vinili.py")], check=False)

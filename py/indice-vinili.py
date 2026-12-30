@@ -1,5 +1,5 @@
 """
-Crea v2/dati/vinili/vinili.json (usato dalla versione 2 del sito): l'elenco di tutti i vinili in un unico file,
+Crea dati/vinili/vinili.json (usato dalla versione 2 del sito): l'elenco di tutti i vinili in un unico file,
 così la pagina Vinili fa UNA sola richiesta invece di chiedere a GitHub
 l'elenco delle cartelle e poi un info.json per disco.
 
@@ -17,7 +17,7 @@ import os
 
 SITO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARTELLA_VINILI = os.path.join(SITO, "img", "vinile")
-USCITA = os.path.join(SITO, "v2", "dati", "vinili", "vinili.json")
+USCITA = os.path.join(SITO, "dati", "vinili", "vinili.json")
 
 
 def video_valido(video):

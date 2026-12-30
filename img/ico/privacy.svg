@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<rect width="400" height="400" fill="#4fbdbf"/>
+<!-- circuiti -->
+<g fill="none" stroke="#2f8f94" stroke-width="4" stroke-linecap="round"><path d="M70 118V92h34M330 250h28M118 318h-30M290 330h30v-22"/><circle cx="110" cy="92" r="5"/><circle cx="364" cy="250" r="5"/><circle cx="82" cy="318" r="5"/><circle cx="320" cy="302" r="5"/></g>
+<!-- portatile -->
+<rect x="42" y="136" width="150" height="104" rx="9" fill="#fff"/><rect x="52" y="146" width="130" height="84" rx="4" fill="#2b6f9e"/>
+<circle cx="84" cy="176" r="11" fill="#ffd84d"/><path d="M64 208a20 18 0 0 1 40 0z" fill="#ffd84d"/>
+<path d="M30 240h165v6a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10z" fill="#e6eef2"/>
+<!-- nuvola -->
+<path d="M262 154a27 27 0 0 1 4-53a38 38 0 0 1 72-4a29 29 0 0 1 6 57z" fill="#fff"/>
+<!-- server -->
+<g fill="#ffc928"><rect x="262" y="178" width="96" height="26" rx="5"/><rect x="262" y="210" width="96" height="26" rx="5"/></g>
+<g fill="#fff"><circle cx="342" cy="191" r="5"/><circle cx="342" cy="223" r="5"/></g>
+<!-- busta -->
+<rect x="272" y="254" width="70" height="46" rx="5" fill="#ff7a59"/><path d="M275 258l32 24l32-24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- chiave -->
+<g fill="none" stroke="#3d4a5c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><circle cx="84" cy="286" r="17"/><path d="M101 286h64M146 286v16"/></g>
+<!-- lucchetto a forma di scudo -->
+<path d="M160 142v-34a40 40 0 0 1 80 0v34" fill="none" stroke="#fff" stroke-width="21"/>
+<path d="M200 118c28 21 58 30 90 32v64c0 60-38 101-90 126c-52-25-90-66-90-126v-64c32-2 62-11 90-32z" fill="#27b3ea"/>
+<path d="M200 118c28 21 58 30 90 32v64c0 60-38 101-90 126z" fill="#a9daf2"/>
+<path d="M200 118c28 21 58 30 90 32v64c0 60-38 101-90 126c-52-25-90-66-90-126v-64c32-2 62-11 90-32z" fill="none" stroke="#1d6fa5" stroke-width="9" stroke-linejoin="round"/>
+<circle cx="200" cy="212" r="24" fill="#1d5f8f"/><path d="M200 218v44" stroke="#1d5f8f" stroke-width="20" stroke-linecap="round"/>
+</svg>

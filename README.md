@@ -1,42 +1,39 @@
 # antoninodaidone
 
 STRUTTURA DELLE CARTELLE
-  v2/          la versione attuale del sito (2.0.0): pagine, css/, js/, dati/   <- si lavora qui
-  v1/          la versione 1.0.0 com'era prima del rinnovo (archivio, da NON modificare)
+  *.html, css/, js/, dati/, fonts/   nella cartella principale: la versione attuale del sito   <- si lavora qui
   img/         immagini e foto, COMUNI alle due versioni (non duplicate)
-  *.html       nella cartella principale: solo pagine che portano a v2/ (index.html, trekking.html, ...),
-               così l'indirizzo del sito e i vecchi link continuano a funzionare
+  v1/          la versione 1.0.0 com'era prima del rinnovo (archivio, da NON modificare)
   versione/    note di rilascio, un file per versione
   py/          script per foto e vinili;  firebase/  regole del database
 Nei dati (JSON e database) i percorsi delle immagini si scrivono dalla radice: "img/trekking/…".
-Le pagine di v2 li trasformano da sole in "../img/…" (Dati.url in v2/js/dati.js).
 ----------------------------------------------------------------------------------------------------------------------------------
 
 STILE E PARTI COMUNI DELLA VERSIONE 2
-Tutte le pagine di v2 hanno lo stesso stile (restyling): barra in alto, testata con la moneta, sezioni, footer.
-- Barra in alto, testata della pagina, popup della citazione e footer sono scritti UNA volta in v2/js/layout.js.
+Tutte le pagine hanno lo stesso stile (restyling): barra in alto, testata con la moneta, sezioni, footer.
+- Barra in alto, testata della pagina, popup della citazione e footer sono scritti UNA volta in js/layout.js.
   Ogni pagina indica solo cosa cambia, con attributi sul <body>, e richiama layout.js subito dopo:
     <body data-pagina="trekking"
           data-etichetta="🍌 Il lato libero"
           data-titolo="Trekking"
           data-sottotitolo="Sentieri, vette e natura: il mio diario di cammino."
-          data-retro="../img/trekking/trekking.jpg"
+          data-retro="img/trekking/copertina.webp"
           data-retro-alt="Antonino in cammino">
     <script src="js/layout.js"></script>
   data-pagina    = index, lavoro, trekking, vinili, setteh, bacheca (accende la voce giusta del menu;
                    con "index" non c'è la testata: la Home ha la sua apertura)
   data-retro     = immagine su cui gira la moneta della testata (parte da quella della pagina precedente)
   (le virgolette " dentro gli attributi vanno scritte &quot;)
-- Stile comune: v2/css/desktop/base.css (colori, caratteri, barra, testata, pulsanti, schede, footer, popup)
+- Stile comune: css/desktop/base.css (colori, caratteri, barra, testata, pulsanti, schede, footer, popup)
   + un CSS per pagina: home.css, trekking.css, escursione.css (pagina della singola uscita), vinili.css,
-  progetti.css (Setteh e Bacheca). La pagina Lavoro usa solo base.css. Tutti esistono anche in v2/css/mobile/.
+  progetti.css (Setteh e Bacheca). La pagina Lavoro usa solo base.css. Tutti esistono anche in css/mobile/.
 - Classi utili già pronte in base.css: blocco / blocco stretto / bianco (sezioni), titolo-sezione,
   testo (+ capolettera), due-colonne, griglia-2/3/4, scheda, riquadro-giallo, etichette, linea-tempo,
   btn btn-serio / btn-banana / btn-chiaro, compare (compare in dissolvenza scorrendo).
-- Menu "Tempo libero": per aggiungere una pagina basta una riga in TEMPO_LIBERO in v2/js/layout.js.
-- Link social ed email: solo in v2/js/layout.js. Versione nel footer: v2/js/versione.js.
+- Menu "Tempo libero": per aggiungere una pagina basta una riga in TEMPO_LIBERO in js/layout.js.
+- Link social ed email: solo in js/layout.js. Versione nel footer: js/versione.js.
 - Popup: Modal.open(el) / Modal.close(el) (in layout.js): dissolvenza, Esc, clic sullo sfondo.
-- Home: testi in v2/index.html, comportamento in v2/js/home.js (moneta, numeri e citazioni dai dati).
+- Home: testi in index.html, comportamento in js/home.js (moneta, numeri e citazioni dai dati).
 - Vinili (js/script-vinile.js): i dischi stanno in una cesta di legno, in piedi uno dietro l'altro, e si
   sfogliano con rotellina, trascinamento o frecce. Tirando SU il disco davanti (o con "Guardalo da
   vicino") il disco si solleva al centro e si gira col mouse/dito per vedere il retro: se il vinile ha il
@@ -56,7 +53,7 @@ Tutte le pagine di v2 hanno lo stesso stile (restyling): barra in alto, testata 
   (760x380) sono nelle costanti lì accanto e in vinili.css: se si sposta qualcosa vanno cambiate insieme.
   Le misure della scena (760x380) sono nelle costanti in cima alla parte 4 di script-vinile.js
   e in vinili.css: se si sposta qualcosa nella scena vanno cambiate insieme. Non usa più Swiper.
-- Trekking: cliccando una card si apre v2/escursione.html?id=<chiave dell'uscita> (js/escursione.js):
+- Trekking: cliccando una card si apre escursione.html?id=<chiave dell'uscita> (js/escursione.js):
   racconto, poi le foto come polaroid collegate da una traccia che si disegna scorrendo, con un omino 🥾.
   Nei viaggi ogni giorno è una tappa sul percorso. Si vedono le prime 20 foto (8 per giorno nei viaggi):
   le altre col pulsante "Altre N foto". Cliccando una polaroid si apre la foto grande.
@@ -66,14 +63,14 @@ Tutte le pagine di v2 hanno lo stesso stile (restyling): barra in alto, testata 
 
 VERSIONI
 A ogni commit la versione aumenta di uno nell'ultimo numero (2.0.0 -> 2.0.1 -> 2.0.2 …):
-  1. in v2/js/versione.js aumentare VERSIONE_SITO (è il numero mostrato nel footer)
+  1. in js/versione.js aumentare VERSIONE_SITO (è il numero mostrato nel footer)
   2. creare il file versione/<numero> (es. versione/2.0.2, senza estensione)
      con dentro tutte le modifiche di quel commit
 versione/1.0.0 = il sito com'era online prima del rinnovo; versione/2.0.0 = il sito rifatto;
 dalla 2.0.1 in poi un file per ogni commit.
 
 Le due versioni sono DUE SITI SEPARATI che raccontano le stesse cose in modo diverso:
-- v2/ (attuale, creata a dicembre 2026): ci si arriva da adaidone86.github.io/
+- versione 2 (attuale, creata a dicembre 2026, nella cartella principale): adaidone86.github.io/
 - v1/ (aprile 2026 - dicembre 2026, archivio da NON modificare): solo dall'indirizzo adaidone86.github.io/v1/
 - nessuna delle due ha link verso l'altra (niente interruttore): chi è in una non vede l'altra
 - in comune hanno solo le immagini della cartella img/ (../img/): per questo nella galleria della v1
@@ -85,20 +82,20 @@ Le due versioni sono DUE SITI SEPARATI che raccontano le stesse cose in modo div
 
 FIREBASE: VINILI, TREKKING E CITAZIONI DAL DATABASE
 Con Firebase collegato, vinili, trekking e citazioni si aggiungono e modificano dalla pagina
-v2/admin.html (anche dal telefono): appena salvi, il sito li mostra, senza commit.
-Senza Firebase (v2/js/firebase-config.js con null) il sito usa i file JSON in v2/dati/, come prima.
+admin.html (anche dal telefono): appena salvi, il sito li mostra, senza commit.
+Senza Firebase (js/firebase-config.js con null) il sito usa i file JSON in dati/, come prima.
 
 Messa in funzione (una volta sola):
   1. console.firebase.google.com -> Crea un progetto (Analytics e Gemini si possono disattivare)
   2. Icona </> (Web) -> registra l'app (senza Firebase Hosting) -> copia il blocco firebaseConfig
-     e incollalo in v2/js/firebase-config.js al posto di  window.FIREBASE_CONFIG = null;
+     e incollalo in js/firebase-config.js al posto di  window.FIREBASE_CONFIG = null;
   3. Build -> Realtime Database -> Crea database -> posizione Belgio (europe-west1) -> modalità bloccata
   4. Realtime Database -> Regole: incolla il contenuto di firebase/database.rules.json -> Pubblica
   5. Build -> Authentication -> Inizia -> attiva Email/Password -> scheda Users -> Aggiungi utente (il tuo)
      e copia il suo "UID utente"
   6. Realtime Database -> Dati: aggiungi il nodo  admins  con dentro  <il tuo UID> = true
      (solo chi è in admins può scrivere; tutti possono leggere vinili, trekking e citazioni)
-  7. Apri v2/admin.html (oppure admin.html, che porta lì), accedi, scheda "Importa / Backup": importa vinili, trekking e citazioni
+  7. Apri admin.html, accedi, scheda "Importa / Backup": importa vinili, trekking e citazioni
      (copia nel database i dati attuali dei file JSON)
 
 Da sapere:
@@ -107,19 +104,19 @@ Da sapere:
 - Per i vinili la copertina è un indirizzo: "Compila da iTunes" la trova da solo
   (insieme ad anno, genere e tracklist); in alternativa img/vinile/<cartella>/cover.jpg.
 - Nel database "km/dislivello" si chiama "km_dislivello" (Firebase non accetta la / nei nomi): il sito legge entrambi.
-- Dopo l'importazione i file v2/dati/*.json restano come riserva, ma non vengono più aggiornati:
+- Dopo l'importazione i file dati/*.json restano come riserva, ma non vengono più aggiornati:
   per una copia aggiornata usa "Scarica backup" nella pagina admin.
 - Se le regole vengono cambiate nella console, ricopiale in firebase/database.rules.json.
 ----------------------------------------------------------------------------------------------------------------------------------
 
 CSS: DESKTOP E TELEFONO SEPARATI
 Ogni foglio di stile esiste in due versioni con lo stesso nome:
-  v2/css/desktop/<file>.css   usato solo sopra i 768px di larghezza
-  v2/css/mobile/<file>.css    usato solo fino a 768px
+  css/desktop/<file>.css   usato solo sopra i 768px di larghezza
+  css/mobile/<file>.css    usato solo fino a 768px
 Le pagine li richiamano in coppia, e il browser applica solo quello della larghezza giusta:
   <link rel="stylesheet" href="css/desktop/header.css" media="not all and (max-width: 768px)">
   <link rel="stylesheet" href="css/mobile/header.css"  media="(max-width: 768px)">
-- Una modifica in v2/css/desktop/ non cambia il telefono, e viceversa.
+- Una modifica in css/desktop/ non cambia il telefono, e viceversa.
 - Un CSS nuovo va creato in tutte e due le cartelle e richiamato con la coppia di link.
 - Nei file desktop restano le regole per finestre "strette ma non telefono" (es. max-width 900px o 1100px).
 ----------------------------------------------------------------------------------------------------------------------------------
@@ -138,7 +135,7 @@ Serve Pillow:  pip install pillow
 ----------------------------------------------------------------------------------------------------------------------------------
 
 VINILI
-La pagina legge un solo file: v2/dati/vinili/vinili.json (non chiede più nulla alle API di GitHub).
+La pagina legge un solo file: dati/vinili/vinili.json (non chiede più nulla alle API di GitHub).
 Dopo aver aggiunto o modificato un vinile (img/vinile/<cartella>/info.json + cover.jpg):
   python py/indice-vinili.py
 py/vinile.py ora NON sovrascrive gli info.json esistenti (SOVRASCRIVI_JSON = False) e alla fine
@@ -279,15 +276,24 @@ private placesUrl: string =
 
 ----------------------------------------------------------------------------------------------------------------------------------
 
-VISITE (contatore anonimo)
-- v2/js/visite.js, incluso in tutte le pagine pubbliche della v2: a ogni pagina vista scrive un record nel nodo
+PAGINE IN PAUSA
+- In js/layout.js, elenco TEMPO_LIBERO: "inPausa: true" spegne una pagina (menu e scheda della Home grigi, indirizzo
+  diretto che rimanda alla Home). Per riaccenderla togliere inPausa: il resto torna com'era da solo.
+
+VISITE (contatore senza cookie)
+- js/visite.js, incluso in tutte le pagine pubbliche della versione 2: a ogni pagina vista scrive un record nel nodo
   "visite" del Realtime Database (API REST, niente SDK). Salva pagina, provenienza, dispositivo, browser, sistema,
-  lingua, fuso orario, larghezza finestra; eventi: vista, cv (download), contatto, durata.
-  NON salva IP né cookie: solo un codice casuale in sessionStorage per raggruppare le pagine di una visita.
-- Non conta: localhost (per provarlo aggiungere ?traccia=1) e il browser da cui si entra nella pagina admin.
-- Le pagine "porta" nella radice salvano il referrer in sessionStorage ("ref-ingresso") prima di reindirizzare.
+  lingua, fuso orario; eventi senza questi dettagli: cv (download), contatto, durata.
+  NON salva IP e NON scrive nulla nel browser (né cookie né sessionStorage): le pagine di una stessa persona non
+  sono collegabili. Se un giorno si rimette un codice visitatore, serve rivedere privacy.html e forse il consenso.
+- "Visita" = pagina aperta arrivando da fuori (provenienza diversa da "interna").
+- Non conta: localhost (per provarlo aggiungere ?traccia=1) e il browser da cui si entra nella pagina admin (localStorage "visite-escludi").
+- Le pagine in pausa passano alla Home il sito di provenienza con ?rif=, che visite.js legge e toglie dall'indirizzo.
 - Link marcati: ?da=linkedin (profilo LinkedIn), ?da=cv (curriculum) -> riconosciuti di sicuro.
-- Admin, scheda "📊 Visite" (js/admin-visite.js): riepilogo, visite per giorno, possibili recruiter, classifiche,
-  ultime visite. A ogni accesso cancella da sola le visite più vecchie di 90 giorni (promesso in privacy.html).
+- Admin, scheda "📊 Visite" (js/admin-visite.js): riepilogo, visite per giorno, segnali di interesse, classifiche,
+  ultime visite. A ogni accesso cancella da sola le registrazioni più vecchie di 90 giorni: entrare almeno una volta
+  al mese, perché la pagina Privacy lo promette.
+- Caratteri e icone stanno in fonts/ (niente Google Fonts né Cloudflare). Se si aggiunge un servizio esterno,
+  va scritto in privacy.html.
 - Regole: nodo "visite" in firebase/database.rules.json (chiunque aggiunge, solo l'admin legge e cancella).
 
