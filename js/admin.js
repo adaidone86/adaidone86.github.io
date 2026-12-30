@@ -100,7 +100,13 @@
                 ${campo("Retro della copertina (facoltativo)", input("f-retro", v.retro, 'placeholder="https://… oppure img/vinile/…/retro.jpg"'))}
                 <img id="anteprima-retro" class="anteprima" alt="" ${v.retro ? `src="${esc(Dati.url(v.retro))}"` : "hidden"}>
             </div>
-            <p class="nota">Senza retro, sul sito il retro viene disegnato con titolo e tracklist.</p>
+            <div class="griglia">
+                ${campo("Tipo di copertina", `<select id="f-copertina">
+                    ${[["singola", "Singola"], ["apribile", "Apribile"], ["cofanetto", "Cofanetto"]].map(([k, n]) => `<option value="${k}" ${(v.copertina || "singola") === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}
+                ${campo("Quanti dischi", input("f-dischi", v.dischi || "", 'inputmode="numeric" maxlength="2" placeholder="vuoto = li conta dalla tracklist"'))}
+            </div>
+            <input type="hidden" id="f-cartella" value="${esc(v.cartella || v.id || "")}">
+            <p class="nota">Foto di retro, disco e contenuto: si aggiungono dal PC con py/foto-vinili.py. Senza retro, sul sito il retro viene disegnato con titolo e tracklist.</p>
             ${campo("Video YouTube (facoltativo)", input("f-video", v.video, 'placeholder="https://www.youtube.com/watch?v=…"'))}
             <fieldset class="tracce">
                 <legend>Tracklist</legend>
@@ -136,6 +142,9 @@
             descrizione: $("f-descrizione").value.trim(),
             cover: $("f-cover").value.trim(),
             retro: $("f-retro").value.trim(),
+            copertina: $("f-copertina").value,
+            dischi: Number($("f-dischi").value) || null,
+            cartella: $("f-cartella").value || Dati.slug($("f-album").value),   // cartella delle foto in img/vinile
             video: $("f-video").value.trim(),
             tracklist: tracklist.length ? tracklist : null,
             _obbligatori: { Artista: $("f-artista").value.trim(), Album: $("f-album").value.trim() }
@@ -614,10 +623,12 @@
         document.querySelectorAll(".scheda").forEach(btn => btn.addEventListener("click", () => {
             document.querySelectorAll(".scheda").forEach(b => b.classList.toggle("attiva", b === btn));
             const scheda = btn.dataset.scheda;
-            const importaAperto = scheda === "importa", visiteAperto = scheda === "visite";
+            const importaAperto = scheda === "importa", visiteAperto = scheda === "visite", canzoniAperto = scheda === "canzoni";
             $("area-importa").hidden = !importaAperto;
             $("area-visite").hidden = !visiteAperto;
-            $("area-raccolta").hidden = importaAperto || visiteAperto;
+            $("area-canzoni").hidden = !canzoniAperto;
+            $("area-raccolta").hidden = importaAperto || visiteAperto || canzoniAperto;
+            if (canzoniAperto) { AdminCanzoni.disegna(stato.dati.vinili, stato.db); return; }
             if (visiteAperto) { if (window.AdminVisite) AdminVisite.carica(); return; }
             if (!importaAperto) {
                 stato.raccolta = scheda;

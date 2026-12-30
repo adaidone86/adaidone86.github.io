@@ -1,5 +1,5 @@
 {
- "creato": "2026-12-30T17:01:32+01:00",
+ "creato": "2026-12-30T18:49:11+01:00",
  "vinili": {
   "abc": {
    "aggiornato": 1797878635449,
@@ -253,8 +253,92 @@
     }
    ]
   },
+  "america-town": {
+   "aggiornato": 1798649801005,
+   "album": "America Town",
+   "anno": "2000",
+   "artista": "Five for Fighting",
+   "cartella": "america-town",
+   "cover": "img/vinile/america-town/cover.jpg",
+   "descrizione": "Il disco di \"Superman (It's Not Easy)\".",
+   "genere": "Rock / Soft rock / Pop",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Easy Tonight"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Bloody Mary (A Note on Apathy)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Superman (It's Not Easy)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "America Town"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Something About You"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Jainy"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Michael Jordan"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Out of Love"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 3,
+     "titolo": "The Last Great American"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 4,
+     "titolo": "Love Song"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 5,
+     "titolo": "Boat Parade"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 6,
+     "titolo": "Alright"
+    }
+   ]
+  },
   "appetite-for-destruction": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798649801005,
    "album": "Appetite for destruction",
    "anno": "1987",
    "artista": "Guns N' Roses",
@@ -267,7 +351,73 @@
      "disco": 1,
      "lato": "A",
      "n": 1,
-     "titolo": "Appetite for Destruction"
+     "titolo": "Welcome To The Jungle"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "It's So Easy"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Nightrain"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Out Ta Get Me"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Mr. Brownstone"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Paradise City"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 1,
+     "titolo": "My Michelle"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Think About You"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 3,
+     "titolo": "Sweet Child O' Mine"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 4,
+     "titolo": "You're Crazy"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 5,
+     "titolo": "Anything Goes"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 6,
+     "titolo": "Rocket Queen"
     }
    ]
   },
@@ -440,10 +590,15 @@
    ]
   },
   "back-to-black-amy": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798652163316,
    "album": "Back To Black",
    "anno": "2006",
    "artista": "Amy Winehouse",
+   "canzoni": [
+    {
+     "titolo": "Back to Black"
+    }
+   ],
    "cartella": "back-to-black-amy",
    "cover": "img/vinile/back-to-black-amy/cover.jpg",
    "descrizione": "Un'anima tormentata e una voce jazz prestata al soul moderno.",
@@ -973,6 +1128,102 @@
     }
    ]
   },
+  "come-away-with-me": {
+   "aggiornato": 1798649801005,
+   "album": "Come Away With Me",
+   "anno": "2002",
+   "artista": "Norah Jones",
+   "cartella": "come-away-with-me",
+   "cover": "img/vinile/come-away-with-me/cover.jpg",
+   "descrizione": "Voce e pianoforte, per le sere in cui si abbassano le luci.",
+   "genere": "Acoustic pop / Blues pop",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Don't Know Why"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Seven Years"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Cold Cold Heart"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Feelin' the Same Way"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Come Away with Me"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Shoot the Moon"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 7,
+     "titolo": "Turn Me On"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Lonestar"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 2,
+     "titolo": "I've Got to See You Again"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 3,
+     "titolo": "Painter Song"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 4,
+     "titolo": "One Flight Down"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 5,
+     "titolo": "Nightingale"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 6,
+     "titolo": "The Long Day Is Over"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "The Nearness of You"
+    }
+   ]
+  },
   "corinne-bailey-rae": {
    "aggiornato": 1797878635449,
    "album": "Corinne Bailey Rae",
@@ -1306,6 +1557,102 @@
      "lato": "B",
      "n": 12,
      "titolo": "Brace Yourself"
+    }
+   ]
+  },
+  "dookie": {
+   "aggiornato": 1798649801005,
+   "album": "Dookie",
+   "anno": "1994",
+   "artista": "Green Day",
+   "cartella": "dookie",
+   "cover": "img/vinile/dookie/cover.jpg",
+   "descrizione": "Tre accordi, tanta energia e nessuna voglia di crescere.",
+   "genere": "Pop punk / Rock alternativo",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Burnout"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Having a Blast"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Chump"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Longview"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Welcome to Paradise"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Pulling Teeth"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 7,
+     "titolo": "Basket Case"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 1,
+     "titolo": "She"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Sassafras Roots"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 3,
+     "titolo": "When I Come Around"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 4,
+     "titolo": "Coming Clean"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 5,
+     "titolo": "Emenius Sleepus"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 6,
+     "titolo": "In the End"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "F.O.D."
     }
    ]
   },
@@ -1837,6 +2184,120 @@
     }
    ]
   },
+  "gli-anni": {
+   "aggiornato": 1798649801005,
+   "album": "Gli anni",
+   "anno": "1998",
+   "artista": "883",
+   "cartella": "gli-anni",
+   "cover": "img/vinile/gli-anni/cover.jpg",
+   "descrizione": "Le canzoni che sanno a memoria tutti, anche chi dice di no.",
+   "genere": "Pop / Pop rock",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Io Ci Sarò"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Nord Sud Ovest Est"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Tieni Il Tempo"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Rotta per casa di Dio"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Una Canzone D'amore"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Hanno Ucciso L'uomo Ragno"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 3,
+     "titolo": "Nella Notte"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 4,
+     "titolo": "Nessun Rimpianto"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Sei Un Mito"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Gli Anni ('96)"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Come Mai"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 4,
+     "titolo": "La Regola Dell'amico"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Senza Averti Qui"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Con Un Deca"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Ti Sento Vivere"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 3,
+     "titolo": "Andrà Tutto Bene ('58)"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 4,
+     "titolo": "Leggero"
+    }
+   ]
+  },
   "ho-cambiato-tante-case": {
    "aggiornato": 1798640642085,
    "album": "Ho Cambiato Tante Case",
@@ -1918,6 +2379,180 @@
      "lato": "B",
      "n": 12,
      "titolo": "Cerotti"
+    }
+   ]
+  },
+  "hopes-and-fears": {
+   "aggiornato": 1798649801005,
+   "album": "Hopes and Fears",
+   "anno": "2004",
+   "artista": "Keane",
+   "cartella": "hopes-and-fears",
+   "cover": "img/vinile/hopes-and-fears/cover.jpg",
+   "descrizione": "Un gruppo rock senza chitarre: basta il pianoforte.",
+   "genere": "Alternative rock / Britpop",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Somewhere Only We Know"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Bend and Break"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "We Might as Well Be Strangers"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Everybody's Changing"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Your Eyes Open"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "She Has No Time"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Can't Stop Now"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Sunshine"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 3,
+     "titolo": "This Is the Last Time"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 4,
+     "titolo": "On a Day Like Today"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 5,
+     "titolo": "Untitled 1"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 6,
+     "titolo": "Bedshaped"
+    }
+   ]
+  },
+  "il-ballo-di-san-vito": {
+   "aggiornato": 1798649801005,
+   "album": "Il ballo di San Vito",
+   "anno": "1996",
+   "artista": "Vinicio Capossela",
+   "cartella": "il-ballo-di-san-vito",
+   "cover": "img/vinile/il-ballo-di-san-vito/cover.jpg",
+   "descrizione": "Storie, taverne e un ballo che non ti fa stare fermo.",
+   "genere": "Folk / Musica d'autore",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Il ballo di San Vito"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Morna"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "La notte se n'è andata"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Le case"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Il corvo torvo"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Al veglione"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Body Guard"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 2,
+     "titolo": "L'affondamento del Cinastic"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 3,
+     "titolo": "S'agapò"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 4,
+     "titolo": "Contrada Chiavicone"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 5,
+     "titolo": "L'accolita dei rancorosi"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 6,
+     "titolo": "Pioggia di novembre"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Tanco del Murazzo"
     }
    ]
   },
@@ -2227,6 +2862,277 @@
     }
    ]
   },
+  "live-era-87-93": {
+   "aggiornato": 1798649801005,
+   "album": "Live Era '87-'93",
+   "anno": "1999",
+   "artista": "Guns N' Roses",
+   "cartella": "live-era-87-93",
+   "copertina": "cofanetto",
+   "cover": "img/vinile/live-era-87-93/cover.jpg",
+   "descrizione": "I Guns N' Roses dal vivo, negli anni migliori.",
+   "genere": "Hard rock / Heavy metal",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Nightrain"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Mr. Brownstone"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "It's So Easy"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Welcome to the Jungle"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Dust N' Bones"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 3,
+     "titolo": "My Michelle"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 1,
+     "titolo": "You're Crazy"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Used to Love Her"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Patience"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 4,
+     "titolo": "It's Alright"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 1,
+     "titolo": "November Rain"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Out ta Get Me"
+    },
+    {
+     "disco": 3,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Pretty Tied Up"
+    },
+    {
+     "disco": 3,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Yesterdays"
+    },
+    {
+     "disco": 3,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Move to the City"
+    },
+    {
+     "disco": 3,
+     "lato": "B",
+     "n": 1,
+     "titolo": "You Could Be Mine"
+    },
+    {
+     "disco": 3,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Rocket Queen"
+    },
+    {
+     "disco": 4,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Sweet Child O' Mine"
+    },
+    {
+     "disco": 4,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Knockin' On Heaven's Door"
+    },
+    {
+     "disco": 4,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Don't Cry"
+    },
+    {
+     "disco": 4,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Estranged"
+    },
+    {
+     "disco": 4,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Paradise City"
+    }
+   ]
+  },
+  "london-calling": {
+   "aggiornato": 1798649801005,
+   "album": "London Calling",
+   "anno": "1979",
+   "artista": "The Clash",
+   "cartella": "london-calling",
+   "cover": "img/vinile/london-calling/cover.jpg",
+   "descrizione": "Il punk che impara a suonare tutto il resto.",
+   "genere": "Punk rock / New wave",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "London Calling"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Brand New Cadillac"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Jimmy Jazz"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Hateful"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Rudie Can't Fail"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Spanish Bombs"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 2,
+     "titolo": "The Right Profile"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 3,
+     "titolo": "Lost in the Supermarket"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 4,
+     "titolo": "Clampdown"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 5,
+     "titolo": "The Guns of Brixton"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Wrong 'Em Boyo"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Death or Glory"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Koka Kola"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 4,
+     "titolo": "The Card Cheat"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Lover's Rock"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Four Horsemen"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 3,
+     "titolo": "I'm Not Down"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 4,
+     "titolo": "Revolution Rock"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 5,
+     "titolo": "Train in Vain (Stand by Me)"
+    }
+   ]
+  },
   "metallica-black": {
    "aggiornato": 1797878635449,
    "album": "Metallica (The Black Album)",
@@ -2504,7 +3410,7 @@
    ]
   },
   "nevermind": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798649801005,
    "album": "Nevermind",
    "anno": "1991",
    "artista": "Nirvana",
@@ -2517,7 +3423,73 @@
      "disco": 1,
      "lato": "A",
      "n": 1,
-     "titolo": "Nevermind"
+     "titolo": "Smells Like Teen Spirit"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "In Bloom"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Come as You Are"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Breed"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Lithium"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Polly"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Territorial Pissings"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Drain You"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 3,
+     "titolo": "Lounge Act"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 4,
+     "titolo": "Stay Away"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 5,
+     "titolo": "On a Plain"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 6,
+     "titolo": "Something in the Way"
     }
    ]
   },
@@ -3346,6 +4318,114 @@
      "lato": "B",
      "n": 13,
      "titolo": "Come On"
+    }
+   ]
+  },
+  "use-your-illusion-i": {
+   "aggiornato": 1798649801005,
+   "album": "Use Your Illusion I",
+   "anno": "1991",
+   "artista": "Guns N' Roses",
+   "cartella": "use-your-illusion-i",
+   "cover": "img/vinile/use-your-illusion-i/cover.jpg",
+   "descrizione": "Il disco di \"November Rain\" e \"Don't Cry\".",
+   "genere": "Hard rock",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Right Next Door To Hell"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Dust N' Bones"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Live And Let Die"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Don't Cry (Original)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Perfect Crime"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 2,
+     "titolo": "You Ain't The First"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 3,
+     "titolo": "Bad Obsession"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 4,
+     "titolo": "Back Off Bitch"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Double Talkin' Jive"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 2,
+     "titolo": "November Rain"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 3,
+     "titolo": "The Garden"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Garden Of Eden"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 1,
+     "titolo": "Don't Damn Me"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 2,
+     "titolo": "Bad Apples"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 3,
+     "titolo": "Dead Horse"
+    },
+    {
+     "disco": 2,
+     "lato": "B",
+     "n": 4,
+     "titolo": "Coma"
     }
    ]
   },

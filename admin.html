@@ -43,6 +43,7 @@
     <section id="sez-gestione" hidden>
         <nav class="schede" role="tablist">
             <button class="scheda attiva" data-scheda="vinili">💿 Vinili</button>
+            <button class="scheda" data-scheda="canzoni">🎲 Canzoni</button>
             <button class="scheda" data-scheda="trekking">🥾 Trekking</button>
             <button class="scheda" data-scheda="citazioni">💡 Citazioni</button>
             <button class="scheda" data-scheda="visite">📊 Visite</button>
@@ -70,6 +71,22 @@
                 </div>
                 <p class="esito" id="esito" hidden></p>
             </section>
+        </div>
+
+        <!-- Canzoni della carta "Sul mio piatto" (js/admin-canzoni.js) -->
+        <div class="area riquadro" id="area-canzoni" hidden>
+            <h2>🎲 Le canzoni di "Sul mio piatto"</h2>
+            <p class="nota">Per ogni disco: una o più canzoni preferite, con il testo originale e la traduzione, una riga sotto l'altra nello stesso ordine.
+                Si salva da solo. Sulla carta escono, una alla volta, solo le canzoni con la spunta "Usa nella carta": logo, titolo, testo e traduzione. I dischi senza canzone non escono.</p>
+            <p class="nota">Per aggiungere un logo: metti <code>logo.png</code> in <code>foto-vinili</code>, nella cartella di uno dei dischi dell'artista, e lancia
+                <code>py/foto-vinili.py</code>. Vale per tutti i suoi dischi; senza logo sulla carta si legge il nome.</p>
+            <p class="nota"><strong id="canzoni-conteggio"></strong></p>
+            <div class="canzoni-tutte">
+                <span>Usa nella carta:</span>
+                <button type="button" class="btn btn-piccolo" data-tutte="1">Seleziona tutto</button>
+                <button type="button" class="btn btn-piccolo" data-tutte="">Deseleziona tutto</button>
+            </div>
+            <ul class="canzoni" id="canzoni-righe"></ul>
         </div>
 
         <!-- Importa / backup -->
@@ -185,6 +202,7 @@
 <script src="js/firebase-config.js"></script>
 <script src="js/dati.js"></script>
 <script src="js/admin-visite.js"></script>
+<script src="js/admin-canzoni.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>

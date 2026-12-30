@@ -7,7 +7,6 @@
    ============================================================ */
 
 /* ---------- Generi preferiti, accanto all'introduzione ---------- */
-.generi .etichette span { font-size: 0.92rem; }
 
 /* ---------- Strumenti: ricerca + filtri per genere ---------- */
 .strumenti {
@@ -47,20 +46,19 @@
 
 .cesta {
     position: relative; height: 520px; outline: none;
-    perspective: 1300px; perspective-origin: 50% -20%;   /* la cesta si guarda un po' dall'alto */
+    perspective: 1600px; perspective-origin: 50% -10%;   /* la cesta si guarda un po' dall'alto */
     touch-action: pan-x; user-select: none; cursor: grab;
 }
 .cesta:active { cursor: grabbing; }
 .cesta:focus-visible { outline: 3px solid var(--giallo-scuro); outline-offset: 6px; border-radius: 16px; }
 
-/* Il fondo della cesta (legno scuro) */
+/* Il mobile da negozio: interno nero, frontale di legno chiaro e gambe di metallo.
+   Tutti i dischi stanno dentro l'interno nero. --gambe = altezza delle gambe, --fronte = altezza del frontale */
+.cesta { --largo: 470px; --interno: 440px; --cima: 34px; --gambe: 74px; --fronte: 150px; --passo: 6px; }
 .cesta-fondo {
-    position: absolute; left: 50%; bottom: 40px; width: 420px; height: 360px; transform: translateX(-50%);
-    border-radius: 14px 14px 6px 6px;
-    background:
-        repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 70px),
-        linear-gradient(#6b4a2b, #4e341d);
-    box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.35);
+    position: absolute; left: 50%; top: var(--cima); bottom: calc(var(--gambe) + 30px); width: var(--interno); box-sizing: border-box; transform: translateX(-50%);
+    background: linear-gradient(#2b2b2b, #141414); border: 7px solid #111; border-bottom: 0; border-radius: 16px 16px 0 0;
+    box-shadow: inset 0 14px 34px rgba(0, 0, 0, 0.65);
 }
 
 .cesta-dischi { position: absolute; inset: 0; transform-style: preserve-3d; }
@@ -68,10 +66,10 @@
 
 /* Un disco: la copertina quadrata, in piedi. --k = distanza dal disco davanti */
 .vinile {
-    position: absolute; left: 50%; bottom: 70px; width: 300px; height: 300px; margin-left: -150px;
+    position: absolute; left: 50%; bottom: 150px; width: 300px; height: 300px; margin-left: -150px;
     padding: 0; border: none; background: #222; cursor: pointer; border-radius: 4px;
     transform-origin: 50% 100%;   /* si piega in avanti ruotando sul fondo, come quando lo tiri verso di te */
-    transform: translateY(calc(var(--k) * -15px)) translateZ(calc(var(--k) * -34px)) rotateX(-6deg);
+    transform: translateY(calc(var(--k) * -1 * var(--passo))) translateZ(calc(var(--k) * -14px)) rotateX(-4deg);
     filter: brightness(calc(1 - var(--k) * 0.06));
     box-shadow: 0 -2px 0 rgba(255, 255, 255, 0.25) inset, 0 10px 22px rgba(0, 0, 0, 0.35);
     transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s ease, box-shadow 0.3s ease;
@@ -84,29 +82,25 @@
 }
 .vinile.davanti { filter: none; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
 .vinile.davanti:hover { transform: translateY(-14px) rotateX(-4deg); }
-/* I dischi già sfogliati: piegati in avanti verso chi guarda */
-.vinile.sfogliato {
-    transform: translateY(calc(var(--k) * -6px + 40px)) translateZ(calc(var(--k) * -30px + 60px)) rotateX(calc(-62deg + var(--k) * 6deg));
-    filter: brightness(0.75);
-}
+/* I dischi già sfogliati: piegati in avanti, nascosti dietro il frontale */
+.vinile.sfogliato { transform: translateY(10px) translateZ(20px) rotateX(-62deg); filter: brightness(0.7); }
 /* Il disco tirato fuori: sale un attimo prima che si apra il giradischi */
 .vinile.tirato { transform: translateY(-140px) rotateX(0deg) !important; transition-duration: 0.3s; }
 
-/* Il frontale della cesta, davanti ai dischi */
+/* Il frontale, davanti ai dischi, con le due gambe */
 .cesta-fronte {
-    position: absolute; left: 50%; bottom: 0; width: 460px; height: 170px; transform: translateX(-50%); z-index: 400;
-    border-radius: 8px 8px 14px 14px;
-    background:
-        linear-gradient(rgba(255,255,255,0.08), rgba(0,0,0,0.12)),
-        repeating-linear-gradient(0deg, #9a6b3c 0 26px, #8a5d31 26px 28px, #a87745 28px 56px),
-        #9a6b3c;
-    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.25), 0 20px 30px rgba(0, 0, 0, 0.18);
+    position: absolute; left: 50%; bottom: var(--gambe); width: var(--largo); height: var(--fronte); transform: translateX(-50%); z-index: 400;
+    border-radius: 6px;
+    background: repeating-linear-gradient(90deg, transparent 0 70px, rgba(138, 91, 44, 0.13) 70px 72px), linear-gradient(#e2bd86, #cfa264);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2), inset 0 6px #f0d3a5;
     display: grid; place-items: center; pointer-events: none;
 }
+.cesta-fronte::before, .cesta-fronte::after { content: ""; position: absolute; top: 100%; width: 12px; height: calc(var(--gambe) - 14px); background: linear-gradient(#050505, #222 30%); border-radius: 0 0 5px 5px; }
+.cesta-fronte::before { left: 36px; }
+.cesta-fronte::after { right: 36px; }
 .cesta-fronte span {
-    font-family: var(--font-titoli); font-weight: 800; letter-spacing: 0.4em; font-size: 1.5rem;
-    color: rgba(255, 240, 210, 0.8); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
-    padding: 6px 18px; border: 3px solid rgba(255, 240, 210, 0.55); border-radius: 6px;
+    font-family: var(--font-titoli); font-weight: 800; letter-spacing: 0.18em; text-indent: 0.18em; font-size: 1.5rem;
+    padding: 10px 24px; background: var(--giallo); color: var(--inchiostro); border-radius: 6px; box-shadow: 0 2px 0 #b98d12;
 }
 
 /* Il cartellino accanto alla cesta, con il disco davanti */
@@ -259,8 +253,6 @@
 }
 .lato-btn:hover { border-color: var(--giallo-scuro); }
 .lato-btn.attivo { background: var(--inchiostro); color: var(--giallo); border-color: var(--inchiostro); }
-/* Col disco sul giradischi i lati non si cambiano: si vedono attenuati */
-.lati.bloccati .lato-btn:not(.attivo) { opacity: 0.45; cursor: not-allowed; }
 .lato-titolo { font-family: var(--font-testo); font-weight: 600; font-size: 0.9rem; color: var(--marrone); }
 
 /* La lettera del lato sull'etichetta */
@@ -303,10 +295,8 @@ main { overflow-x: clip; }
 .filter-container { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; min-width: 0; max-width: 100%; }
 .filter-btn { flex-shrink: 0; }
 .negozio { grid-template-columns: 1fr; gap: 24px; }
-.cesta { height: 400px; perspective: 1000px; }
-.cesta-fondo { width: 300px; height: 270px; bottom: 30px; }
-.vinile { width: 220px; height: 220px; margin-left: -110px; bottom: 55px; }
-.cesta-fronte { width: 330px; height: 130px; }
+.cesta { height: 400px; perspective: 1100px; --largo: 336px; --interno: 314px; --cima: 6px; --gambe: 50px; --fronte: 110px; --passo: 4px; }
+.vinile { width: 220px; height: 220px; margin-left: -110px; bottom: 110px; }
 .cesta-fronte span { font-size: 1.1rem; }
 .cartellino { transform: none; }
 .modal { padding: 14px 8px; }
@@ -424,3 +414,85 @@ main { overflow-x: clip; }
 .retro-finto { padding: 16px 16px 12px; }
 .rf-testa b { font-size: 1rem; }
 .rf-brano { font-size: 0.6rem; }
+
+/* ---------- Doppi, cofanetti, etichette vere ed extra ---------- */
+/* Gli altri dischi: nella copertina, poi spuntano dietro a quello in uso */
+.riserva { position: absolute; left: 35px; top: 45px; width: 290px; height: 290px; z-index: 1; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.riserva .disco-giro { animation: none !important; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35); }
+.scena[data-stato="copertina"] .riserva { visibility: hidden; transition: transform 0.5s ease, visibility 0s 0.5s; }
+.scena[data-stato="fuori"] .riserva { transform: translateX(calc(150px + var(--posto) * 42px)); }
+.scena:not([data-stato="copertina"]):not([data-stato="fuori"]) .riserva { transform: translateX(calc(120px - var(--posto) * 26px)); }
+.scena[data-stato="fuori"] .disco { filter: drop-shadow(4px 0 8px rgba(0, 0, 0, 0.45)); }
+.lato-lettera[hidden] { display: none; }
+/* Lo spessore della copertina presa in mano: singola, apribile, cofanetto */
+.ispeziona-disco { --spessore: 6px; }
+.ispeziona-disco[data-copertina="apribile"] { --spessore: 12px; }
+.ispeziona-disco[data-copertina="cofanetto"] { --spessore: 38px; }
+.ispeziona-disco .fronte { transform: translateZ(calc(var(--spessore) / 2)); }
+.ispeziona-disco .retro { transform: rotateY(180deg) translateZ(calc(var(--spessore) / 2)); }
+.ispeziona-disco .costa { width: var(--spessore); right: calc(var(--spessore) / -2); }
+.ispeziona-disco .costa.sinistra { right: auto; left: calc(var(--spessore) / -2); }
+/* Dentro la copertina */
+.dentro { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--linea); }
+.dentro[hidden] { display: none; }
+.dentro h4 { margin-bottom: 12px; }
+.dentro-foto { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; margin-top: 14px; }
+.dentro-foto button { padding: 8px 8px 10px; background: var(--bianco); border: 1px solid var(--linea); border-radius: 8px; font: inherit; font-size: 0.85rem; color: var(--inchiostro); cursor: zoom-in; transition: transform 0.15s, box-shadow 0.15s; }
+.dentro-foto button:hover { transform: translateY(-3px); box-shadow: var(--ombra); }
+.dentro-foto img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; margin-bottom: 8px; }
+.foto-grande { padding: 0; border: 0; background: none; max-width: 94vw; max-height: 94vh; color: #fff; text-align: center; overflow: visible; }
+.foto-grande::backdrop { background: rgba(20, 18, 12, 0.8); }
+.foto-grande img { display: block; max-width: min(900px, 94vw); max-height: 84vh; border-radius: 6px; animation: apriFoto 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.foto-grande p { margin: 10px 0 0; font-weight: 600; }
+.foto-grande .btn-icona { position: absolute; top: 10px; right: 10px; z-index: 1; }
+@keyframes apriFoto { from { transform: scaleX(0.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .riserva { transition: none !important; } .foto-grande img { animation: none; } }
+
+/* ---------- Scelta del disco (doppi e cofanetti) e del lato ---------- */
+.lati { flex-direction: column; gap: 12px; }
+.scelta-dischi { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; width: 100%; }
+.scelta-disco { display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-align: left; font: inherit; color: var(--inchiostro); background: var(--bianco); border: 2px solid var(--linea); border-radius: 14px; cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+.scelta-disco:hover { border-color: var(--giallo-scuro); }
+.scelta-disco[aria-pressed="true"] { border-color: var(--giallo); background: #fff6d6; }
+.scelta-disco b, .scelta-disco small { display: block; line-height: 1.25; white-space: nowrap; }
+.scelta-disco b { font-size: 0.9rem; }
+.scelta-disco small { font-size: 0.76rem; color: var(--testo); }
+.mini-disco { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: repeating-radial-gradient(circle, #1a1a1a 0 1.5px, #333 1.5px 3px); }
+.mini-disco img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; border: 1px solid #f2f2f2; }
+.scelta-disco[aria-pressed="true"] .mini-disco { animation: giraMini 4s linear infinite; }
+@keyframes giraMini { to { transform: rotate(360deg); } }
+.scelta-lato { display: flex; gap: 8px; }
+.scena.scambio .disco, .scena.scambio .braccio, .scena.scambio .scena-copertina, .scena.scambio .riserva { cursor: progress; }
+@media (prefers-reduced-motion: reduce) { .mini-disco { animation: none !important; } }
+
+/* ---------- "Sul mio piatto": la carta che pesca un disco a caso ---------- */
+.piatto-caso { perspective: 1100px; }
+.piatto-carta { position: relative; display: flex; flex-direction: column; justify-content: center; height: 520px; padding: 20px; overflow: hidden; background: linear-gradient(135deg, var(--bianco) 55%, var(--giallo-chiaro)); border: 1px solid var(--linea); border-radius: var(--raggio); box-shadow: var(--ombra); cursor: pointer; }
+.piatto-carta:hover { border-color: var(--giallo-scuro); }
+.piatto-carta:focus-visible { outline: 3px solid var(--giallo); outline-offset: 3px; }
+.piatto-faccia h3 { font-size: 1.5rem; margin-bottom: 12px; }
+.piatto-faccia p { margin: 0 0 20px; color: var(--inchiostro); font-size: 1.02rem; line-height: 1.55; }
+.piatto-invito { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 30px; background: var(--giallo); color: var(--inchiostro); font-size: 0.9rem; font-weight: 600; }
+/* Torna alla prima carta: compare solo quando si vede una canzone */
+.piatto-inizio { position: absolute; left: 16px; bottom: 18px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid var(--linea); border-radius: 30px; background: var(--bianco); color: var(--inchiostro); font: 600 0.8rem var(--font-testo); cursor: pointer; }
+.piatto-inizio[hidden] { display: none; }
+.piatto-inizio:hover, .piatto-inizio:focus-visible { background: var(--giallo); border-color: var(--giallo); }
+.piatto-invito i { transition: transform 0.5s; }
+.piatto-carta:hover .piatto-invito i { transform: rotate(180deg); }
+/* Misura fissa: a sinistra il logo, a destra titolo, linea e testo. La grandezza delle lettere la sceglie script-vinile.js (adattaTesto) */
+.piatto-faccia.pescata { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); align-items: center; column-gap: 14px; }
+.piatto-chi { min-width: 0; }
+.piatto-logo { display: block; width: 100%; max-height: 120px; object-fit: contain; }
+.piatto-nome { font-family: var(--font-titoli); font-size: 1.2rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--inchiostro); overflow-wrap: break-word; }
+.piatto-testo { min-width: 0; height: 100%; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.piatto-brano { min-width: 0; font-family: var(--font-titoli); font-size: 1.2rem; font-weight: 800; line-height: 1.15; color: var(--inchiostro); overflow-wrap: break-word; }
+.piatto-testo hr { flex: none; width: 100%; height: 3px; margin: 14px 0; border: 0; border-radius: 3px; background: var(--giallo); }
+.piatto-versi { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0; padding: 0; overflow: hidden; list-style: none; font-size: 1rem; }
+.piatto-versi.scorre { overflow-y: auto; scrollbar-width: thin; }
+.piatto-versi::before, .piatto-versi::after { flex: none; font-family: var(--font-titoli); font-size: 1.5rem; font-weight: 800; line-height: 1.3; color: var(--giallo-scuro); }
+.piatto-versi::before { content: "«…"; margin-bottom: auto; }
+.piatto-versi::after { content: "…»"; margin-top: auto; text-align: right; }
+.piatto-versi li { flex: none; padding: 0.2em 0; font-size: 1em; font-weight: 700; line-height: 1.25; color: var(--inchiostro); }
+.piatto-versi small { display: block; font-size: 0.86em; font-weight: 500; font-style: italic; color: #3d3d3d; }
+.crediti-loghi { max-width: 900px; margin: 34px auto 0; padding: 0 20px; text-align: center; font-size: 0.75rem; line-height: 1.6; color: #777; }
+.crediti-loghi a { color: inherit; }

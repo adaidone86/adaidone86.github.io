@@ -34,21 +34,33 @@ Tutte le pagine hanno lo stesso stile (restyling): barra in alto, testata con la
 - Link social ed email: solo in js/layout.js. Versione nel footer: js/versione.js.
 - Popup: Modal.open(el) / Modal.close(el) (in layout.js): dissolvenza, Esc, clic sullo sfondo.
 - Home: testi in index.html, comportamento in js/home.js (moneta, numeri e citazioni dai dati).
-- Vinili (js/script-vinile.js): i dischi stanno in una cesta di legno, in piedi uno dietro l'altro, e si
+- Vinili (js/script-vinile.js): i dischi stanno in un mobile da negozio, in piedi uno dietro l'altro, e si
   sfogliano con rotellina, trascinamento o frecce. Tirando SU il disco davanti (o con "Guardalo da
   vicino") il disco si solleva al centro e si gira col mouse/dito per vedere il retro: se il vinile ha il
   campo "retro" (immagine del retro della copertina) si vede quella, altrimenti un retro disegnato con
   titolo e tracklist. Il retro si aggiunge dalla pagina admin ("Retro della copertina"),
-  per esempio img/vinile/<cartella>/retro.jpg. Un clic sul disco sollevato
-  apre il giradischi.
+  oppure con una foto tua (vedi sotto). Un clic sul disco sollevato apre il giradischi.
+- Vinili, foto fatte da te: python py/foto-vinili.py. Le foto si mettono in ..\foto-vinili\<cartella> con nomi fissi
+  (retro, disco-1a, disco-1b, disco-2a…, interno, extra-<nome>, fronte, logo); lo script le rimpicciolisce, le copia in
+  img/vinile/<cartella> e scrive dati/vinili/foto.json, da cui il sito sa quali ci sono. Le istruzioni sono in cima allo script.
+- Vinili, "Sul mio piatto": a ogni clic la carta gira in una direzione a caso e pesca un disco (initPiatto in
+  js/script-vinile.js). Mostra il logo dell'artista, se c'è, altrimenti il nome; a destra la
+  canzone, una linea e il testo, con la traduzione sotto ogni riga. «… e …» li aggiunge la carta.
+  Loghi: da Wikimedia Commons, TheAudioDB e raccolte di loghi; i crediti di quelli CC BY-SA sono in fondo a vinili.html (.crediti-loghi).
+  Si scrive tutto nell'admin, scheda Canzoni (js/admin-canzoni.js, si salva da sola): una o più canzoni per disco,
+  campo "canzoni" = [{ titolo, testo, traduzione, nascosta }]. Escono solo le canzoni
+  con "Usa nella carta", mescolate; i dischi senza canzone non escono, e se non ce n'è nessuna la carta gira e torna alla frase iniziale.
+- Vinili, scelta di disco e lato: sotto la scena c'è un pulsante per ogni disco (se sono più di uno) e uno per lato.
+  Si possono usare in ogni momento: scegliLato() alza la puntina, cambia o gira il disco e rimette tutto com'era.
+- Vinili doppi e cofanetti: i dischi si contano dalla colonna "Disco" della tracklist, o dal campo "Quanti dischi"
+  dell'admin. "Tipo di copertina" (singola, apribile, cofanetto) cambia lo spessore e l'etichetta sul sito.
   Cliccando il disco davanti si apre la scheda col
   giradischi, che è un piccolo gioco: clic sulla copertina (il disco esce a metà), lo trascini fuori
   (va in primo piano: qui si gira lato A / lato B, col pulsante o cliccando il disco), lo trascini sul
   piatto, accendi col pulsante ⏻ sul giradischi (il disco gira), trascini il braccio sul disco
   (compaiono le canzoni), clic su una canzone (la puntina scende sulla traccia e parte l'anteprima).
   Tutto si fa anche al contrario: puntina a riposo, spegni, disco via dal piatto, sulla copertina
-  (torna a metà), clic sulla copertina (rientra) e "Rimettilo nella cesta". Col disco sul piatto il
-  lato non si cambia; con la puntina sul disco il disco non si toglie. "Salta" va dritto alle canzoni.
+  (torna a metà), clic sulla copertina (rientra) e "Rimettilo nella cesta". Con la puntina sul disco il disco non si toglie. "Salta" va dritto alle canzoni.
   Lo stato del gioco è nell'oggetto `gioco` (parte 4 di script-vinile.js); le misure della scena
   (760x380) sono nelle costanti lì accanto e in vinili.css: se si sposta qualcosa vanno cambiate insieme.
   Le misure della scena (760x380) sono nelle costanti in cima alla parte 4 di script-vinile.js

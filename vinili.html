@@ -29,22 +29,20 @@
             <div class="titolo-sezione compare"><span class="numero">01</span><h2>Perché il vinile</h2></div>
             <div class="due-colonne">
                 <div class="testo capolettera compare">
-                    <p>
-                        Quando non sono in viaggio, la musica è il filo conduttore delle mie giornate: la ascolto in ogni
-                        sua forma, in un momento di riflessione da solo o come sottofondo con amici e parenti. La curiosità
-                        mi ha spinto anche a provare la chitarra da autodidatta: per ora strimpello con risultati
-                        discutibili, ma la passione è decisamente più forte della tecnica.
-                    </p>
-                    <p>
-                        Il <strong>rock</strong> è e sarà sempre il mio primo amore, ma negli ultimi anni ho riscoperto il
-                        fascino dell'analogico attraverso il <strong>vinile</strong>. Il ritorno al supporto fisico mi ha
-                        portato verso nuovi orizzonti: il soul, l'R&amp;B e il jazz.
-                    </p>
+                    <p>Mi piace l'idea di avere la musica fra le mani. Un vinile non è solo qualcosa da ascoltare: si tocca, si guarda, si conserva. Colleziono la musica che mi piace, un disco alla volta.</p>
+                    <p>A volte arriva per posta: apro il pacco e finalmente vedo la copertina dal vivo. Altre volte vado per negozi a spulciare tra gli scaffali, in cerca di un disco che potrebbe piacermi e che ancora non conosco.</p>
+                    <p>Poi c'è il momento più bello: sfilo il disco dalla copertina, lo metto sul giradischi e guardo la puntina abbassarsi, piano piano. Un attimo di fruscio e poi, <strong>magia</strong>: parte la musica.</p>
                 </div>
-                <aside class="scheda generi compare">
-                    <h3>🎧 Sul mio piatto</h3>
-                    <p>Una selezione dei dischi che hanno segnato il mio percorso e che girano più spesso. Apri un disco per leggere la tracklist e ascoltare un'anteprima.</p>
-                    <div class="etichette"><span class="forte">Rock</span><span>Soul</span><span>R&amp;B</span><span>Jazz</span><span>Blues</span><span>Pop</span></div>
+                <!-- A ogni clic gira in una direzione a caso e mostra un disco della collezione (parte 2b di script-vinile.js) -->
+                <aside class="piatto-caso compare" id="piatto-caso">
+                    <div class="piatto-carta" id="piatto-carta" tabindex="0" role="group" aria-label="Carta a sorpresa: clicca o premi Invio per girarla">
+                        <div class="piatto-faccia" id="piatto-faccia" aria-live="polite">
+                            <h3>🎧 Sul mio piatto</h3>
+                            <p>Dietro questa carta ci sono le mie canzoni preferite, prese dai vinili che ho in casa. Falla girare: a ogni giro ne esce una diversa, con qualche riga del testo.</p>
+                            <span class="piatto-invito"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Clicca per girarla</span>
+                        </div>
+                        <button type="button" class="piatto-inizio" id="piatto-inizio" title="Torna alla prima carta" aria-label="Torna alla prima carta" hidden><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Inizio</button>
+                    </div>
                 </aside>
             </div>
         </div>
@@ -101,6 +99,11 @@
                 </aside>
             </div>
         </div>
+        <!-- Crediti chiesti dalle licenze dei loghi: da lasciare finché si usano -->
+        <p class="crediti-loghi">I loghi appartengono ai rispettivi artisti. Da Wikimedia Commons, adattati:
+            <a href="https://commons.wikimedia.org/wiki/File:PJTITRE.svg" target="_blank" rel="noopener">Pearl Jam</a> di Redmosquito e Crisneda2000 (<a href="https://creativecommons.org/licenses/by-sa/2.5" target="_blank" rel="noopener">CC BY-SA 2.5</a>),
+            <a href="https://commons.wikimedia.org/wiki/File:Imagine_Dragons_logo.jpg" target="_blank" rel="noopener">Imagine Dragons</a> di Zack Tartufo (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>),
+            <a href="https://commons.wikimedia.org/wiki/File:Jackson_5_Logo.jpg" target="_blank" rel="noopener">Jackson 5</a> di AayushRana1 (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>).</p>
     </section>
 </main>
 
@@ -111,12 +114,13 @@
         <button class="ispeziona-disco" id="ispeziona-disco" type="button" aria-label="Ascolta questo disco">
             <span class="faccia fronte"><img id="ispeziona-fronte" alt=""></span>
             <span class="faccia retro" id="ispeziona-retro"></span>
-            <span class="costa" aria-hidden="true"></span>
+            <span class="costa" aria-hidden="true"></span><span class="costa sinistra" aria-hidden="true"></span>
         </button>
     </div>
     <p class="ispeziona-aiuto">↔️ Trascinalo per girarlo e guardare il retro · 👆 cliccalo per ascoltarlo</p>
     <div class="ispeziona-azioni">
         <button class="salta" id="ispeziona-gira" type="button">🔄 Giralo</button>
+        <button class="salta" id="ispeziona-apri" type="button" hidden>📖 Aprila</button>
         <button class="salta salta-pieno" id="ispeziona-ascolta" type="button">🎵 Ascoltalo</button>
         <button class="salta" id="ispeziona-giu" type="button">⬇️ Rimettilo nella cesta</button>
     </div>
@@ -140,6 +144,8 @@
                     <span class="manopola" aria-hidden="true">33⅓</span>
                     <span class="spia" aria-hidden="true"></span>
                 </div>
+                <!-- Gli altri dischi, se è un doppio o un cofanetto: li disegna script-vinile.js -->
+                <div id="dischi-riserva"></div>
                 <div class="disco" id="scena-disco" aria-hidden="true">
                     <div class="disco-ribalta" id="disco-ribalta">
                         <div class="disco-giro"><div class="etichetta"><img id="scena-etichetta" alt=""><span class="lato-lettera" id="lato-lettera">A</span></div></div>
@@ -160,8 +166,8 @@
                 <button class="salta" id="salta" type="button">Salta ⏭</button>
             </div>
         </div>
-        <!-- I lati del disco: si cambiano solo quando il disco non è sul giradischi -->
-        <div class="lati" id="lati" aria-label="Lato del disco"></div>
+        <!-- Scelta del disco (se sono più di uno) e del lato -->
+        <div class="lati" id="lati"></div>
 
         <div class="modal-body">
             <div class="modal-info">
@@ -171,8 +177,13 @@
             </div>
             <div class="modal-video-container" id="modal-video" hidden></div>
         </div>
+        <!-- Interno della copertina, testi, poster…: le foto fatte da me (py/foto-vinili.py) -->
+        <div class="dentro" id="dentro" hidden></div>
     </div>
 </div>
+
+<!-- Una foto in grande: interno della copertina o extra -->
+<dialog class="foto-grande" id="foto-grande"><button type="button" class="btn-icona" id="foto-chiudi" aria-label="Chiudi">✕</button><img id="foto-grande-img" alt=""><p id="foto-grande-nome"></p></dialog>
 
 <script src="js/firebase-config.js"></script>
 <script src="js/visite.js"></script>

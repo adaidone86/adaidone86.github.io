@@ -48,7 +48,7 @@
         }
         cesta.innerHTML = albums.map((d, i) => `
             <button class="vinile" data-i="${i}" role="option" tabindex="-1" aria-label="${esc(d.album)} di ${esc(d.artista)}">
-                <img src="${esc(Dati.url(d.cover))}" alt="" ${i < 14 ? "" : 'loading="lazy"'} decoding="async" width="300" height="300">
+                <img src="${esc(coverDi(d))}" alt="" ${i < 14 ? "" : 'loading="lazy"'} decoding="async" width="300" height="300">
             </button>`).join("");
         disponi();
     }
@@ -74,7 +74,7 @@
         $("cart-album").textContent = d ? d.album : "Nessun vinile";
         $("cart-artista").textContent = d ? d.artista : "Prova un altro genere o un'altra ricerca.";
         $("cart-dettagli").innerHTML = d
-            ? [d.anno, d.genere].filter(Boolean).map((v, i) => `<span class="${i === 1 ? "forte" : ""}">${esc(v)}</span>`).join("")
+            ? [d.anno, d.genere, ...formato(d)].filter(Boolean).map((v, i) => `<span class="${i === 1 ? "forte" : ""}">${esc(v)}</span>`).join("")
             : "";
         $("cart-ascolta").disabled = !d;
         $("cart-guarda").disabled = !d;
@@ -165,9 +165,41 @@
     let ispezionato = -1;                 // indice del disco sollevato (-1 = nessuno)
     let rotazione = { x: 0, y: 0 };
 
+    // --- Le foto fatte da me: dati/vinili/foto.json dice quali ci sono (lo scrive py/foto-vinili.py) ---
+    let fotoMie = {};
+    const cartellaDi = (d) => d.cartella || d.id || "";
+    const mieDi = (d) => fotoMie[cartellaDi(d)] || {};
+    const percorsoFoto = (d, nome) => Dati.url(`img/vinile/${cartellaDi(d)}/${nome}.webp`);
+    const coverDi = (d) => mieDi(d).fronte ? percorsoFoto(d, "fronte") : Dati.url(d.cover);
+    const retroDi = (d) => mieDi(d).retro ? percorsoFoto(d, "retro") : (d.retro ? Dati.url(d.retro) : "");
+    // L'etichetta al centro del disco: la foto di quel lato, altrimenti la copertina
+    const etichettaVera = (d, n, lato) => (mieDi(d).dischi || []).includes(`${n}${lato}`.toLowerCase());
+    const etichettaDi = (d, n, lato) => etichettaVera(d, n, lato) ? percorsoFoto(d, `disco-${n}${lato}`.toLowerCase()) : coverDi(d);
+    const quantiDischi = (d) => Math.max(1, Number(d.dischi) || 1, ...(d.tracklist || []).map(t => Number(t.disco) || 1));
+    const NOMI_COPERTINA = { apribile: "Copertina apribile", cofanetto: "Cofanetto" };
+    const formato = (d) => [quantiDischi(d) > 1 ? `${quantiDischi(d)} dischi` : "", NOMI_COPERTINA[d.copertina] || ""].filter(Boolean);
+
+    function apriFoto(src, nome) {
+        $("foto-grande-img").src = src;
+        $("foto-grande-img").alt = nome;
+        $("foto-grande-nome").textContent = nome;
+        $("foto-grande").showModal();
+    }
+    /** In fondo alla scheda: tipo di copertina e foto di quello che c'è dentro */
+    function disegnaDentro(d) {
+        const foto = (mieDi(d).interno ? [["interno", "Interno della copertina"]] : [])
+            .concat((mieDi(d).extra || []).map(x => [`extra-${x}`, (x.charAt(0).toUpperCase() + x.slice(1)).replace(/-/g, " ")]));
+        const box = $("dentro");
+        box.hidden = !foto.length && !formato(d).length;
+        box.innerHTML = `<h4>📦 Dentro la copertina</h4>
+            ${formato(d).length ? `<div class="etichette">${formato(d).map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+            ${foto.length ? `<div class="dentro-foto">${foto.map(([file, nome]) => `
+                <button type="button" data-foto="${esc(percorsoFoto(d, file))}" data-nome="${esc(nome)}"><img src="${esc(percorsoFoto(d, file))}" alt="" loading="lazy"><span>${esc(nome)}</span></button>`).join("")}</div>` : ""}`;
+    }
+
     // Il retro: l'immagine vera se c'è ("retro" nei dati), altrimenti uno disegnato con la tracklist
     function retroHTML(d) {
-        if (d.retro) return `<img src="${esc(Dati.url(d.retro))}" alt="">`;
+        if (retroDi(d)) return `<img src="${esc(retroDi(d))}" alt="">`;
         const gruppi = new Map();
         (d.tracklist || []).forEach(b => {
             const chiave = b.lato ? `${b.disco ?? 1}|${b.lato}` : "1|A";
@@ -218,7 +250,9 @@
         const el = document.querySelector(`#cesta-dischi .vinile[data-i="${attuale}"]`);
         if (!d || !el || ispezionato >= 0) return;
         ispezionato = attuale;
-        $("ispeziona-fronte").src = Dati.url(d.cover);
+        $("ispeziona-fronte").src = coverDi(d);
+        $("ispeziona-disco").dataset.copertina = d.copertina || "singola";   // cambia lo spessore
+        $("ispeziona-apri").hidden = !mieDi(d).interno;
         $("ispeziona-fronte").alt = `Copertina di ${d.album}`;
         $("ispeziona-retro").innerHTML = retroHTML(d);
         ruota(0, 0, false);
@@ -293,7 +327,19 @@
         });
 
         $("ispeziona-gira").addEventListener("click", () => ruota(0, Math.round(rotazione.y / 180) * 180 + 180, true));
+        $("ispeziona-apri").addEventListener("click", () => {
+            const d = mostrati[ispezionato];
+            if (d) apriFoto(percorsoFoto(d, "interno"), "Interno della copertina");
+        });
         $("ispeziona-ascolta").addEventListener("click", ascoltaIspezionato);
+        // La foto in grande si chiude con la ✕, con Esc o cliccando fuori; la scheda sotto resta aperta
+        const grande = $("foto-grande");
+        grande.addEventListener("click", (e) => { if (e.target.tagName !== "IMG") grande.close(); });
+        grande.addEventListener("keydown", (e) => e.stopPropagation());
+        $("dentro").addEventListener("click", (e) => {
+            const b = e.target.closest("[data-foto]");
+            if (b) apriFoto(b.dataset.foto, b.dataset.nome);
+        });
         $("ispeziona-giu").addEventListener("click", () => abbassa(false));
         // Clic sullo sfondo o Esc: il disco torna nella cesta
         box.addEventListener("click", (e) => { if (e.target === box) abbassa(false); });
@@ -346,18 +392,132 @@
     }
 
     // =====================================================================
+    // 2b. "SUL MIO PIATTO": la carta che gira e pesca un disco a caso
+    // =====================================================================
+    function initPiatto() {
+        const carta = $("piatto-carta");
+        if (!carta) return;
+        // Solo le canzoni con la spunta "Usa nella carta" (admin, scheda Canzoni). Se non ce n'è nessuna, la carta gira e torna alla frase iniziale
+        const scelte = allAlbums.flatMap(disco => Object.values(disco.canzoni || {})
+            .filter(c => c && !c.nascosta && (c.titolo || c.testo)).map(canzone => ({ disco, canzone })));
+        let pescato = null, ultimoVerso = -1, gira = false, mazzo = [];
+        const acaso = (l) => l[Math.floor(Math.random() * l.length)];
+
+        // Il logo (foto "logo" di py/foto-vinili.py) vale per tutti i dischi dello stesso artista
+        const logoDi = (d) => { const x = allAlbums.find(a => a.artista === d.artista && mieDi(a).logo); return x ? percorsoFoto(x, "logo") : ""; };
+        // Un mazzo mescolato: prima di rivedere una canzone escono tutte le altre
+        const pesca = () => {
+            if (!mazzo.length) {
+                mazzo = scelte.length > 1 ? scelte.filter(s => s !== pescato) : [...scelte];
+                for (let i = mazzo.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [mazzo[i], mazzo[k]] = [mazzo[k], mazzo[i]]; }
+            }
+            return mazzo.pop();
+        };
+        const faccia = ({ disco: d, canzone }) => {
+            const logo = logoDi(d);
+            // Testo e traduzione, scritti nell'admin: la riga 1 dell'uno sta sopra la riga 1 dell'altra, e così via
+            const righe = (t) => String(t || "").split("\n").map(r => r.trim()).filter(Boolean);
+            // Se la traduzione è sulla stessa riga ("originale – traduzione"), la divide qui
+            const coppie = righe(canzone.testo).map(r => canzone.traduzione ? [r] : r.split(/\s+[–—]\s+/));
+            const versi = coppie.map(c => c[0]), tradotti = canzone.traduzione ? righe(canzone.traduzione) : coppie.map(c => c.slice(1).join(" – "));
+            // È un pezzo preso dalla canzone, non tutto il testo: «… sopra e …» in fondo li mette il CSS (.piatto-versi).
+            // Qui si tolgono virgolette e puntini già scritti all'inizio e alla fine, per non averli doppi
+            const citazione = (l) => l.map((r, i) => {
+                if (!r) return r;
+                if (i === 0) r = r.replace(/^[\s«"“”.…]+/, "");
+                if (i === versi.length - 1) r = r.replace(/[\s»"“”.,;…]+$/, "");
+                return r;
+            });
+            const originale = citazione(versi), traduzione = citazione(tradotti.slice(0, versi.length));
+            return `<div class="piatto-chi">
+                    ${logo ? `<img class="piatto-logo" src="${esc(logo)}" alt="${esc(d.artista)}">` : `<b class="piatto-nome">${esc(d.artista)}</b>`}
+                </div>
+                <div class="piatto-testo">
+                    <b class="piatto-brano">${esc(canzone.titolo || d.album)}</b><hr>
+                    ${versi.length ? `<ul class="piatto-versi">${originale.map((v, i) =>
+                        `<li>${esc(v)}${traduzione[i] ? `<small>${esc(traduzione[i])}</small>` : ""}</li>`).join("")}</ul>` : ""}
+                </div>`;
+        };
+
+        // La carta ha sempre la stessa misura: si usano le lettere più grandi che ci stanno (sotto i 13px il testo si scorre)
+        function adattaTesto() {
+            const testo = carta.querySelector(".piatto-versi");
+            if (!testo) return;
+            const ciSta = () => testo.scrollHeight <= testo.clientHeight + 1;
+            testo.classList.remove("scorre");
+            for (let px = 24; px >= 13; px -= 0.5) {
+                testo.style.fontSize = px + "px";
+                if (ciSta()) return;
+            }
+            testo.classList.add("scorre");
+        }
+        window.addEventListener("resize", adattaTesto);
+
+        // "Inizio": la carta gira e torna alla frase che si vede appena aperta la pagina
+        const inizio = $("piatto-inizio"), fraseIniziale = $("piatto-faccia").innerHTML;
+
+        async function giraCarta(daCapo = false) {
+            if (gira) return;
+            gira = true;
+            pescato = daCapo ? null : pesca();
+            // Pronta prima del giro, così il logo non compare in ritardo
+            const pronta = new Image();
+            const logo = pescato ? logoDi(pescato.disco) : "";
+            if (logo) pronta.src = logo;
+            const attesa = !logo ? null : Promise.race([pronta.decode().catch(() => {}), new Promise(r => setTimeout(r, 700))]);
+            // su, giù, destra, sinistra: mai due volte di seguito la stessa
+            const versi = [["X", 1], ["X", -1], ["Y", 1], ["Y", -1]];
+            ultimoVerso = acaso([0, 1, 2, 3].filter(v => v !== ultimoVerso));
+            const [asse, segno] = versi[ultimoVerso];
+            const giro = (da, a, easing) => {
+                if (!carta.animate || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve();
+                const animazione = carta.animate([{ transform: `rotate${asse}(${da * segno}deg)` }, { transform: `rotate${asse}(${a * segno}deg)` }],
+                    { duration: 280, easing, fill: "forwards" });
+                // Il browser può fermare le animazioni (pagina in secondo piano): dopo un attimo si va avanti lo stesso
+                return Promise.race([animazione.finished.catch(() => {}), new Promise(r => setTimeout(r, 450))]);
+            };
+            await Promise.all([giro(0, 90, "ease-in"), attesa]);
+            if (pescato) {
+                $("piatto-faccia").className = "piatto-faccia pescata";
+                $("piatto-faccia").innerHTML = faccia(pescato);
+                adattaTesto();
+            } else {
+                $("piatto-faccia").className = "piatto-faccia";
+                $("piatto-faccia").innerHTML = fraseIniziale;
+                if (document.activeElement === inizio) carta.focus({ preventScroll: true });
+            }
+            inizio.hidden = !pescato;
+            await giro(-90, 0, "cubic-bezier(0.2, 0.9, 0.3, 1.2)");
+            carta.getAnimations?.().forEach(a => a.cancel());
+            gira = false;
+        }
+        carta.addEventListener("click", () => giraCarta());
+        inizio.addEventListener("click", (e) => { e.stopPropagation(); giraCarta(true); });
+        carta.addEventListener("keydown", (e) => {
+            if (e.target !== carta || (e.key !== "Enter" && e.key !== " ")) return;
+            e.preventDefault();
+            giraCarta();
+        });
+    }
+
+    // =====================================================================
     // 3. CARICAMENTO DATI
     // =====================================================================
     async function caricaCollezione() {
         const loader = $('loader-container');
         try {
-            const { elenco } = await Dati.carica('vinili');
+            const [{ elenco }, mie] = await Promise.all([
+                Dati.carica('vinili'),
+                fetch("dati/vinili/foto.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+            ]);
+            fotoMie = mie;
             const comeLista = (x) => Array.isArray(x) ? x.filter(Boolean) : (x && typeof x === "object" ? Object.values(x) : []);
             allAlbums = elenco
                 .filter(d => d && d.album)
                 .map(d => ({ ...d, tracklist: comeLista(d.tracklist) }))
                 .sort((a, b) => String(a.artista || "").localeCompare(String(b.artista || ""), "it")
                              || String(a.anno || "").localeCompare(String(b.anno || "")));
+            initPiatto();
             applicaFiltri();
             document.querySelector(".negozio")?.classList.add("pronto");
         } catch (error) {
@@ -406,6 +566,10 @@
     let angolo = ANGOLO_RIPOSO;
     let lati = [];          // { disco, lato, ul } uno per lato del disco
     let latoAttivo = 0;
+    let discoAperto = null; // il vinile della scheda aperta
+    let occupato = false;   // la scena sta cambiando disco da sola: per un attimo non si tocca niente
+    let prossimo = -1;      // il lato scelto durante lo scambio
+    let turnoScambio = 0;   // chiudendo la scheda, lo scambio in corso si ferma
     let avviso = "";        // messaggio una tantum (sostituisce il suggerimento fino al prossimo cambio)
 
     function adattaScena() {
@@ -444,7 +608,7 @@
                     ? "🎚️ Il disco gira: trascina la puntina sul disco · oppure spegni e togli il disco"
                     : "⏻ Accendi il giradischi col pulsante in basso · oppure trascina via il disco";
             case "braccio":
-                if (gioco.acceso && !lati.length) return "🤷 Di questo disco non ho ancora scritto le canzoni · per toglierlo riporta prima la puntina a riposo";
+                if (gioco.acceso && !lati[latoAttivo]?.ul) return "🤷 Di questo disco non ho ancora scritto le canzoni · per toglierlo riporta prima la puntina a riposo";
                 return gioco.acceso
                     ? "🎵 Scegli una canzone qui sotto · per togliere il disco riporta prima la puntina a riposo"
                     : "⏻ La puntina è sul disco: accendi il giradischi per sentire le canzoni";
@@ -468,12 +632,12 @@
         $("suggerimento").textContent = avviso || suggerimento();
 
         const stato = nomeStato();
-        $("salta").hidden = canzoniVisibili();
-        $("riponi").hidden = !(stato === "copertina" && gioco.uscito);
-        $("gira-disco").hidden = !(stato === "mano" && altroLato() >= 0);
+        $("salta").hidden = occupato || canzoniVisibili();
+        scena.classList.toggle("scambio", occupato);
+        $("riponi").hidden = occupato || !(stato === "copertina" && gioco.uscito);
+        $("gira-disco").hidden = occupato || !(stato === "mano" && altroLato() >= 0);
         const lista = document.querySelector("#vinyl-modal .modal-tracklist");
         if (lista) lista.classList.toggle("bloccata", !canzoniVisibili());
-        $("lati").classList.toggle("bloccati", gioco.pos === "piatto");
     }
 
     function mettiDisco(pos) {
@@ -499,7 +663,11 @@
     }
 
     function preparaGioco() {
+        turnoScambio++;
+        occupato = false;
+        prossimo = -1;
         fermaAudio();
+        disegnaLati();
         $("scena-disco").classList.remove("trascinando");
         $("braccio").classList.remove("trascinando", "giu");
         Object.assign(gioco, { pos: "dentro", acceso: false, braccioSu: false, suona: false, uscito: false, titolo: "" });
@@ -519,6 +687,7 @@
     }
 
     function accendiSpegni() {
+        if (occupato) return;
         gioco.acceso = !gioco.acceso;
         if (!gioco.acceso && gioco.suona) fermaAudio();   // spento: la musica si ferma
         aggiorna();
@@ -531,60 +700,135 @@
         return lati.findIndex((l, i) => i !== latoAttivo && l.disco === att.disco);
     }
 
+    // Un disco solo: Lato A | Lato B. Più dischi: prima il disco (con la sua etichetta), poi il lato di quel disco
     function disegnaLati() {
         const box = $("lati");
-        const piuDischi = new Set(lati.map(l => l.disco)).size > 1;
+        const scelto = lati[prossimo >= 0 ? prossimo : latoAttivo];
+        const dischi = [...new Set(lati.map(l => l.disco))];
+        const fuoco = box.contains(document.activeElement) ? document.activeElement.dataset : null;   // per chi usa la tastiera
+        const quante = (n) => lati.filter(l => l.disco === n).reduce((t, l) => t + (l.ul ? l.ul.children.length : 0), 0);
         box.hidden = lati.length < 2;
-        box.innerHTML = lati.map((l, i) =>
-            `<button type="button" class="lato-btn${i === latoAttivo ? " attivo" : ""}" data-lato="${i}">
-                ${piuDischi ? `Disco ${esc(l.disco)} · ` : ""}Lato ${esc(l.lato)}
-            </button>`).join("");
+        const facce = lati.map((l, i) => ({ l, i })).filter(({ l }) => l.disco === scelto?.disco);
+        box.innerHTML = (dischi.length > 1 ? `<div class="scelta-dischi" role="group" aria-label="Scegli il disco">${dischi.map(n => {
+            const c = quante(n);
+            return `<button type="button" class="scelta-disco" data-disco="${n}" aria-pressed="${n === scelto.disco}">
+                <span class="mini-disco"><img src="${esc(etichettaDi(discoAperto, n, lati.find(l => l.disco === n).lato))}" alt=""></span>
+                <span><b>Disco ${n}</b><small>${c ? `${c} ${c === 1 ? "canzone" : "canzoni"}` : "senza lista"}</small></span></button>`;
+        }).join("")}</div>` : "") + (facce.length > 1 ? `<div class="scelta-lato" role="group" aria-label="Scegli il lato">${facce.map(({ l, i }) =>
+            `<button type="button" class="lato-btn${l === scelto ? " attivo" : ""}" data-lato="${i}" aria-pressed="${l === scelto}">Lato ${esc(l.lato)}</button>`).join("")}</div>` : "");
+        if (fuoco) box.querySelector(fuoco.disco ? `[data-disco="${fuoco.disco}"]` : `[data-lato="${fuoco.lato}"]`)?.focus({ preventScroll: true });
     }
 
     function impostaLato(i) {
         latoAttivo = i;
         lati.forEach((l, k) => { if (l.ul) l.ul.hidden = k !== i; });
-        $("lato-lettera").textContent = lati[i] ? lati[i].lato : "A";
+        const n = lati[i].disco, lettera = lati[i].lato;
+        $("lato-lettera").textContent = lettera;
+        $("lato-lettera").hidden = etichettaVera(discoAperto, n, lettera);   // sulla foto vera il lato c'è già
+        $("scena-etichetta").src = etichettaDi(discoAperto, n, lettera);
+        disegnaRiserve(n);
         const titolo = $("lato-titolo");
-        if (titolo && lati[i]) {
+        if (titolo) {
             const piuDischi = new Set(lati.map(l => l.disco)).size > 1;
             titolo.textContent = `· ${piuDischi ? `Disco ${lati[i].disco}, ` : ""}Lato ${lati[i].lato}`;
         }
         disegnaLati();
     }
 
+    // Doppi e cofanetti: gli altri dischi escono dietro a quello in uso; un clic su uno di loro lo sceglie
+    const MAX_RISERVE = 3;
+    function disegnaRiserve(inUso) {
+        const altri = Array.from({ length: quantiDischi(discoAperto) }, (_, k) => k + 1).filter(n => n !== inUso).slice(0, MAX_RISERVE);
+        $("dischi-riserva").innerHTML = altri.map((n, k) => {
+            const { lato } = lati.find(l => l.disco === n);
+            return `<button type="button" class="riserva" data-disco="${n}" style="--posto:${altri.length - k}" title="Disco ${n}" aria-label="Prendi il disco ${n}">
+                <span class="disco-giro"><span class="etichetta"><img src="${esc(etichettaDi(discoAperto, n, lato))}" alt=""></span></span></button>`;
+        }).join("");
+    }
+
     // Il disco si ribalta (si vede girare) e a metà giro cambia lato
-    function ribalta(i) {
+    function ribalta(i, messaggio) {
         const r = $("disco-ribalta");
         r.classList.remove("ribalta");
         void r.offsetWidth;
         r.classList.add("ribalta");
-        setTimeout(() => { impostaLato(i); aggiorna(`🔄 Ecco il lato ${lati[i].lato}: ora trascinalo sul giradischi`); }, 300);
+        setTimeout(() => { impostaLato(i); aggiorna(messaggio || `🔄 Ecco il lato ${lati[i].lato}: ora trascinalo sul giradischi`); }, 300);
         setTimeout(() => r.classList.remove("ribalta"), 650);
     }
 
-    function scegliLato(i) {
-        if (i === latoAttivo || !lati[i]) return;
-        if (gioco.pos === "piatto") {
-            aggiorna("🔄 Per cambiare lato togli prima il disco dal giradischi (puntina a riposo, poi trascinalo via)");
-            return;
-        }
-        const stessoDisco = lati[i].disco === lati[latoAttivo].disco;
-        if (gioco.pos === "mano") {
-            if (stessoDisco) return ribalta(i);
+    /** Un clic su un disco: il suo primo lato (se è già quello in uso, resta il lato di adesso) */
+    function scegliDisco(n) {
+        const scelto = lati[prossimo >= 0 ? prossimo : latoAttivo];
+        if (scelto && scelto.disco === n) return;
+        scegliLato(lati.findIndex(l => l.disco === n));
+    }
+
+    // Cambiare disco o lato si può sempre: i passaggi (puntina, copertina, giro) li fa la scena da sola,
+    // e alla fine tutto torna com'era: se si stavano guardando le canzoni, compaiono quelle nuove.
+    async function scegliLato(i) {
+        if (!lati[i]) return;
+        if (occupato) { prossimo = i; disegnaLati(); return; }   // conta l'ultimo clic
+        if (i === latoAttivo) return;
+        const { disco, lato } = lati[i];
+        const stessoDisco = disco === lati[latoAttivo].disco;
+        if (gioco.pos === "dentro") {
             impostaLato(i);
-            aggiorna(`💿 Hai preso il disco ${lati[i].disco}, lato ${lati[i].lato}: trascinalo sul giradischi`);
-        } else if (gioco.pos === "meta") {
-            aggiorna("✋ Per girare il disco tiralo prima fuori del tutto dalla copertina");
+            return aggiorna(`💿 Pronto il disco ${disco}, lato ${lato}: clicca la copertina per tirarlo fuori`);
+        }
+        if (gioco.pos === "mano" && stessoDisco) return ribalta(i);
+
+        const turno = ++turnoScambio;
+        const fermo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const pausa = async (ms) => { await new Promise(r => setTimeout(r, fermo ? 0 : ms)); return turno === turnoScambio; };
+        const da = gioco.pos, conPuntina = gioco.braccioSu && da === "piatto";
+        const messaggio = stessoDisco ? `🔄 Giro il disco sul lato ${lato}…` : `💿 Metto via il disco ${lati[latoAttivo].disco} e prendo il ${disco}…`;
+        occupato = true;
+        prossimo = i;
+        disegnaLati();
+        richiestaAudio++;   // annulla anche una ricerca ancora in corso
+        fermaAudio();
+        if (conPuntina) {
+            gioco.braccioSu = false;
+            mettiBraccio(ANGOLO_RIPOSO);
+            aggiorna(messaggio);
+            if (!await pausa(450)) return;
+        }
+        if (!stessoDisco && da !== "meta") {   // rientra passando dietro la copertina, non davanti
+            spostaDisco("meta");
+            aggiorna(messaggio);
+            if (!await pausa(450)) return;
+        }
+        spostaDisco(stessoDisco ? "mano" : "dentro");
+        aggiorna(messaggio);
+        if (!await pausa(stessoDisco ? 700 : 450)) return;
+        if (stessoDisco) {
+            ribalta(i, messaggio);
+            if (!await pausa(700)) return;
         } else {
             impostaLato(i);
-            aggiorna(`💿 Pronto il disco ${lati[i].disco}, lato ${lati[i].lato}: clicca la copertina per tirarlo fuori`);
+            spostaDisco("meta");   // il disco nuovo si sfila dalla copertina
+            aggiorna(messaggio);
+            if (!await pausa(550)) return;
         }
+        spostaDisco(stessoDisco && da === "meta" ? "mano" : da);
+        aggiorna(messaggio);
+        if (!await pausa(conPuntina ? 700 : 350)) return;
+        if (conPuntina) {
+            gioco.braccioSu = true;
+            mettiBraccio(ANGOLO_INIZIO);
+        }
+        const poi = prossimo;
+        occupato = false;
+        prossimo = -1;
+        disegnaLati();
+        aggiorna();
+        if (poi !== i) scegliLato(poi);
     }
 
     function initGioco() {
         // Clic sulla copertina: il disco esce a metà, oppure (se è a metà) rientra
         $("scena-copertina").addEventListener("click", () => {
+            if (occupato) return;
             if (gioco.pos === "dentro") spostaDisco("meta");
             else if (gioco.pos === "meta") spostaDisco("dentro");
             else return;
@@ -595,7 +839,7 @@
         const disco = $("scena-disco");
         let presa = null;
         disco.addEventListener("pointerdown", (e) => {
-            if (!["meta", "mano", "piatto"].includes(gioco.pos)) return;
+            if (occupato || !["meta", "mano", "piatto"].includes(gioco.pos)) return;
             if (gioco.pos === "piatto" && gioco.braccioSu) {
                 aggiorna("✋ La puntina è ancora sul disco: riportala a riposo prima di togliere il disco");
                 return;
@@ -639,7 +883,7 @@
         const braccio = $("braccio");
         let tieneBraccio = false;
         braccio.addEventListener("pointerdown", (e) => {
-            if (gioco.pos !== "piatto") return;
+            if (occupato || gioco.pos !== "piatto") return;
             e.preventDefault();
             braccio.setPointerCapture(e.pointerId);
             tieneBraccio = true;
@@ -665,11 +909,15 @@
 
         $("accensione").addEventListener("click", accendiSpegni);
         $("salta").addEventListener("click", salta);
+        $("dischi-riserva").addEventListener("click", (e) => {
+            const b = e.target.closest(".riserva");
+            if (b) scegliDisco(Number(b.dataset.disco));
+        });
         $("gira-disco").addEventListener("click", () => { const j = altroLato(); if (j >= 0) scegliLato(j); });
         $("riponi").addEventListener("click", () => Modal.close($("vinyl-modal")));
         $("lati").addEventListener("click", (e) => {
-            const b = e.target.closest(".lato-btn");
-            if (b) scegliLato(Number(b.dataset.lato));
+            const b = e.target.closest("button");
+            if (b) b.dataset.disco ? scegliDisco(Number(b.dataset.disco)) : scegliLato(Number(b.dataset.lato));
         });
     }
 
@@ -693,14 +941,15 @@
 
         fermaAudio();
         const richiesta = ++richiestaModal;
-        const cover = Dati.url(disco.cover);
+        const cover = coverDi(disco);
+        discoAperto = disco;
 
         $('modal-title').textContent = disco.album;
         $('modal-artist').textContent = [disco.artista, disco.anno].filter(Boolean).join(" · ");
         $('modal-description').textContent = disco.descrizione || "Nessun aneddoto disponibile.";
         $('scena-cover').src = cover;
         $('scena-cover').alt = `Copertina di ${disco.album}`;
-        $('scena-etichetta').src = cover;
+        disegnaDentro(disco);
 
         // Tracklist (nascosta finché la puntina non è sul disco) e lati
         const infoContainer = document.querySelector('.modal-info');
@@ -708,6 +957,9 @@
         if (vecchia) vecchia.remove();
         const tracklist = creaTracklist(disco);
         if (tracklist) infoContainer.appendChild(tracklist);
+        // Anche i dischi di cui non ho ancora scritto le canzoni si possono prendere
+        for (let n = 1; n <= quantiDischi(disco); n++) if (!lati.some(l => l.disco === n)) lati.push({ disco: n, lato: "A", ul: null });
+        lati.sort((a, b) => a.disco - b.disco);
         impostaLato(0);
 
         // Video (se c'è un link YouTube o un .mp4): sotto la scheda
@@ -740,8 +992,7 @@
         preparaGioco();
     }
 
-    // Tracklist divisa per lato. I lati si scelgono dalla barra sopra (non dai tab),
-    // perché per cambiare lato bisogna togliere il disco dal giradischi.
+    // Tracklist divisa per lato: disco e lato si scelgono dalla barra sopra (disegnaLati).
     function creaTracklist(disco) {
         lati = [];
         if (!Array.isArray(disco.tracklist) || disco.tracklist.length === 0) return null;
@@ -775,7 +1026,7 @@
                 ul.appendChild(li);
             });
             liste.appendChild(ul);
-            lati.push({ disco: g.disco, lato: g.lato, ul });
+            lati.push({ disco: Number(g.disco) || 1, lato: g.lato, ul });
         });
 
         box.appendChild(liste);

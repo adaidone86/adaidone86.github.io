@@ -255,3 +255,29 @@ input, select, textarea { font-size: 16px; } /* evita lo zoom automatico su iPho
 .colonne { height: 120px; }
 
 .azioni + h2 { margin-top: 28px; }
+
+/* Scheda Canzoni: un disco per riga */
+#area-canzoni:not([hidden]) { display: block; }
+.canzoni { list-style: none; margin: 14px 0 0; padding: 0; }
+.canzoni li { display: grid; grid-template-columns: 170px 1fr; gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid #eee; }
+.canzone { position: relative; display: grid; grid-template-columns: 1fr 1.35fr 1.35fr 26px; gap: 14px; align-items: start; }
+.canzone + .canzone { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #ddd; }
+.canzone-altra { margin-top: 8px; }
+.canzoni-tutte { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 14px; font-size: 0.85rem; }
+.canzone-usa { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 0.85rem; cursor: pointer; }
+.canzone-usa input { width: 17px; height: 17px; margin: 0; accent-color: #1a1a1a; }
+.canzone-usa:has(input:disabled) { color: #aaa; cursor: default; }
+.canzone.spenta select, .canzone.spenta textarea { background: #f3f3f3; color: #999; }
+.canzone-togli { margin-top: 24px; padding: 4px; border: 0; background: none; color: var(--rosso); font-size: 1rem; cursor: pointer; }
+.canzone-disco strong, .canzone-disco small { display: block; }
+.canzone-disco small { color: #777; }
+.canzoni label > span { display: block; margin-bottom: 4px; font-size: 0.78rem; font-weight: 600; color: #666; }
+.canzoni select, .canzoni textarea { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--bordo); border-radius: 6px; background: #fff; font: inherit; font-size: 0.88rem; line-height: 1.45; }
+.canzoni textarea { resize: vertical; }
+.canzone-logo { display: block; max-width: 100%; width: 150px; height: 56px; margin-top: 8px; object-fit: contain; object-position: left center; }
+.canzone-senza { display: inline-block; margin-top: 8px; padding: 2px 8px; border: 1px dashed #bbb; border-radius: 20px; font-size: 0.75rem; color: #777; }
+.canzone-esito { display: block; margin-top: 6px; font-size: 0.8rem; color: #2e7d32; }
+.canzone-esito.errore { color: var(--rosso); }
+.canzoni li, .canzone { grid-template-columns: 1fr; gap: 8px; }
+.canzone-togli { position: absolute; top: -4px; right: 0; margin: 0; }
+.canzone + .canzone .canzone-togli { top: 8px; }
