@@ -1,7 +1,7 @@
 /**
  * HOME.JS - Solo le cose della Home (barra, footer, comparse e interruttore delle
  * versioni li gestisce layout.js):
- *  - la moneta gira verso la faccia del pulsante su cui passi (lato banana davanti / lato serio dietro)
+ *  - la moneta gira verso la faccia del pulsante su cui passi (lato libero davanti / lato serio dietro)
  *  - numeri e citazioni arrivano dai dati del sito (Firebase o file JSON, via Dati.carica)
  */
 document.addEventListener("DOMContentLoaded", () => {
@@ -49,6 +49,15 @@ document.addEventListener("DOMContentLoaded", () => {
         scrivi("num-vinili", n);
         scrivi("dato-vinili", `${n} dischi`);
     }).catch(() => { });
+
+    // --- Io e l'IA: ogni etichetta mostra il suo testo nel riquadro giallo ---
+    const etichetteIA = document.querySelectorAll("#ia-etichette button");
+    etichetteIA.forEach(btn => btn.addEventListener("click", () => {
+        etichetteIA.forEach(b => {
+            b.setAttribute("aria-pressed", String(b === btn));
+            document.getElementById("ia-" + b.dataset.ia).classList.toggle("attivo", b === btn);
+        });
+    }));
 
     // --- Ispirazione ---
     const citazione = document.getElementById("citazione");

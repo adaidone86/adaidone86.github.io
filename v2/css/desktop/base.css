@@ -52,7 +52,7 @@ img { max-width: 100%; }
 }
 .barra .contenitore { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-titoli); font-weight: 800; font-size: 1.15rem; color: var(--inchiostro); text-decoration: none; white-space: nowrap; }
-.logo .punto { width: 30px; height: 30px; border-radius: 50%; background: var(--giallo); display: grid; place-items: center; font-size: 1rem; }
+.logo .logo-img { width: 36px; height: 36px; display: block; }
 .menu { display: flex; align-items: center; gap: 26px; }
 .menu > a, .tendina > a { text-decoration: none; font-weight: 500; font-size: 0.95rem; color: var(--testo); position: relative; white-space: nowrap; }
 .menu > a::after, .tendina > a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--giallo-scuro); transform: scaleX(0); transition: transform 0.2s; }
@@ -219,9 +219,46 @@ section.bianco { background: var(--bianco); border-top: 1px solid var(--linea); 
 .chiusura h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 6px; }
 .chiusura .nota { margin: 0; }
 
-/* Lavoro: la scheda sull'intelligenza artificiale, a tutta larghezza sotto le competenze */
-.scheda-ia { margin-top: 18px; }
-.scheda-ia p { margin-bottom: 4px; }
+/* Lavoro: "Come lavoro", quattro passi numerati sotto le competenze */
+.metodo-titolo { font-size: 1.35rem; margin: 44px 0 16px; }
+.metodo-intro { margin: -6px 0 18px; color: var(--grigio); }
+.metodo-titolo i { color: var(--giallo-scuro); margin-right: 6px; }
+.metodo { list-style: none; margin: 0; padding: 0; }
+.metodo-numero { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 12px; border-radius: 50%; background: var(--giallo); color: var(--inchiostro); font-weight: 700; }
+.metodo h4 { font-size: 1.1rem; margin-bottom: 6px; }
+/* Tratteggi in movimento: da un passo al successivo, e dal 4 di nuovo all'1 ("Nuovo lavoro, si riparte") */
+.metodo-giro { position: relative; }
+.metodo .scheda { position: relative; }
+.metodo .scheda:not(:last-child)::before, .metodo .scheda:not(:last-child)::after { content: ""; position: absolute; }
+.metodo-ritorno svg { display: block; overflow: hidden; }
+.metodo-ritorno rect { fill: none; stroke: var(--giallo-scuro); stroke-width: 2; stroke-dasharray: 6 6; animation: giroTratto 0.9s linear infinite; }
+.metodo-ritorno::before { content: ""; position: absolute; }
+.metodo-ritorno span { position: absolute; padding: 5px 14px; border-radius: 999px; background: var(--giallo-chiaro); border: 1px solid #f3e1a0; color: var(--marrone); font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+.metodo-ritorno i { margin-right: 4px; }
+@keyframes giroTratto { to { stroke-dashoffset: -12px; } }
+@keyframes trattoDestra { to { background-position: 12px 0; } }
+@keyframes trattoGiu { to { background-position: 0 12px; } }
+.metodo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
+.metodo .scheda:not(:last-child)::before { left: calc(100% + 5px); top: 50%; width: 32px; height: 2px; background: linear-gradient(90deg, var(--giallo-scuro) 50%, transparent 50%) 0 0 / 12px 2px; animation: trattoDestra 0.9s linear infinite; }
+.metodo .scheda:not(:last-child)::after { left: calc(100% + 36px); top: calc(50% - 4px); border: 5px solid transparent; border-left: 7px solid var(--giallo-scuro); border-right: 0; }
+.metodo-ritorno { position: relative; height: 56px; margin: 8px calc((100% - 144px) / 8) 0; }
+.metodo-ritorno svg { width: 100%; height: 40px; }
+.metodo-ritorno rect { x: 5px; y: -40px; width: calc(100% - 10px); height: 78px; }
+.metodo-ritorno::before { left: 0; top: -6px; border: 5px solid transparent; border-bottom: 7px solid var(--giallo-scuro); border-top: 0; }
+.metodo-ritorno span { left: 50%; top: 38px; transform: translate(-50%, -50%); }
+/* Finestre strette: i passi vanno in colonna, come sul telefono */
+@media (max-width: 1000px) {
+    .metodo { display: grid; grid-template-columns: 1fr; gap: 40px; margin-right: 44px; }
+    .metodo .scheda:not(:last-child)::before { left: calc(50% - 1px); top: calc(100% + 5px); width: 2px; height: 24px; background: linear-gradient(var(--giallo-scuro) 50%, transparent 50%) 0 0 / 2px 12px; animation: trattoGiu 0.9s linear infinite; }
+    .metodo .scheda:not(:last-child)::after { left: calc(50% - 5px); top: calc(100% + 28px); border: 5px solid transparent; border-top: 7px solid var(--giallo-scuro); border-bottom: 0; }
+    .metodo-ritorno { position: absolute; right: 0; top: 60px; bottom: 60px; width: 38px; height: auto; margin: 0; }
+    .metodo-ritorno svg { width: 100%; height: 100%; }
+    .metodo-ritorno rect { x: -40px; y: 5px; width: 64px; height: calc(100% - 10px); animation-direction: reverse; }
+    .metodo-ritorno::before { left: -4px; top: 0; border: 5px solid transparent; border-right: 7px solid var(--giallo-scuro); border-left: 0; }
+    .metodo-ritorno span { left: 24px; top: 50%; writing-mode: vertical-rl; padding: 14px 5px; transform: translate(-50%, -50%) rotate(180deg); }
+    .metodo-ritorno i { margin: 0 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .metodo .scheda::before, .metodo-ritorno rect { animation: none !important; } }
 
 /* Pagina Privacy e link nel footer */
 .testo-privacy { max-width: 760px; }
@@ -230,3 +267,65 @@ section.bianco { background: var(--bianco); border-top: 1px solid var(--linea); 
 .testo-privacy p, .testo-privacy li { line-height: 1.65; }
 .testo-privacy ul { padding-left: 20px; }
 .piede-privacy { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Lavoro: sei schede di competenze */
+.griglia-competenze { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+/* Lavoro: esperienze come percorso. Scheda grande = azienda che mi ha assunto, schede piccole = dove mi ha mandato */
+.linea-tempo.lavoro-tempo { max-width: none; }
+.linea-tempo.lavoro-tempo > li { padding-bottom: 44px; }
+.linea-tempo.lavoro-tempo > li:last-child { padding-bottom: 0; }
+.azienda { background: #fff; border: 2px solid var(--giallo); border-radius: 18px; }
+/* la data sta fuori dalla scheda, in linea con il pallino */
+.lavoro-tempo > li > .periodo { display: block; height: 32px; line-height: 32px; margin-bottom: 8px; font-size: 0.95rem; }
+.azienda-logo { display: grid; place-items: center; }
+.azienda-logo img { width: auto; height: auto; }
+.azienda-tipo { display: inline-block; margin-right: 10px; padding: 3px 12px; border-radius: 999px; background: var(--inchiostro); color: var(--giallo); font-size: 0.78rem; font-weight: 600; }
+.azienda h3 { margin-top: 8px; }
+.azienda p { margin: 0; }
+.rami { position: relative; }
+.rami-titolo { position: relative; padding: 5px 16px; border-radius: 999px; background: var(--giallo-chiaro); border: 1px solid #f3e1a0; color: var(--marrone); font-size: 0.85rem; font-weight: 600; }
+.linea-tempo .rami-lista { position: relative; list-style: none; padding: 0; }
+.linea-tempo .rami-lista li { position: relative; margin: 0; padding: 18px; background: var(--carta); border: 1px solid var(--linea); border-radius: 14px; }
+.cliente-logo { display: flex; align-items: center; height: 54px; margin-bottom: 10px; }
+.cliente-logo img { width: auto; height: auto; max-width: 130px; max-height: 54px; mix-blend-mode: multiply; }
+.rami-lista h4 { font-size: 1rem; margin: 0 0 2px; }
+.cliente-periodo { font-size: 0.82rem; font-weight: 600; color: var(--giallo-scuro); }
+.linea-tempo .rami-lista p { margin: 6px 0 0; font-size: 0.92rem; }
+.rami::before, .rami-lista::before, .rami-lista::after, .rami-lista li::before, .rami-lista li::after { position: absolute; }
+.azienda { display: grid; grid-template-columns: 314px 1fr; gap: 36px; align-items: center; padding: 24px 28px; }
+.azienda-logo img { max-width: 310px; max-height: 175px; }
+/* azienda a sinistra, posti in cui mi ha mandato a destra */
+.con-rami { display: grid; grid-template-columns: 370px 1fr; column-gap: 64px; }
+.con-rami > .periodo { grid-column: 1 / -1; }
+.con-rami .azienda { grid-template-columns: 1fr; align-content: center; gap: 20px; }
+.rami { align-self: center; }
+.rami-titolo { display: inline-block; }
+.rami::before { content: ""; left: -58px; top: 16px; width: 48px; height: 2px; background: linear-gradient(90deg, var(--giallo-scuro) 50%, transparent 50%) 0 0 / 12px 2px; animation: trattoDestra 0.9s linear infinite; }
+.rami-titolo::before { content: ""; position: absolute; left: -12px; top: calc(50% - 5px); border: 5px solid transparent; border-left: 7px solid var(--giallo-scuro); border-right: 0; }
+.linea-tempo .rami-lista { display: grid; gap: 14px; margin: 14px 0 0; padding-left: 58px; }
+.linea-tempo .rami-lista li { display: grid; grid-template-columns: 130px 1fr; gap: 22px; align-items: center; }
+.cliente-logo { justify-content: center; margin: 0; }
+.linea-tempo .rami-lista li:has(.cliente-tramite) { grid-template-columns: 130px 1fr 112px; }
+.cliente-tramite { display: grid; justify-items: center; gap: 6px; padding-left: 18px; border-left: 1px solid var(--linea); font-size: 0.82rem; color: var(--grigio); }
+.cliente-tramite img { width: 92px; height: auto; mix-blend-mode: multiply; }
+/* dal titolo il tratteggio scende e gira verso ogni scheda */
+.rami-lista li::after { content: ""; left: -35px; top: -15px; width: 2px; height: calc(100% + 15px); background: linear-gradient(var(--giallo-scuro) 50%, transparent 50%) 0 0 / 2px 12px; animation: trattoGiu 0.9s linear infinite; }
+.rami-lista li:last-child::after { height: calc(50% + 15px); }
+.rami-lista li::before { content: ""; left: -34px; top: 50%; width: 24px; height: 2px; background: linear-gradient(90deg, var(--giallo-scuro) 50%, transparent 50%) 0 0 / 12px 2px; animation: trattoDestra 0.9s linear infinite; }
+.cliente-logo::before { content: ""; position: absolute; left: -11px; top: calc(50% - 4px); border: 5px solid transparent; border-left: 7px solid var(--giallo-scuro); border-right: 0; }
+/* finestre strette: azienda sopra, posti sotto */
+@media (max-width: 1000px) {
+    .con-rami { display: block; }
+    .con-rami .azienda { grid-template-columns: 200px 1fr; }
+    .azienda-logo img { max-width: 180px; }
+    .rami { padding-top: 24px; }
+    .rami::before { left: 23px; top: 0; width: 2px; height: 24px; background: linear-gradient(var(--giallo-scuro) 50%, transparent 50%) 0 0 / 2px 12px; animation: trattoGiu 0.9s linear infinite; }
+    .rami-titolo::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rami::before, .rami-lista::before, .rami-lista::after, .rami-lista li::before, .rami-lista li::after { animation: none !important; } }
+/* loghi nelle etichette delle competenze */
+.griglia-competenze .etichette span { display: inline-flex; align-items: center; gap: 7px; }
+.griglia-competenze .etichette img { width: 18px; height: 18px; object-fit: contain; }
+.griglia-competenze .etichette i { width: 18px; text-align: center; color: var(--giallo-scuro); }
+.griglia-competenze .etichette .forte img { width: 22px; height: 22px; padding: 2px; border-radius: 50%; background: #fff; }

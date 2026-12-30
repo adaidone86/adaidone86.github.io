@@ -4,7 +4,7 @@
 /* ============================================================
    HOME.CSS - Solo le parti della Home (barra, footer, pulsanti, linea del tempo,
    etichette… sono in base.css): apertura con la moneta, Chi sono, numeri,
-   lato serio, lato banana, ispirazione e contatti.
+   lato serio, lato libero, ispirazione e contatti.
    ============================================================ */
 
 /* ---------- Apertura ---------- */
@@ -40,7 +40,7 @@
 /* ---------- Lato serio ---------- */
 .competenze h3 { font-size: 1.05rem; margin-bottom: 12px; }
 
-/* ---------- Lato banana: card degli hobby ---------- */
+/* ---------- Lato libero: card degli hobby ---------- */
 .hobby {
     background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); overflow: hidden;
     text-decoration: none; display: flex; flex-direction: column;
@@ -119,9 +119,21 @@
 
 /* Sezione "Io e l'IA" */
 .ia-griglia { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.ia-scheda .ia-studio { margin: 0 0 12px; }
 .ia-lista { margin: 4px 0 0; padding-left: 18px; color: var(--grigio); font-size: 0.95rem; line-height: 1.55; }
 .ia-lista li { margin-bottom: 8px; }
 .ia-lista strong { color: var(--inchiostro); }
 .ia-regola { margin-top: 18px; }
 .ia-regola .etichette { margin: 0; }
+/* I testi stanno tutti nella stessa cella: il riquadro ha sempre l'altezza del più lungo e non salta */
+.ia-testi { display: grid; margin-bottom: 14px; }
+.ia-testi p { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity 0.25s; }
+.ia-testi p.attivo { opacity: 1; visibility: visible; }
+.ia-regola button { padding: 6px 12px; border-radius: 999px; background: var(--carta); border: 1px solid var(--linea); color: inherit; font: inherit; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+.ia-regola button:hover { border-color: var(--inchiostro); }
+.ia-regola button:focus-visible { outline: 2px solid var(--inchiostro); outline-offset: 2px; }
+.ia-regola button[aria-pressed="true"] { background: var(--inchiostro); color: var(--giallo); border-color: var(--inchiostro); }
 .ia-griglia { grid-template-columns: 1fr; }
+
+/* Lato serio: rimando alle altre competenze */
+.etichette span.altro { background: none; border-style: dashed; color: var(--grigio); font-style: italic; }

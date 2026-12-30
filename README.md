@@ -17,7 +17,7 @@ Tutte le pagine di v2 hanno lo stesso stile (restyling): barra in alto, testata 
 - Barra in alto, testata della pagina, popup della citazione e footer sono scritti UNA volta in v2/js/layout.js.
   Ogni pagina indica solo cosa cambia, con attributi sul <body>, e richiama layout.js subito dopo:
     <body data-pagina="trekking"
-          data-etichetta="🍌 Il lato banana"
+          data-etichetta="🍌 Il lato libero"
           data-titolo="Trekking"
           data-sottotitolo="Sentieri, vette e natura: il mio diario di cammino."
           data-retro="../img/trekking/trekking.jpg"

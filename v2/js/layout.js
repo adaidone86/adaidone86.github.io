@@ -10,7 +10,7 @@
  *   data-pagina      = nome della pagina (index, lavoro, trekking, vinili, setteh, bacheca)
  *   data-titolo      = titolo grande della testata (es. "Trekking")
  *   data-sottotitolo = frase sotto il titolo
- *   data-etichetta   = etichetta sopra il titolo (es. "🍌 Il lato banana")
+ *   data-etichetta   = etichetta sopra il titolo (es. "🍌 Il lato libero")
  *   data-retro       = immagine sul retro della moneta
  *   data-retro-alt   = descrizione dell'immagine del retro
  *   data-testata     = "no" per non disegnare la testata (la pagina ne ha una sua)
@@ -76,14 +76,14 @@
     const barraHTML = `
 <header class="barra">
     <div class="contenitore">
-        <a class="logo" href="index.html" title="Torna alla Home"><span class="punto">🍌</span> Antonino Daidone</a>
+        <a class="logo" href="index.html" title="Torna alla Home"><img class="logo-img" src="../img/ico/logo-ad.png" alt="" width="36" height="36"> Antonino Daidone</a>
         <nav class="menu" aria-label="Menu principale">
             <a href="${ancora("chi-sono")}">Chi sono</a>
+            <a href="lavoro.html"${attiva(pagina === "lavoro")}>Lavoro</a>
             <div class="tendina">
                 <a href="${ancora("tempo-libero")}"${nelTempoLibero ? ' class="attiva"' : ""}>Tempo libero <i class="fa-solid fa-chevron-down freccina"></i></a>
                 <div class="tendina-voci">${vociTempoLibero}</div>
             </div>
-            <a href="lavoro.html"${attiva(pagina === "lavoro")}>Lavoro</a>
             ${home ? "" : `<button class="btn-icona" id="btn-random-quote" title="Un'ispirazione a caso" aria-label="Un'ispirazione a caso"><i class="fa-solid fa-lightbulb"></i></button>`}
             <a href="${ancora("contatti")}" class="pillola">Contattami</a>
             <button class="btn-icona menu-telefono" id="menu-telefono" aria-label="Apri il menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
@@ -91,8 +91,8 @@
     </div>
     <nav class="pannello-telefono" id="pannello-telefono" aria-label="Menu" hidden>
         <a href="${ancora("chi-sono")}">Chi sono</a>
-        ${vociTempoLibero}
         <a href="lavoro.html"${attiva(pagina === "lavoro")}>💼 Lavoro</a>
+        ${vociTempoLibero}
         <a href="${ancora("contatti")}">✉️ Contatti</a>
     </nav>
 </header>`;
