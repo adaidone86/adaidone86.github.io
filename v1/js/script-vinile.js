@@ -75,7 +75,7 @@ async function caricaCollezioneAutonoma() {
         const promesseDati = cartelle
             .filter(item => item.type === "dir")
             .map(item => {
-                return fetch(`../img/vinile/${item.name}/info.json`)
+                return fetch(`img/vinile/${item.name}/info.json`)
                     .then(res => res.json())
                     .then(dati => ({
                         dati: dati,

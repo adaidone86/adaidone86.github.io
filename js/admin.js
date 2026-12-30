@@ -16,8 +16,6 @@
     const aIso = (it) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(it || ""); return m ? `${m[3]}-${m[2]}-${m[1]}` : ""; };
     const daIso = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : ""; };
     const comeLista = (x) => Array.isArray(x) ? x.filter(Boolean) : (x && typeof x === "object" ? Object.values(x) : []);
-    const slug = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
-        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "voce";
 
     // Toglie i campi vuoti (Firebase non accetta undefined; null = cancella il campo)
     function pulisci(obj) {
@@ -29,17 +27,6 @@
             out[k] = v;
         }
         return out;
-    }
-
-    // Firebase non accetta "/" nei nomi dei campi: "km/dislivello" diventa "km_dislivello"
-    function chiaviPerFirebase(o) {
-        if (Array.isArray(o)) return o.map(chiaviPerFirebase);
-        if (o && typeof o === "object") {
-            const out = {};
-            for (const [k, v] of Object.entries(o)) out[k.replace(/[\/.#$\[\]]/g, "_")] = chiaviPerFirebase(v);
-            return out;
-        }
-        return o;
     }
 
     const stato = {
@@ -221,7 +208,11 @@
                 ${campo("Titolo *", input("f-titolo", t.titolo, 'required maxlength="150"'), "largo")}
                 ${campo("Luogo *", input("f-luogo", t.luogo, 'required maxlength="100"'))}
                 ${campo("Icona", input("f-icona", t.icona || "fa-mountain", 'list="lista-icone"') + `<i id="anteprima-icona" class="fa-solid ${esc(t.icona || "fa-mountain")}"></i>`, "con-icona")}
+                ${campo("Latitudine (per la cartina)", input("f-lat", t.lat, 'type="number" step="any" min="-90" max="90" placeholder="es. 43.853"'))}
+                ${campo("Longitudine (per la cartina)", input("f-lon", t.lon, 'type="number" step="any" min="-180" max="180" placeholder="es. 11.238"'))}
             </div>
+            <p class="nota">🗺️ Su Google Maps: clic destro sul punto, il primo numero è la latitudine, il secondo la longitudine.
+               Se li lasci vuoti vale la posizione di <code>dati/trekking/coordinate.json</code>; se manca anche lì, l'uscita non compare sulla cartina.</p>
 
             <div class="solo-giornaliero griglia" ${viaggio ? "hidden" : ""}>
                 ${campo("Data", input("f-data", aIso(t.data), 'type="date"'))}
@@ -275,6 +266,8 @@
             titolo: $("f-titolo").value.trim(),
             luogo: $("f-luogo").value.trim(),
             icona: $("f-icona").value.trim(),
+            lat: num($("f-lat").value),
+            lon: num($("f-lon").value),
             descrizione_breve: $("f-breve").value.trim(),
             descrizione: $("f-descrizione").value.trim(),
             guida_nome: $("f-guida-nome").value.trim() || "-",
@@ -448,25 +441,19 @@
     async function importa(raccolta) {
         const esito = $("esito-importa");
         try {
-            const elenco = await Dati.daFile(raccolta);
+            const copia = await Dati.backup();
+            const oggetto = copia[raccolta];
+            const quanti = Object.keys(oggetto || {}).length;
+            if (!quanti) throw new Error(`Nel backup non ci sono ${raccolta}.`);
+            const delGiorno = copia.creato ? ` del ${new Date(copia.creato).toLocaleDateString("it-IT")}` : "";
             const esistenti = await stato.db.ref(raccolta).get();
             if (esistenti.exists()) {
                 const n = Object.keys(esistenti.val()).length;
-                if (!confirm(`Nel database ci sono già ${n} ${raccolta}.\nSostituirli con i ${elenco.length} del file? (quelli aggiunti da qui andrebbero persi)`)) return;
+                if (!confirm(`Nel database ci sono già ${n} ${raccolta}.\nSostituirli con i ${quanti} del backup${delGiorno}? (quelli aggiunti o cambiati dopo andrebbero persi)`)) return;
             }
-            const usati = new Set();
-            const oggetto = {};
-            elenco.forEach((el, i) => {
-                let chiave = raccolta === "vinili" ? (el.cartella || slug(`${el.artista}-${el.album}`))
-                    : raccolta === "trekking" ? slug(`${el.titolo}-${el.data || el.date?.da || ""}`)
-                    : slug(`${el.autore}-${i + 1}`);
-                while (usati.has(chiave)) chiave += "-x";
-                usati.add(chiave);
-                oggetto[chiave] = pulisci(chiaviPerFirebase({ ...el, aggiornato: Date.now() }));
-            });
             await stato.db.ref(raccolta).set(oggetto);
             esito.className = "esito ok";
-            esito.textContent = `Importati ${elenco.length} ${raccolta} ✓ — il sito ora li legge dal database.`;
+            esito.textContent = `Ripristinati ${quanti} ${raccolta} dal backup${delGiorno} ✓`;
         } catch (e) {
             esito.className = "esito errore";
             esito.textContent = messaggioErrore(e);
@@ -475,15 +462,15 @@
     }
 
     async function backup() {
-        const copia = {};
+        const copia = { creato: new Date().toISOString() };
         for (const r of Object.keys(RACCOLTE)) {
             const snap = await stato.db.ref(r).get();
             copia[r] = snap.val() || {};
         }
-        const blob = new Blob([JSON.stringify(copia, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify(copia, null, 1)], { type: "application/json" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = `backup-sito-${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = "backup.json" /* stesso nome e formato di dati/backup.json: basta metterlo al suo posto */;
         a.click();
         URL.revokeObjectURL(a.href);
     }
@@ -527,7 +514,7 @@
         if (!window.FIREBASE_CONFIG) {
             avviso(`<strong>Firebase non è ancora collegato.</strong><br>
                 Incolla la configurazione del progetto in <code>js/firebase-config.js</code>
-                (istruzioni nel README, sezione “FIREBASE”). Finché non lo fai, il sito usa i file JSON.`);
+                (istruzioni nel README, sezione “FIREBASE”). Finché non lo fai, il sito usa il backup.`);
             return;
         }
 

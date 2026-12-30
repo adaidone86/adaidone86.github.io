@@ -1,7 +1,5 @@
 import os
 import json
-import subprocess
-import sys
 import urllib.request
 import urllib.parse
 
@@ -119,7 +117,10 @@ for v in vinili:
     folder_path = os.path.join("img", "vinile", nome_cartella)
     os.makedirs(folder_path, exist_ok=True)
 
-    info_path = os.path.join(folder_path, "info.json")
+    # Gli info.json li usa solo la versione 1, le copertine tutte e due
+    info_folder = os.path.join("v1", "img", "vinile", nome_cartella)
+    os.makedirs(info_folder, exist_ok=True)
+    info_path = os.path.join(info_folder, "info.json")
     if os.path.exists(info_path) and not SOVRASCRIVI_JSON and not DOWNLOAD_COVERS:
         print(f"⏭️ {album_nome.ljust(30)} | info.json già presente: lasciato com'è")
         continue
@@ -163,5 +164,4 @@ for v in vinili:
 
 print("\n✨ Procedura completata con successo!")
 
-# Aggiorna l'elenco unico usato dalla pagina (dati/vinili/vinili.json)
-subprocess.run([sys.executable, os.path.join(SITO, "py", "indice-vinili.py")], check=False)
+print("Ora aggiungi i vinili nuovi dalla pagina admin: il sito legge il database, non gli info.json.")

@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let listaFrasi = [];
 
-    // Dal database (se Firebase è configurato) oppure da dati/citazioni/citazioni.json
+    // Dal database (se Firebase è configurato) oppure da dati/backup.json
     Dati.carica('citazioni')
         .then(({ elenco }) => { listaFrasi = elenco.filter(c => c && c.frase); })
         .catch(err => console.error("Errore caricamento citazioni:", err));

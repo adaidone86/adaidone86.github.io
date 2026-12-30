@@ -1,0 +1,3974 @@
+{
+ "creato": "2026-12-30T14:03:54+01:00",
+ "vinili": {
+  "abc": {
+   "aggiornato": 1797878635449,
+   "album": "ABC",
+   "anno": "1970",
+   "artista": "Jackson 5",
+   "cartella": "abc",
+   "cover": "img/vinile/abc/cover.jpg",
+   "descrizione": "L'energia contagiosa di un giovanissimo Michael Jackson.",
+   "genere": "R&B/Soul",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "The Love You Save"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "One More Chance"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "ABC"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "2-4-6-8"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "(Come 'Round Here) I'm the One You Need"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Don't Know Why I Love You"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Never Had a Dream Come True"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "True Love Can Be Beautiful"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "La La (Means I Love You)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "I'll Bet You"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "I Found That Girl"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "The Young Folks"
+    }
+   ]
+  },
+  "adele-21": {
+   "aggiornato": 1797878635449,
+   "album": "21",
+   "anno": "2011",
+   "artista": "Adele",
+   "cartella": "adele-21",
+   "cover": "img/vinile/adele-21/cover.jpg",
+   "descrizione": "Emozioni crude e una potenza vocale senza precedenti.",
+   "genere": "Pop soul",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Rolling in the Deep"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Rumour Has It"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Turning Tables"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Don't You Remember"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Set Fire to the Rain"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "He Won't Go"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Take It All"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "I'll Be Waiting"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "One and Only"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Lovesong"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Someone Like You"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "I Found a Boy"
+    }
+   ]
+  },
+  "am": {
+   "aggiornato": 1797878635449,
+   "album": "AM",
+   "anno": "2013",
+   "artista": "Arctic Monkeys",
+   "cartella": "am",
+   "cover": "img/vinile/am/cover.jpg",
+   "descrizione": "Riff magnetici e un sound notturno e sexy.",
+   "genere": "Indie rock",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Do I Wanna Know?"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "R U Mine?"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "One for the Road"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Arabella"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "I Want It All"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "No. 1 Party Anthem"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Mad Sounds"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Fireside"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Why'd You Only Call Me When You're High?"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Snap Out of It"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Knee Socks"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "I Wanna Be Yours"
+    }
+   ]
+  },
+  "appetite-for-destruction": {
+   "aggiornato": 1797878635449,
+   "album": "Appetite for destruction",
+   "anno": "1987",
+   "artista": "Guns N' Roses",
+   "cartella": "appetite-for-destruction",
+   "cover": "img/vinile/appetite-for-destruction/cover.jpg",
+   "descrizione": "Energia pura, il miglior album d'esordio hard rock di sempre.",
+   "genere": "Hard rock",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Appetite for Destruction"
+    }
+   ]
+  },
+  "at-last": {
+   "aggiornato": 1797878635449,
+   "album": "At Last!",
+   "anno": "1960",
+   "artista": "Etta James",
+   "cartella": "at-last",
+   "cover": "img/vinile/at-last/cover.jpg",
+   "descrizione": "La voce definitiva del blues e dell'R&B classico.",
+   "genere": "R&B / Blues",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Anything To Say You're Mine"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "My Dearest Darling"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Trust In Me"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "A Sunday Kind of Love"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Tough Mary"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "I Just Want To Make Love To You"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "At Last"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "All I Could Do Was Cry"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Stormy Weather"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Girl of My Dreams"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "My Heart Cries (feat. Harvey Fuqua)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Spoonful"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 13,
+     "titolo": "It's a Crying Shame"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 14,
+     "titolo": "If I Can't Have You (feat. Harvey Fuqua)"
+    }
+   ]
+  },
+  "back-in-black": {
+   "aggiornato": 1797878635449,
+   "album": "Back in Black",
+   "anno": "1980",
+   "artista": "AC/DC",
+   "cartella": "back-in-black",
+   "cover": "img/vinile/back-in-black/cover.jpg",
+   "descrizione": "Un muro di suono dedicato alla memoria di Bon Scott.",
+   "genere": "Hard rock",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Hells Bells"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Shoot to Thrill"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "What Do You Do for Money Honey"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Givin the Dog a Bone"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Let Me Put My Love Into You"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Back In Black"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "You Shook Me All Night Long"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Have a Drink On Me"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Shake a Leg"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Rock and Roll Ain't Noise Pollution"
+    }
+   ]
+  },
+  "back-to-black-amy": {
+   "aggiornato": 1797878635449,
+   "album": "Back To Black",
+   "anno": "2006",
+   "artista": "Amy Winehouse",
+   "cartella": "back-to-black-amy",
+   "cover": "img/vinile/back-to-black-amy/cover.jpg",
+   "descrizione": "Un'anima tormentata e una voce jazz prestata al soul moderno.",
+   "genere": "Contemporary R&B",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Rehab"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "You Know I'm No Good"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Me & Mr. Jones"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Just Friends"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Back to Black"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Love Is a Losing Game"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Tears Dry On Their Own"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Wake Up Alone"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Some Unholy War"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "He Can Only Hold Her"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Addicted"
+    }
+   ]
+  },
+  "bad": {
+   "aggiornato": 1797878635449,
+   "album": "Bad",
+   "anno": "1987",
+   "artista": "Michael Jackson",
+   "cartella": "bad",
+   "cover": "img/vinile/bad/cover.jpg",
+   "descrizione": "Il re del pop al suo apice creativo dopo Thriller.",
+   "genere": "Pop / Dance",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Bad"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "The Way You Make Me Feel"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Speed Demon"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Liberian Girl"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Just Good Friends"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Another Part of Me"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Man In the Mirror"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "I Just Can't Stop Loving You"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Dirty Diana"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Smooth Criminal"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Leave Me Alone"
+    }
+   ]
+  },
+  "black-holes": {
+   "aggiornato": 1797878635449,
+   "album": "Black Holes & Revelations",
+   "anno": "2006",
+   "artista": "Muse",
+   "cartella": "black-holes",
+   "cover": "img/vinile/black-holes/cover.jpg",
+   "descrizione": "Un mix epico di rock, elettronica e fantascienza.",
+   "genere": "Rock alternativo",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Take a Bow"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Starlight"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Supermassive Black Hole"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Map of the Problematique"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Soldier's Poem"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Invincible"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Assassin"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Exo-Politics"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "City of Delusion"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Hoodoo"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Knights of Cydonia"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Glorious (Bonus Track)"
+    }
+   ]
+  },
+  "blizzard-of-ozz": {
+   "aggiornato": 1797878635449,
+   "album": "Blizzard of Ozz",
+   "anno": "1980",
+   "artista": "Ozzy Osbourne",
+   "cartella": "blizzard-of-ozz",
+   "cover": "img/vinile/blizzard-of-ozz/cover.jpg",
+   "descrizione": "L'inizio della carriera solista del Principe delle Tenebre.",
+   "genere": "Heavy metal",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "I Don't Know"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Crazy Train"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Goodbye to Romance"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Dee"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Suicide Solution"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Mr. Crowley"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "No Bone Movies"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Revelation (Mother Earth)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Steal Away (The Night)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "You Looking at Me, Looking at You"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Goodbye to Romance (2010 Guitar & Vocal Mix)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "RR (Outtake from \"Blizzard of Ozz\" Sessions)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 13,
+     "titolo": "I Don't Know (Live from Blizzard of Ozz Tour)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 14,
+     "titolo": "Crazy Train (Live from Blizzard of Ozz Tour)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 15,
+     "titolo": "Mr. Crowley (Live from Blizzard of Ozz Tour)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 16,
+     "titolo": "Revelation (Mother Earth) [Live from Blizzard of Ozz Tour]"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 17,
+     "titolo": "Steal Away (The Night) [Live from Blizzard of Ozz Tour]"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 18,
+     "titolo": "Suicide Solution (Live from Blizzard of Ozz Tour)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 19,
+     "titolo": "You Said It All (Live)"
+    }
+   ]
+  },
+  "broken-by-desire": {
+   "aggiornato": 1797878635449,
+   "album": "Broken By Desire",
+   "anno": "2023",
+   "artista": "Lewis Capaldi",
+   "cartella": "broken-by-desire",
+   "cover": "img/vinile/broken-by-desire/cover.jpg",
+   "descrizione": "Canzoni d'amore struggenti e sincerità disarmante.",
+   "genere": "Pop/Soul",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Forget Me"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Wish You The Best"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Pointless"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Heavenly Kind Of State Of Mind"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Haven't You Ever Been In Love Before?"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Love The Hell Out Of You"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Burning"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Any Kind Of Life"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "The Pretender"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Leave Me Slowly"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "How This Ends"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "How I'm Feeling Now"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 13,
+     "titolo": "How I'm Feeling Now (Orchestral Version)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 14,
+     "titolo": "Burning (Orchestral Version)"
+    }
+   ]
+  },
+  "chaos-in-bloom": {
+   "aggiornato": 1797878635449,
+   "album": "Chaos In Bloom",
+   "anno": "2022",
+   "artista": "Goo Goo Dolls",
+   "cartella": "chaos-in-bloom",
+   "cover": "img/vinile/chaos-in-bloom/cover.jpg",
+   "descrizione": "Il ritorno alle sonorità rock più classiche della band.",
+   "genere": "Rock Alternativo"
+  },
+  "corinne-bailey-rae": {
+   "aggiornato": 1797878635449,
+   "album": "Corinne Bailey Rae",
+   "anno": "2006",
+   "artista": "Corinne Bailey Rae",
+   "cartella": "corinne-bailey-rae",
+   "cover": "img/vinile/corinne-bailey-rae/cover.jpg",
+   "descrizione": "Soul delicato e solare, perfetto per il relax.",
+   "genere": "R&B",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Like a Star"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Enchantment"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Put Your Records On"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Till It Happens to You"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Trouble Sleeping"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Call Me When You Get This"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Choux Pastry Heart"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Breathless"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "I'd Like To"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Butterfly"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Seasons Change"
+    }
+   ]
+  },
+  "divinely-uninspired": {
+   "aggiornato": 1797878635449,
+   "album": "Divinely Uninspired",
+   "anno": "2019",
+   "artista": "Lewis Capaldi",
+   "cartella": "divinely-uninspired",
+   "cover": "img/vinile/divinely-uninspired/cover.jpg",
+   "descrizione": "L'esordio record del re delle ballate moderne.",
+   "genere": "Pop/Soul",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Grace (Instrumental)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Bruises (Instrumental)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Hold Me While You Wait (Instrumental)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Slide Away (Instrumental)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Maybe (Instrumental)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Forever (Instrumental)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "One (Instrumental)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Don't Get Me Wrong (Instrumental)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Hollywood (Instrumental)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Lost on You (Instrumental)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Fade (Instrumental)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Headspace (Instrumental)"
+    }
+   ]
+  },
+  "dizzy-up-the-girl": {
+   "aggiornato": 1797878635449,
+   "album": "Dizzy Up the Girl",
+   "anno": "1998",
+   "artista": "Goo Goo Dolls",
+   "cartella": "dizzy-up-the-girl",
+   "cover": "img/vinile/dizzy-up-the-girl/cover.jpg",
+   "descrizione": "Contiene la celeberrima Iris, un pezzo di storia degli anni '90.",
+   "genere": "Rock alternativo",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Dizzy"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Slide"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Broadway"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "January Friend"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Black Balloon"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Bullet Proof"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Amigone"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "All Eyes on Me"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Full Forever"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Acoustic #3"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Iris"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Extra Pale"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 13,
+     "titolo": "Hate This Place"
+    }
+   ]
+  },
+  "dont-play-that-song": {
+   "aggiornato": 1797878635449,
+   "album": "Don'T Play That Song",
+   "anno": "1962",
+   "artista": "King E. Ben",
+   "cartella": "dont-play-that-song",
+   "cover": "img/vinile/dont-play-that-song/cover.jpg",
+   "descrizione": "Puro soul anni '60, un classico intramontabile.",
+   "genere": "Soul",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Don't Play That Song (You Lied)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Ecstasy"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "On the Horizon"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Show Me the Way"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Here Comes the Night"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "First Taste of Love"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Stand By Me"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Yes"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Young Boy Blues"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "The Hermit of Misty Mountain"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "I Promise Love"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Brace Yourself"
+    }
+   ]
+  },
+  "earth-wind-fire-hits": {
+   "aggiornato": 1797878635449,
+   "album": "Greatest Hits Vol 1",
+   "anno": "1978",
+   "artista": "Earth, Wind & Fire",
+   "cartella": "earth-wind-fire-hits",
+   "cover": "img/vinile/earth-wind-fire-hits/cover.jpg",
+   "descrizione": "Il groove assoluto che ha fatto ballare il mondo intero.",
+   "genere": "R&B",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Shining Star"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "That's the Way of the World"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "September"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Can't Hide Love"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Got to Get You Into My Life"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Sing a Song"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Gratitude"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Serpentine Fire"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Fantasy"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Kalimba Story"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Mighty Mighty"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Reasons"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 13,
+     "titolo": "Saturday Nite"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 14,
+     "titolo": "Let's Groove"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 15,
+     "titolo": "Boogie Wonderland (with The Emotions)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 16,
+     "titolo": "After the Love Has Gone"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 17,
+     "titolo": "Getaway"
+    }
+   ]
+  },
+  "fallen": {
+   "aggiornato": 1797878635449,
+   "album": "Fallen",
+   "anno": "2003",
+   "artista": "Evanescence",
+   "cartella": "fallen",
+   "cover": "img/vinile/fallen/cover.jpg",
+   "descrizione": "Gothic rock potente con la voce angelica di Amy Lee.",
+   "genere": "Nu metal",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Going Under"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Bring Me to Life"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Everybody's Fool"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "My Immortal"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Haunted"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Tourniquet"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Imaginary"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Taking Over Me"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Hello"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "My Last Breath"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Whisper"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "My Immortal (Band Version)"
+    }
+   ]
+  },
+  "franz-ferdinand": {
+   "aggiornato": 1797878635449,
+   "album": "Franz Ferdinand",
+   "anno": "2004",
+   "artista": "Franz Ferdinand",
+   "cartella": "franz-ferdinand",
+   "cover": "img/vinile/franz-ferdinand/cover.jpg",
+   "descrizione": "Il disco che ha fatto ballare tutta l'Europa indie.",
+   "genere": "Indie rock",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Jacqueline"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Tell Her Tonight"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Take Me Out"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "The Dark of the Matinée"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Auf Achse"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Cheating On You"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "This Fire"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Darts of Pleasure"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Michael"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Come On Home"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "40'"
+    }
+   ]
+  },
+  "from-the-fires": {
+   "aggiornato": 1797878635449,
+   "album": "From The Fires",
+   "anno": "2017",
+   "artista": "Greta Van Fleet",
+   "cartella": "from-the-fires",
+   "cover": "img/vinile/from-the-fires/cover.jpg",
+   "descrizione": "Il ritorno del rock classico con una voce che ricorda i Led Zeppelin.",
+   "genere": "Hard rock",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Safari Song"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Edge of Darkness"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Flower Power"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "A Change is Gonna Come"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Highway Tune"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Meet On the Ledge"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Talk On the Street"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Black Smoke Rising"
+    }
+   ]
+  },
+  "from-zero": {
+   "aggiornato": 1797878635449,
+   "album": "From Zero",
+   "anno": "2024",
+   "artista": "Linkin Park",
+   "cartella": "from-zero",
+   "cover": "img/vinile/from-zero/cover.jpg",
+   "descrizione": "Il nuovo inizio dopo anni di silenzio.",
+   "genere": "Alternative metal",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Papercut"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "One Step Closer"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "With You"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Points of Authority"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Crawling"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Runaway"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "By Myself"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "In the End"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "A Place for My Head"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Forgotten"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Cure for the Itch"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Pushing Me Away"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 13,
+     "titolo": "High Voltage (Bonus Track)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 14,
+     "titolo": "My December (Bonus Track)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 15,
+     "titolo": "Pts.Of.Athrty (The Crystal Method Remix)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 16,
+     "titolo": "Papercut (Live at Milton Keynes)"
+    }
+   ]
+  },
+  "genius-sings-the-blues": {
+   "aggiornato": 1797878635449,
+   "album": "Genius Sings The Blues",
+   "anno": "1961",
+   "artista": "Ray Charles",
+   "cartella": "genius-sings-the-blues",
+   "cover": "img/vinile/genius-sings-the-blues/cover.jpg",
+   "descrizione": "Ray Charles nel suo elemento naturale: il blues.",
+   "genere": "R&B / Blues / Soul",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Early In the Mornin'"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Hard Times (No One Knows Better Than I)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "The Midnight Hour"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "(Night Time Is) The Right Time"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Feelin' Sad"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Ray's Blues"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "I'm Movin' On (Stereo Version)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "I Believe to My Soul"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Nobody Cares"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Mr. Charles' Blues"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Some Day Baby (LP Version)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "I Wonder Who"
+    }
+   ]
+  },
+  "ho-cambiato-tante-case": {
+   "aggiornato": 1797878635449,
+   "album": "Ho Cambiato Tante Case",
+   "anno": "2021",
+   "artista": "Tiromancino",
+   "cartella": "ho-cambiato-tante-case",
+   "cover": "img/vinile/ho-cambiato-tante-case/cover.jpg",
+   "descrizione": "Testi profondi e melodie avvolgenti di Federico Zampaglione.",
+   "genere": "Pop"
+  },
+  "in-the-lonely-hour": {
+   "aggiornato": 1797878635449,
+   "album": "In The Lonely Hour",
+   "anno": "2014",
+   "artista": "Sam Smith",
+   "cartella": "in-the-lonely-hour",
+   "cover": "img/vinile/in-the-lonely-hour/cover.jpg",
+   "descrizione": "Una voce incredibile che arriva dritta al cuore.",
+   "genere": "Pop / Soul / R&B"
+  },
+  "italiano-medio": {
+   "aggiornato": 1797878635449,
+   "album": "Italiano Medio",
+   "anno": "2003",
+   "artista": "Articolo 31",
+   "cartella": "italiano-medio",
+   "cover": "img/vinile/italiano-medio/cover.jpg",
+   "descrizione": "L'ironia di J-Ax che fotografa i vizi dell'Italia.",
+   "genere": "Rap rock",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Prima qualità"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Bestie mutanti"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "La mia ragazza Mena (feat. Bruno De Filippi)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "La canzone del dito"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Senza dubbio"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "La nuova stella del pop (numero 1 in Italia)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "A pugni col mondo"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Caravita"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "I consigli di un pirla"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "1972"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Manate"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Cara mia ex"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 13,
+     "titolo": "L'Italiano medio"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 14,
+     "titolo": "Sputate al re"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 15,
+     "titolo": "La finestra"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 16,
+     "titolo": "Commodore 64 Vs PC"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 17,
+     "titolo": "Il mio viaggio"
+    }
+   ]
+  },
+  "kind-of-blue": {
+   "aggiornato": 1797878635449,
+   "album": "Kind of Blue",
+   "anno": "1959",
+   "artista": "Miles Davis",
+   "cartella": "kind-of-blue",
+   "cover": "img/vinile/kind-of-blue/cover.jpg",
+   "descrizione": "Il capolavoro del jazz modale, un disco che non stanca mai.",
+   "genere": "Modal jazz",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "So What"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Freddie Freeloader"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Blue In Green"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "All Blues"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Flamenco Sketches"
+    }
+   ]
+  },
+  "little-girl-blue": {
+   "aggiornato": 1797878635449,
+   "album": "Little Girl Blue",
+   "anno": "1958",
+   "artista": "Nina Simone",
+   "cartella": "little-girl-blue",
+   "cover": "img/vinile/little-girl-blue/cover.jpg",
+   "descrizione": "L'eleganza e la forza di una delle voci più iconiche del jazz.",
+   "genere": "Jazz",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Mood Indigo (2021 - Stereo Remaster)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Don't Smoke in Bed (2021 - Stereo Remaster)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "He Needs Me (2021 - Stereo Remaster)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Little Girl Blue (2021 - Stereo Remaster)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Love Me or Leave Me (2021 - Stereo Remaster)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "My Baby Just Cares for Me (2021 - Stereo Remaster)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Good Bait (2021 - Stereo Remaster)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Plain Gold Ring (2021 - Stereo Remaster)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "You'll Never Walk Alone (2021 - Stereo Remaster)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "I Loves You, Porgy (2021 - Stereo Remaster)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Central Park Blues (2021 - Stereo Remaster)"
+    }
+   ]
+  },
+  "metallica-black": {
+   "aggiornato": 1797878635449,
+   "album": "Metallica (The Black Album)",
+   "anno": "1991",
+   "artista": "Metallica",
+   "cartella": "metallica-black",
+   "cover": "img/vinile/metallica-black/cover.jpg",
+   "descrizione": "Il disco che ha portato il metal nelle classifiche mondiali.",
+   "genere": "Heavy metal",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Enter Sandman"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Sad But True"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Holier Than Thou"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "The Unforgiven"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Wherever I May Roam"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Don't Tread On Me"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Through the Never"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Nothing Else Matters"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Of Wolf and Man"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "The God That Failed"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "My Friend of Misery"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "The Struggle Within"
+    }
+   ]
+  },
+  "moonflower": {
+   "aggiornato": 1797878635449,
+   "album": "Moonflower",
+   "anno": "1977",
+   "artista": "Santana",
+   "cartella": "moonflower",
+   "cover": "img/vinile/moonflower/cover.jpg",
+   "descrizione": "Un mix perfetto di energia live e precisione in studio.",
+   "genere": "Rock",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Dawn / Go Within"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Carnaval (Live)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Let the Children Play (Live)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Jugando (Live)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "I'll Be Waiting"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Zulu"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Bahia"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Black Magic Woman / Gypsy Queen (Live)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Dance Sister Dance (Baila Mi Hermana) [Live]"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Europa (Earth's Cry Heaven's Smile) [Live]"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 1,
+     "titolo": "She's Not There"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Flor d'Luna (Moonflower)"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Soul Sacrifice / Head, Hands & Feet (Live)"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 4,
+     "titolo": "El Morocco"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Transcendance"
+    },
+    {
+     "disco": 2,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Savor / Toussaint L'Overture (Live)"
+    }
+   ]
+  },
+  "nero-a-meta": {
+   "aggiornato": 1797878635449,
+   "album": "Nero a Metà",
+   "anno": "1980",
+   "artista": "Pino Daniele",
+   "cartella": "nero-a-meta",
+   "cover": "img/vinile/nero-a-meta/cover.jpg",
+   "descrizione": "Il blues mediterraneo che ha cambiato la musica italiana.",
+   "genere": "Blues / Canzone napoletana",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "I Say I' Sto Ccà"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Musica Musica"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Quanno Chiove"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Puozze Passà' Nu Guaio"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Voglio Di Più"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Appocundria"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "A Me Me Piace 'O Blues"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "E So' Cuntento 'E Sta'"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Nun Me Scoccià"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Alleria"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "A Testa In Giù"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Sotto 'O Sole"
+    }
+   ]
+  },
+  "nevermind": {
+   "aggiornato": 1797878635449,
+   "album": "Nevermind",
+   "anno": "1991",
+   "artista": "Nirvana",
+   "cartella": "nevermind",
+   "cover": "img/vinile/nevermind/cover.jpg",
+   "descrizione": "Il disco che ha definito una generazione.",
+   "genere": "Grunge",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Nevermind"
+    }
+   ]
+  },
+  "night-at-the-opera": {
+   "aggiornato": 1797878635449,
+   "album": "A Night At The Opera",
+   "anno": "1975",
+   "artista": "Queen",
+   "cartella": "night-at-the-opera",
+   "cover": "img/vinile/night-at-the-opera/cover.jpg",
+   "descrizione": "L'opera rock definitiva, contiene Bohemian Rhapsody.",
+   "genere": "Progressive rock",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Death On Two Legs (Dedicated To...)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Lazing On a Sunday Afternoon"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "I'm In Love With My Car"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "You're My Best Friend"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "'39"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Sweet Lady"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Seaside Rendezvous"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "The Prophet's Song"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Love of My Life"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Good Company"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Bohemian Rhapsody"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "God Save the Queen"
+    }
+   ]
+  },
+  "night-visions": {
+   "aggiornato": 1797878635449,
+   "album": "Night Visions",
+   "anno": "2012",
+   "artista": "Imagine Dragons",
+   "cartella": "night-visions",
+   "cover": "img/vinile/night-visions/cover.jpg",
+   "descrizione": "L'esordio che ha dominato le radio di tutto il mondo.",
+   "genere": "Rock alternativo",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Radioactive"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Tiptoe"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "It's Time"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Demons"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "On Top of the World"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Amsterdam"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Hear Me"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Every Night"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Bleeding Out"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Underdog"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Nothing Left to Say / Rocks"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Working Man"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 13,
+     "titolo": "Fallen"
+    }
+   ]
+  },
+  "no-need-to-argue": {
+   "aggiornato": 1797878635449,
+   "album": "No Need to Argue",
+   "anno": "1994",
+   "artista": "The Cranberries",
+   "cartella": "no-need-to-argue",
+   "cover": "img/vinile/no-need-to-argue/cover.jpg",
+   "descrizione": "Il disco di Zombie, un capolavoro di Dolores O'Riordan.",
+   "genere": "Rock Alternativo",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Ode To My Family (2025 Remastered)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "I Can't Be With You (2025 Remastered)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Twenty One (2025 Remastered)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Zombie (2025 Remastered)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Empty (2025 Remastered)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Everything I Said (2025 Remastered)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "The Icicle Melts (2025 Remastered)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Disappointment (2025 Remastered)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Ridiculous Thoughts (2025 Remastered)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Dreaming My Dreams (2025 Remastered)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Yeats' Grave (2025 Remastered)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Daffodil Lament (2025 Remastered)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 13,
+     "titolo": "No Need To Argue (2025 Remastered)"
+    }
+   ]
+  },
+  "nord-sud-ovest-est": {
+   "aggiornato": 1797878635449,
+   "album": "Nord sud ovest est",
+   "anno": "1993",
+   "artista": "883",
+   "cartella": "nord-sud-ovest-est",
+   "cover": "img/vinile/nord-sud-ovest-est/cover.jpg",
+   "descrizione": "Il viaggio zaino in spalla della generazione anni '90.",
+   "genere": "Pop",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Il Pappagallo"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Sei Un Mito"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Non Ci Spezziamo"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Come Mai"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Rotta X Casa Di Dio"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Nord Sud Ovest Est"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Ma Perché"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Weekend"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Cumuli"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Nella Notte"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Caterina (Aeroplano)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "L'ultimo bicchiere (Demo Version)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 13,
+     "titolo": "Sei un mito (Stefano Secchi Remix)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 14,
+     "titolo": "Come mai (Bliss Team Remix)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 15,
+     "titolo": "Nord sud ovest est (Datura Sonora Remix)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 16,
+     "titolo": "Nella notte (Molella Remix)"
+    }
+   ]
+  },
+  "supersantos": {
+   "aggiornato": 1797878635449,
+   "album": "Supersantos",
+   "anno": "2011",
+   "artista": "Mannarino",
+   "cartella": "supersantos",
+   "cover": "img/vinile/supersantos/cover.jpg",
+   "descrizione": "Storie di strada e poesia popolare romana.",
+   "genere": "Folk rock"
+  },
+  "ten": {
+   "aggiornato": 1797878635449,
+   "album": "Ten",
+   "anno": "1991",
+   "artista": "Pearl Jam",
+   "cartella": "ten",
+   "cover": "img/vinile/ten/cover.jpg",
+   "descrizione": "L'anima di Seattle racchiusa in un disco potente e cupo.",
+   "genere": "Grunge / Rock alternativo",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Oceans (Live MTV Unplugged)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "State of Love and Trust (Live MTV Unplugged)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "Alive (Live MTV Unplugged)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Black (Live MTV Unplugged)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Jeremy (Live MTV Unplugged)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Even Flow (Live MTV Unplugged)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Porch (Live MTV Unplugged)"
+    }
+   ]
+  },
+  "the-bends": {
+   "aggiornato": 1797878635449,
+   "album": "The Bends",
+   "anno": "1995",
+   "artista": "Radiohead",
+   "cartella": "the-bends",
+   "cover": "img/vinile/the-bends/cover.jpg",
+   "descrizione": "Il passaggio verso il rock sperimentale e malinconico.",
+   "genere": "Alternative rock",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Planet Telex"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "The Bends"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "High and Dry"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Fake Plastic Trees"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Bones"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "(Nice Dream)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Just"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "My Iron Lung"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Bullet Proof ... I Wish I Was"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Black Star"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "Sulk"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Street Spirit (Fade Out)"
+    }
+   ]
+  },
+  "the-doors": {
+   "aggiornato": 1797878635449,
+   "album": "The Doors",
+   "anno": "1967",
+   "artista": "The Doors",
+   "cartella": "the-doors",
+   "cover": "img/vinile/the-doors/cover.jpg",
+   "descrizione": "L'esordio folgorante di Jim Morrison e soci.",
+   "genere": "Rock psichedelico",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Break On Through (To The Other Side)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Soul Kitchen"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "The Crystal Ship"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Twentieth Century Fox"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Alabama Song (Whisky Bar)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Light My Fire"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Back Door Man"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "I Looked At You"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "End Of The Night"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Take It As It Comes"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "The End"
+    }
+   ]
+  },
+  "the-fray": {
+   "aggiornato": 1797878635449,
+   "album": "The Fray",
+   "anno": "2009",
+   "artista": "The Fray",
+   "cartella": "the-fray",
+   "cover": "img/vinile/the-fray/cover.jpg",
+   "descrizione": "Melodie al pianoforte cariche di emozione.",
+   "genere": "Rock alternativo",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Syndicate"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Absolute"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "You Found Me"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Say When"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Never Say Never"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Where the Story Ends"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Enough for Now"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Ungodly Hour"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "We Build Then We Break"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "Happiness"
+    }
+   ]
+  },
+  "urban-hymns": {
+   "aggiornato": 1797878635449,
+   "album": "Urban Hymns",
+   "anno": "1997",
+   "artista": "The Verve",
+   "cartella": "urban-hymns",
+   "cover": "img/vinile/urban-hymns/cover.jpg",
+   "descrizione": "Contiene Bitter Sweet Symphony, un inno generazionale.",
+   "genere": "Britpop",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "Bitter Sweet Symphony"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Sonnet"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "The Rolling People"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "The Drugs Don't Work"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "Catching the Butterfly"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Neon Wilderness"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Space and Time"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Weeping Willow"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "Lucky Man"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "One Day"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 11,
+     "titolo": "This Time"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 12,
+     "titolo": "Velvet Morning"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 13,
+     "titolo": "Come On"
+    }
+   ]
+  },
+  "whatd-i-say": {
+   "aggiornato": 1797878635449,
+   "album": "What'd I Say",
+   "anno": "1959",
+   "artista": "Ray Charles",
+   "cartella": "whatd-i-say",
+   "cover": "img/vinile/whatd-i-say/cover.jpg",
+   "descrizione": "Il disco che ha fuso gospel e blues creando il soul.",
+   "genere": "R&B / Soul",
+   "tracklist": [
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 1,
+     "titolo": "What'd I Say, Pt. 1"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 2,
+     "titolo": "Jumpin' In the Morning"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 3,
+     "titolo": "You Be My Baby (Stereo Version)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 4,
+     "titolo": "Tell Me How Do You Feel (Stereo Version)"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 5,
+     "titolo": "What Kind of Man Are You"
+    },
+    {
+     "disco": 1,
+     "lato": "A",
+     "n": 6,
+     "titolo": "Rockhouse, Pts. 1 & 2"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 7,
+     "titolo": "Roll With My Baby"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 8,
+     "titolo": "Tell All the World About You (Stereo Version)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 9,
+     "titolo": "My Bonnie (Stereo Version)"
+    },
+    {
+     "disco": 1,
+     "lato": "B",
+     "n": 10,
+     "titolo": "That's Enough"
+    }
+   ]
+  }
+ },
+ "trekking": {
+  "abbraccio-wild-grill-13-10-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/cascata-abbraccio",
+   "data": "13/10/2024",
+   "descrizione": "Escursione mattutina all’interno del complesso forestale Giogo-Casaglia tra splendidi boschi e torrenti che ci guideranno verso la cascata dell’Abbraccio, rientro per l’ora di pranzo dove vi faremo trovare il fuoco acceso per una grigliata selvaggia!\n\nPortate con voi quello che volete cuocere sul fuoco, non mancherà un pò di vino e il divertimento è assicurato!",
+   "descrizione_breve": "Trekking mattutino alla cascata dell’Abbraccio, tra i boschi del Giogo e grigliata finale",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-tree",
+   "km_dislivello": "9,5km/350m",
+   "luogo": "Alto Mugello (FI)",
+   "numero_foto": 66,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Abbraccio Wild Grill"
+  },
+  "anello-antella-montisoni-fontesanta-18-01-2026": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/antella",
+   "data": "18/01/2026",
+   "descrizione": "Vi proponiamo una bella e semplice camminata sulle colline fiorentine fra memorie del passato e le primissime fioriture dell’inverno.\n\nLa chiesa di San Lorenzo a Montisoni si trova su di un colle là dove vi era un castello, che fu riconvertito in chiesa forse nell’XI sec. Il patronato fu prima dei Siminetti, poi nel XII sec dei Da Gavignano e poi dei Bardi. Il luogo è citato nel Decameron (VIII-9) “che voi per la croce a Montesone mi giurerete che mai, come promesso avete, a niuno il direte.”. L’edificio è ad aula unica con tetto a capriate ma il presbiterio è a crociera. La torre campanaria è del 1870 e sostituisce il precedente campanile a vela. Dalla parte posteriore della chiesa, che attualmente non è accessibile per restauri, si può apprezzare il panorama su Firenze. Poco distante si trova il cosiddetto “monumento inglese” in memoria di Frank Wooster.",
+   "descrizione_breve": "Sulle colline fiorentine verso San Lorenzo a Montisoni, tra memorie del Boccaccio e panorami",
+   "guida_foto": "img/trekking/escursionisti/cai.png",
+   "guida_nome": "CAI",
+   "guida_sito": "https://www.cai.it/",
+   "icona": "fa-map-location-dot",
+   "km_dislivello": "17km/560m",
+   "luogo": "Antella",
+   "numero_foto": 10,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Anello Antella - Montisoni - Fontesanta"
+  },
+  "anghiari-trek-al-borgo-della-battaglia-11-01-2026": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/anghiari",
+   "data": "11/01/2026",
+   "descrizione": "Suggestiva escursione alla scoperta del territorio attorno ad Anghiari e della sua piana, teatro della celebre Battaglia del 1440 tra le truppe fiorentine e l’esercito milanese.\n\nDal Belvedere godremo di un magnifico panorama sulla piana e sulla Valtiberina, prima di addentrarci tra le vie rinascimentali del Borghetto, dove si affacciano il Museo della Battaglia, la Chiesa di Sant’Agostino, Palazzo Marzocco e il Battistero.\n\nProseguiremo il cammino attraverso alcuni dei luoghi più caratteristici del borgo, come l’Orto del Vicario e la Torre dell’Orologio, detta “il Campano”, che svetta su uno dei punti più elevati del paese lungo via della Torre.\n\nNon mancherà una passeggiata lungo il camminamento di ronda e la visita agli edifici sacri, tra cui la Badia di San Bartolomeo e la Chiesa di Santa Maria delle Grazie, per ammirare una visione d’insieme del borgo.\n\nL’escursione proseguirà poi nella piana con un affascinante itinerario ad anello che ci permetterà di comprendere la funzione strategica di Anghiari.\nRaggiungeremo il Castello di Sorci, legato alla leggenda del fantasma di Baldaccio d’Anghiari e famoso anche per alcune scene del film Non ci resta che piangere di Roberto Benigni e Massimo Troisi.\nRientro nel pomeriggio.",
+   "descrizione_breve": "Tra la storia di Anghiari e il Castello di Sorci, tra le vie del borgo e la piana della battaglia",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-map-signs",
+   "km_dislivello": "12km/200m",
+   "luogo": "Valtiberina Toscana",
+   "numero_foto": 24,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Anghiari, Trek al borgo della Battaglia"
+  },
+  "cala-di-forno-parco-della-maremma-14-04-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/cala-di-forno",
+   "data": "14/04/2024",
+   "descrizione": "Magnifica escursione all’interno del Parco della Maremma verso le Falesie dell’Uccellina e Cala di Forno, uno dei “segreti” meglio custoditi della costa del Tirreno.\n\nAttraverso l’uliveto monumentale di Collelungo ci inoltreremo nella Riserva Integrale, camminando sul fianco sud delle colline dell’Uccellina tra cisti e profumati rosmarini.\n\nArriveremo alla splendida Torre di Castel Marino da dove ammireremo uno splendido panorama sulla Pineta Granducale, per proseguire verso l’area umida del Paduletto nell’area retrodunale rifugio e zona di alimentazione per cinghiali e daini.\n\nAttraverso rare viste panoramiche sulla zona costiera arriveremo all’altezza di Cala Rossa ed infine a Cala di Forno, un luogo un tempo Porto dell’Abbazia di San Rabano e successivamente sede della dogana del Granducato di Toscana, oggi frequentato principalmente da selvatici.\n\nRipercorrendo in parte il sentiero d’andata ne ammireremo le diverse prospettive e rientreremo attraverso la Pineta Granducale a conclusione di una grande esperienza.",
+   "descrizione_breve": "Tra gli ulivi e le scogliere della Maremma, verso il panorama unico di Cala di Forno",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-water",
+   "km_dislivello": "19km/300m",
+   "luogo": "Parco Naturale della Maremma (GR)",
+   "numero_foto": 30,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Cala di Forno, Parco della Maremma"
+  },
+  "cala-violina-e-le-bandite-di-scarlino-26-01-2025": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/cala-violina",
+   "data": "26/01/2025",
+   "descrizione": "Escursione talmente bella che non ha bisogno di molte presentazioni.\n\nPercorreremo i sentieri della la preziosa Riserva Naturale delle Bandite di Scarlino, area di antichi insediamenti preistorici ed etruschi immersi nella verde macchia mediterranea per ammirare incredibili panorami costieri fino ad arrivare alle celebri Cale Civette, Violina e Martina.\n\nAbbiamo scelto il periodo invernale per poter ammirare questi luoghi attratti dal fascino del mite inverno mediterraneo che sa regalare un’intimità e connessione con la natura probabilmente assente in altre stagioni, provare per credere.",
+   "descrizione_breve": "Trekking d'inverno nelle Bandite di Scarlino, tra la macchia e l'azzurro di Cala Violina",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-water",
+   "km_dislivello": "14km/400m",
+   "luogo": "Riserva Naturale Bandite di Scarlino (GR)",
+   "numero_foto": 26,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Cala Violina e le Bandite di Scarlino"
+  },
+  "cammino-costiero-etrusco-a-populonia-08-12-2025": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/populonia",
+   "data": "08/12/2025",
+   "descrizione": "Grande escursione costiera che ripercorre parte della Tappa nr.08 della Via Etrusca da Volterra a Piombino.\n\nUn’esperienza che ci sorprenderà con panorami indimenticabili, spiagge nascoste e deserte nella magia del tardo Autunno, misteriosi tumuli Etruschi e siti dell’età del Ferro, in un emozionante crescendo che ci porterà nel cuore della Costa degli Etruschi.\n\nDall‘Antica Torre di Campiglia usciremo dall’Area Naturale di Rimigliano incontrando il percorso del cammino Etrusco.\n\nVedremo alcune vestigia d’epoca Romana al Poggio del Molino e le postazioni d’avvistamento sul Poggio San Leonardo.\n\nSeguiremo la linea costiera immersi nella macchia mediterranea con incredibili viste sull’Elba.\n\nArriveremo sul Golfo di Baratti che attraverseremo seguendo la bella pineta costiera, ammirandone le spiagge che conservano l’ematite a ricordo della lavorazione etrusca del ferro e costeggeremo la Necropoli di San Cerbone arrivando nell’area dello scalo portuale.\n\nCon un breve tratto in salita arriveremo a Populonia dove sosteremo per ammirare il borgo medievale con la Rocca degli Appiani e la Torre e godere infine di bellissimi panorami sulla costa.\n\nNel pomeriggio rientreremo alla Torraccia lungo la via d’andata.",
+   "descrizione_breve": "Da Baratti a Populonia sulla Via Etrusca, tra necropoli, spiagge deserte e panorami sull'Elba",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-water",
+   "km_dislivello": "15,5km/250m",
+   "luogo": "Costa degli Etruschi (LI)",
+   "numero_foto": 1,
+   "stato": "w",
+   "tipo": "giornaliero",
+   "titolo": "Cammino Costiero Etrusco a Populonia"
+  },
+  "canyon-di-calignaia-trek-bagno-30-06-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/canyon-calignaia",
+   "data": "30/06/2024",
+   "descrizione": "Escursione di grande valore paesaggistico in uno dei tratti più belli della costa Livornese percorrendo aspri sentieri immersi nella macchia mediterranea che si aprono in grandiosi panorami costieri sull’Arcipelago.\n\nDal parcheggio in località Castellaccio ci dirigeremo verso il balcone marittimo di Poggio delle Monachine per ammirare alcuni dei migliori panorami sul tratto di costa rocciosa e le Isole, ci dirigeremo verso il “canyon” sul Rio Calignaia che discenderemo osservando le tipiche stratificazioni d’arenaria e la particolare flora del luogo.\n\nOltrepassate le antiche cave arriveremo sulla costa del Romito dove faremo una splendida sosta pranzo sulla spiaggia ed un bagno in un contesto naturalistico di grande pregio.\n\nNel pomeriggio, rientro per un diverso sentiero passando dal Monte Telegrafo ed il Semaforo del Montaccio per osservare altri incredibili scenari costieri.",
+   "descrizione_breve": "Sui sentieri del Romito tra il canyon di Calignaia e panorami mozzafiato sulle isole",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-water",
+   "km_dislivello": "12km/400m",
+   "luogo": "Costa Livornese",
+   "numero_foto": 31,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Canyon di Calignaia, Trek & Bagno"
+  },
+  "castagnata-e-foliage-ai-faggi-di-javello-03-11-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/foliage-javello",
+   "data": "03/11/2024",
+   "descrizione": "Bellissima escursione autunnale per ammirare il Foliage di Monte Javello, uno dei luoghi più suggestivi dell’Appennino Pratese.\n\nDallo spendido castagneto di Vallupaia ci immergeremo nella faggeta appenninica con i suoi tipici rossi ed arancio autunnali, ammirando ampi panorami sulla dorsale del Montalbano fino alle singolari emergenze geologiche di Masso ai Corbi.\n\nArriveremo fino alla cima di Monte Javello, spendida montagna adornata di tabernacoli in pietra e secolari faggi a “cattedrale”, ammirando e respirando l’atmosfera di questo luogo tanto vicino alla civiltà quanto immerso in un silenzio ed atmosfera d’altri tempi.\n\nPercorreremo sentieri immersi in silenti boschi teatro del duro lavoro quotidiano di carbonai e pastori transumanti, attraverseremo aree panoramiche un tempo alpeggio dei cavalli di proprietà del Principe Corsini, ammireremo vecchie fonti e magnifici esemplari di castagno secolare.\n\nDi rientro a Vallupaia troveremo i fuochi accesi per la tradizionale Castagnata con frugiate e vino!",
+   "descrizione_breve": "Foliage sul Monte Javello tra faggete e castagni secolari, con castagnata finale nel bosco",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-leaf",
+   "km_dislivello": "12km/700m",
+   "luogo": "Appennino Pratese",
+   "numero_foto": 92,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Castagnata e Foliage ai Faggi di Javello"
+  },
+  "escursione-a-monte-cofano-15-09-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/monte-cofano",
+   "data": "15/09/2024",
+   "descrizione": "La maestosa Riserva di Monte Cofano, tra i Golfi di Bonagia e Cofano, offre un suggestivo percorso ad anello tra natura incontaminata, pareti rocciose e macchia mediterranea. Partendo da Cala Buguto, l'itinerario unisce panorami spettacolari a siti di grande interesse storico e archeologico.\n\nLungo il cammino incontreremo l'antica Torre di San Giovanni e la Grotta del Crocefisso, testimonianze di difesa costiera e insediamenti neolitici. Scopriremo inoltre la devozione locale presso la Cappella del Crocefisso e i resti dell'antica Eraclea greca, con le sue fortificazioni e cisterne scavate nella roccia.\n\nL'escursione prosegue verso l'esclusiva Torre della Tonnara, unica in Sicilia per la sua pianta stellata, per poi concludersi presso il Gorgo Cofano, una preziosa pozza stagionale ricca di biodiversità, prima di rientrare al punto di partenza.",
+   "descrizione_breve": "Trekking ad anello a Monte Cofano tra mare, torri storiche, siti archeologici e biodiversità",
+   "guida_foto": "-",
+   "guida_nome": "-",
+   "icona": "fa-water",
+   "km_dislivello": "7km/250m",
+   "luogo": "Custonaci (TP)",
+   "numero_foto": 17,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Escursione a Monte Cofano"
+  },
+  "escursione-monte-piglione-22-03-2026": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/monte-piglione",
+   "data": "22/03/2026",
+   "descrizione": "Bellissima escursione ad anello sulle Alpi Apuane con partenza da Alto Matanna ( 40 minuti in auto dal punto di ritrovo) ideale per chi ama i sentieri panoramici e un po’ di dislivello. Il percorso attraversa boschi e crinali aperti, regalando scorci spettacolari sulle montagne circostanti e sulla costa nelle giornate più limpide.\nIl giro è abbastanza lungo con un notevole dislivello, si deve essere abituati a camminare in salita e nel bosco, ma chi mi conosce sa che la filosofia dietro a queste camminate è che un po’ si deve soffrire, non è la camminata di moda con degustazione.\nUn itinerario perfetto per chi cerca una giornata di trekking immerso nella natura, lontano dal caos, tra silenzi, crinali e viste indimenticabili.",
+   "descrizione_breve": "Anello panoramico da Alto Matanna tra i crinali delle Apuane, per amanti del trekking vero",
+   "guida_foto": "img/trekking/escursionisti/wemeet.png",
+   "guida_nome": "Matteo Cafferecci",
+   "guida_sito": "https://www.meetup.com/it-it/wemeet-toscana/",
+   "icona": "fa-mountain",
+   "km_dislivello": "12km/500m",
+   "luogo": "Alto Matanna",
+   "numero_foto": 1,
+   "stato": "w",
+   "tipo": "giornaliero",
+   "titolo": "Escursione Monte Piglione"
+  },
+  "escursione-penna-di-lucchio-01-03-2026": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/penna-lucchio",
+   "data": "01/03/2026",
+   "descrizione": "Il cammino conduce prima verso Croce a Veglia, punto panoramico che offre ampie vedute sulla valle e sulle montagne circostanti. Da qui il percorso prosegue verso la Penna di Lucchio, spettacolare cima rocciosa e simbolo dell’escursionismo più avventuroso della zona, con passaggi che richiedono passo sicuro, attenzione e buona esperienza su terreno impervio.\nL’intero itinerario alterna boschi, crinali e tratti più tecnici, regalando un’escursione intensa e molto gratificante per chi ama la montagna vera, lontana dai percorsi più frequentati.\nUn’escursione impegnativa e spettacolare, pensata per escursionisti esperti. Ideale per chi cerca avventura, panorami spettacolari e un’esperienza di montagna autentica, da vivere con rispetto, attenzione e spirito di gruppo.",
+   "descrizione_breve": "Verso la Penna di Lucchio da Croce a Veglia, tra crinali tecnici e vette per esperti",
+   "guida_foto": "img/trekking/escursionisti/wemeet.png",
+   "guida_nome": "Matteo Cafferecci",
+   "guida_sito": "https://www.meetup.com/it-it/wemeet-toscana/",
+   "icona": "fa-tree",
+   "km_dislivello": "12km/580m",
+   "luogo": "Uzzano (PT)",
+   "numero_foto": 1,
+   "stato": "w",
+   "tipo": "giornaliero",
+   "titolo": "Escursione Penna di Lucchio"
+  },
+  "ghizzano-il-borgo-colorato-08-03-2025": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/ghizzano",
+   "data": "08/03/2025",
+   "descrizione": "Panoramica escursione attorno al borgo colorato di Ghizzano, piccolo centro della Valdera già proprietà della diocesi di Volterra ed oggi uno dei luoghi più fotografati della Toscana grazie alle sue variopinte facciate che si armonizzano con i colori della campagna circostante.\n\nAmmireremo la coloratissima Via di Mezzo dipinta dall’artista inglese David Tremlett e le particolari installazioni d’arte contemporanea prima di dirigerci verso l’infinita teoria di colli che formano l’ondulata campagna di questa parte della Toscana.\n\nCammineremo immersi in un contesto di alto valore paesaggistico tra i colori delle argille e le ampie vedute su di una campagna immersa tra borghi d’indiscusso fascino come Lajatico, Montecatini Val di Cecina e Volterra.\n\nUn percorso avvincente dove i colori della natura si fondono con i verdi dipinti del borgo, i rigogliosi boschi di leccio intersecano ondulati colli zollati, i pascoli delle fulve mucche pisane si adagiano all’orizzonte e l’uomo si immerge nel suo elemento naturale.",
+   "descrizione_breve": "Tra arte e natura a Ghizzano, tra le case colorate di Tremlett e i dolci colli della Valdera",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-map-signs",
+   "km_dislivello": "16km/300m",
+   "luogo": "Valdera (PI)",
+   "numero_foto": 93,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Ghizzano, il Borgo Colorato"
+  },
+  "i-tesori-della-valle-del-pavone-21-04-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/tesori-del-pavone",
+   "data": "21/04/2024",
+   "descrizione": "Entusiasmante ed esclusiva escursione nel cuore dell’Alta Val di Cecina, una delle aree più selvagge e spettacolari della Toscana che andremo a scoprire nei suoi angoli più nascosti ed affascinanti, su vecchie tracce e fuori sentiero.\n\nPartiremo dall’affascinante borgo di Montecastelli Pisano per una vecchia pista molto accidentata utilizzata per il trasporto dei carichi dalla sottostante Miniera di Rame, oramai chiusa ma che potremo ancora ammirare nelle sue architetture esterne con attenzione.\n\nL’area è ricca di storia geologica e mineralogica, arriveremo al primo guado del torrente Pavone dalle limpidissime acque per risalire lentamente con incredibili panorami verso l’imponente Rocca Sillana, importante presidio territoriale di epoca Romana.\n\nVisiteremo il caratteristico borgo di San Dalmazio con i suoi stretti vicoli e l’affascinante Pieve di San Giovanni Battista a Sillano, prima di scendere su scoscese tracce di rocce verdi verso lo smeraldino Pozzo delle Mandrie, dove potremo sostare prima del secondo guado.\n\nImponenti rupi di calcareniti ci impressioneranno attraversando il canyon delle bellissime e poco visitate “Buche Fiorentine”, antichi ipogei etruschi con altissime e strette pareti, mentre l’ultimo panorama ci attenderà dall’alto di Montecastelli per la conclusione di un’esperienza unica nel suo genere.",
+   "descrizione_breve": "Un'avventura selvaggia in Val di Cecina tra borghi, canyon, antiche miniere e guadi cristallini",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-tree",
+   "km_dislivello": "15km/750m",
+   "luogo": "Alta Val di Cecina",
+   "numero_foto": 63,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "I Tesori della Valle del Pavone"
+  },
+  "i-vigneti-di-tignanello-15-12-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/tignanello",
+   "data": "15/12/2024",
+   "descrizione": "Alla scoperta del paesaggio vitivinicolo del Chianti Classico tra la valli della Pesa e della Greve.\n\nAmmireremo la storica dimora signorile di Montefiridolfi appartenuta alla famiglia Buondelmonti prima di incamminarci verso la valle del torrente Terzona, preziosa area naturale che tra boschi di latifoglie, cascatelle e canyon non mancherà di sorprenderci.\n\nAttraverso gli splendidi panorami dei colli di Vallacchio arriveremo allo storico Castello del Palagio, baluardo della Repubblica Fiorentina.\n\nCi lasceremo trasportare dalla storia di Santo Stefano in Campoli, una delle più antiche Pievi della Diocesi Fiorentina ed arriveremo infine sulle panoramiche e bellissime colline della Tenuta Tignanello, luogo dove si fondono perfettamente tradizione e modernità tra disciplinare ed innovazione vitivinicola.\n\nCammineremo immersi nei geometrici scenari dei vigneti Marchesi Antinori,vero e proprio museo del paesaggio dove dove spicca la mole dell’antica villa patronale cinquecentesca in un contesto di rara bellezza per un’esperienza da ricordare.",
+   "descrizione_breve": "Tra i vigneti del Chianti e di Tignanello, tra il Castello del Palagio e le valli della Pesa",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-map-signs",
+   "km_dislivello": "17km/380m",
+   "luogo": "Chianti Fiorentino",
+   "numero_foto": 82,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "I Vigneti di Tignanello"
+  },
+  "l-acquerino-camminata-fra-salsicce-e-la-base-militare-15-03-": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/acquerino",
+   "data": "15/03/2026",
+   "descrizione": "Un’escursione immersa nella natura incontaminata della Riserva Naturale dell’Acquerino, tra fitti boschi di faggi e abeti, silenzi profondi e atmosfere autentiche dell’Appennino pistoiese.\nIl cammino si sviluppa su sentieri ben tracciati e conduce al Rifugio Faggione delle Valli, un’area attrezzata immersa nel verde. Qui è prevista una sosta conviviale: utilizzeremo i punti fuoco presenti per accendere un fuoco e gustare due salsicce alla brace, condividendo un momento di relax e socialità nel pieno rispetto dell’ambiente e delle regole dell’area protetta.\nDopo la pausa, l’escursione prosegue verso una base militare abbandonata, luogo suggestivo e ricco di fascino, testimonianza silenziosa del passato, perfettamente inserita nel contesto naturale circostante. E tu avrai il coraggio di entrarci?",
+   "descrizione_breve": "Tra i boschi dell'Acquerino, tra braci al Rifugio Faggione e il mistero di una base militare",
+   "guida_foto": "img/trekking/escursionisti/wemeet.png",
+   "guida_nome": "Matteo Cafferecci",
+   "guida_sito": "https://www.meetup.com/it-it/wemeet-toscana/",
+   "icona": "fa-tree",
+   "km_dislivello": "10,6km/430m",
+   "luogo": "Riserva Naturale dell'Acquerino (PT)",
+   "numero_foto": 1,
+   "stato": "w",
+   "tipo": "giornaliero",
+   "titolo": "L'Acquerino: camminata fra salsicce e la base militare"
+  },
+  "la-riserva-naturale-di-castelvecchio-con-visita-archeologica": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/castelvecchio",
+   "data": "26/10/2025",
+   "descrizione": "Una bellissima escursione naturalistica e storico-archeologica all’interno della Riserva Naturale di Castelvecchio, estesa area protetta nel cuore della Valdelsa.\n\nCi troviamo sui colli tra Volterra e San Gimignano dove si incontrano bellissimi boschi di cerro e macchia mediterranea che poggiano su di un sistema calcareo formante profonde fenditure o “botri”, una zona affascinante e custode di un vero e proprio borgo abbandonato all’interno della foresta.\n\nCammineremo nel cuore della Riserva lasciandoci rapire dai colori e dall’atmosfera del bosco incantato per arrivare a Caggio, antico baluardo territoriale dove si trovano alcune tombe etrusche.\n\nArriveremo al ponte levatoio del Cassero dove incontreremo la guida del “Gruppo Storico Castelvecchio” che ci illustrerà la storia e le caratteristiche dell’affascinante borgo abbandonato con la cinta muraria, le torri, il mulino e la Chiesa di San Frediano.\n\nAmmireremo alcuni bellissimi punti panoramici prima di riprendere la via del ritorno attraverso il dolce tracciato di campagna della Via Francigena.",
+   "descrizione_breve": "Tra i boschi di Castelvecchio e il borgo abbandonato, tra tombe etrusche e la Via Francigena",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-tree",
+   "km_dislivello": "15,5km/350m",
+   "luogo": "Val d'Elsa (SI)",
+   "numero_foto": 1,
+   "stato": "w",
+   "tipo": "giornaliero",
+   "titolo": "La Riserva Naturale di Castelvecchio con visita archeologica"
+  },
+  "la-rotta-dei-due-mari-17-05-2026": {
+   "aggiornato": 1797878635449,
+   "date": {
+    "al": "24/05/2026",
+    "da": "17/05/2026"
+   },
+   "descrizione": "-",
+   "descrizione_breve": "-",
+   "guida_foto": "img/trekking/escursionisti/duemari.jpg",
+   "guida_nome": "La rotta dei due mari",
+   "guida_sito": "https://www.larottadeiduemari.it/",
+   "icona": "fa-compass",
+   "luogo": "Puglia",
+   "stato": "p",
+   "tappe": [
+    {
+     "cartella_foto": "img/trekking/rotta-due-mari/g01",
+     "descrizione_tappa": "-",
+     "giorno": "17/05/2026",
+     "km_dislivello": "-",
+     "numero_foto": 1
+    },
+    {
+     "cartella_foto": "img/trekking/rotta-due-mari/g02",
+     "descrizione_tappa": "-",
+     "giorno": "18/05/2026",
+     "km_dislivello": "-",
+     "numero_foto": 1
+    },
+    {
+     "cartella_foto": "img/trekking/rotta-due-mari/g03",
+     "descrizione_tappa": "-",
+     "giorno": "19/05/2026",
+     "km_dislivello": "-",
+     "numero_foto": 1
+    },
+    {
+     "cartella_foto": "img/trekking/rotta-due-mari/g04",
+     "descrizione_tappa": "-",
+     "giorno": "20/05/2026",
+     "km_dislivello": "-",
+     "numero_foto": 1
+    },
+    {
+     "cartella_foto": "img/trekking/rotta-due-mari/g05",
+     "descrizione_tappa": "-",
+     "giorno": "21/05/2026",
+     "km_dislivello": "-",
+     "numero_foto": 1
+    },
+    {
+     "cartella_foto": "img/trekking/rotta-due-mari/g06",
+     "descrizione_tappa": "-",
+     "giorno": "22/05/2026",
+     "km_dislivello": "-",
+     "numero_foto": 1
+    },
+    {
+     "cartella_foto": "img/trekking/rotta-due-mari/g07",
+     "descrizione_tappa": "-",
+     "giorno": "23/05/2026",
+     "km_dislivello": "-",
+     "numero_foto": 1
+    },
+    {
+     "cartella_foto": "img/trekking/rotta-due-mari/g08",
+     "descrizione_tappa": "-",
+     "giorno": "24/05/2026",
+     "km_dislivello": "-",
+     "numero_foto": 1
+    }
+   ],
+   "tipo": "viaggio",
+   "titolo": "La rotta dei due mari"
+  },
+  "la-selvaggia-valle-del-rovigo-01-09-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/calle-del-rovigo",
+   "data": "01/09/2024",
+   "descrizione": "Una valle selvaggia, tra le più belle ed intatte dell’Alto Mugello quella del Rio Rovigo, una morfologia aspra e caratteristica che scopriremo con questo entusiasmante percorso tra selve, cascate e torrenti.\n\nCombatteremo il caldo attraversando ombrose faggete per arrivare alla panoramica dorsale che separa il bacino del Santerno da quello del Senio, arriveremo a Poggio Roncaccio ed effettueremo un entusiasmante percorso che ci porterà nella Val Cavaliera arrivando al Bivacco Cà di Cicci da dove scenderemo verso la spettacolare Cascata del Rovigo, per foto e sosta refrigerante.\n\nNel pomeriggio seguiremo il corso del torrente Rovigo tra pozze e piscine naturali per finire in bellezza con un bagno selvaggio nei pressi della Lastra.",
+   "descrizione_breve": "Trekking nel Rio Rovigo tra faggete e cascate, con bagno finale nelle piscine naturali",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-mountain",
+   "km_dislivello": "16km/680m",
+   "luogo": "Alto Mugello (FI)",
+   "numero_foto": 45,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "La Selvaggia Valle del Rovigo"
+  },
+  "la-straordinaria-foresta-della-lama-29-09-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/foresta-lama",
+   "data": "29/09/2024",
+   "descrizione": "Escursione nell’area più intatta del Parco nazionale delle Foreste Casentinesi , enorme è il valore storico e naturalistico.\n\nL’Eremo di Camaldoli, ordine fondato da San Romualdo nel sito del feudo di “Campus Amabili” con la sua mistica atmosfera ci farà da introduzione allo spettacolare bosco cattedrale d’Abete Bianco un tempo curato dai monaci ed oggi protetto.\n\nPercorreremo un tratto della “Via dei Legni”, costituita da antiche mulattiere dove le carovane con i pesanti tronchi d’Abete si dirigevano faticosamente verso gli alti valichi montani per discendere al porto fluviale in loc. Porto d’Arno negli anni dell’Opera del Duomo.\n\nPercorreremo il Fosso degli Acuti per scendere nel cuore della Foresta della Lama, unica area umida del Parco circondata dall’impervia dorsale del Monte Penna dove troveremo un ecosistema selvaggio ed incontaminato.\n\nIn questo periodo potremo sostare in foresta e con un pò di fortuna ascoltare il possente Bramito del Cervo Rosso, una delle esperienze naturalisticamente più emozionanti e suggestive.\n\nSosta picnic al Prato della Lama e risalita dello spettacolare fosso degli “Scalandrini”, così chiamato per la particolare conformazione geologica delle rocce su cui scorre a balzi la cascata in ambiente ripido e vergine, arriveremo ad un bellissimo punto panoramico dove sarà possibile ammirare la Diga di Ridracoli e completeremo l’ascesa al Passo Fangacci, dove l’odore di resina d’Abete ci guiderà come un’esperienza sensoriale alla fine di questa straordinaria escursione.",
+   "descrizione_breve": "Tra l’Eremo di Camaldoli e la Foresta della Lama, tra abeti bianchi e il bramito del cervo",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-tree",
+   "km_dislivello": "15km/800m",
+   "luogo": "Parco Nazionale Foreste Casentinesi (AR)",
+   "numero_foto": 58,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "La Straordinaria Foresta della Lama"
+  },
+  "lago-dellaccesa-e-cascata-bruna-26-04-2025": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/lago-accesa",
+   "data": "26/04/2025",
+   "descrizione": "Un percorso di straordinario interesse paesaggistico attorno al Lago dell’Accesa tra cascate, geositi ed archeologia Etrusca.\n\nCi meraviglieremo di fronte alla bellezza del lago dalle particolari acque color verde scuro formato da una complessa depressione carsica.\n\nAttraverso il verdissimo paesaggio della campagna maremmana arriveremo alle spettacolari cascatelle del fiume Bruna, emissario del Lago dell’Accesa ammirandone i tre salti e le formazioni di travertino e proseguiremo raggiungendo incantevoli punti panoramici su Scarlino ed il Golfo di Follonica.\n\nArriveremo infine all’area archeologica Etrusca, costituita da un esteso e misterioso insediamento legato all’estrazione di minerali, prima di finire la giornata in bellezza sulle sponde del lago.",
+   "descrizione_breve": "Tra il Lago dell'Accesa e le cascate del Bruna, tra archeologia etrusca e panorami sul golfo",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-water",
+   "km_dislivello": "16km/380m",
+   "luogo": "Colline Metallifere (GR)",
+   "numero_foto": 20,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Lago dell’Accesa e Cascata Bruna"
+  },
+  "le-cascate-di-san-godenzo-21-07-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/cascate-san-godenzo",
+   "data": "21/07/2024",
+   "descrizione": "Bellissimo anello escursionistico nei pressi della porta fiorentina del Parco Nazionale delle Foreste Casentinesi e Campigna.\n\nLa valle di San Godenzo è una delle più ricche d’acqua dell’intero Appennino, profondi valloni d’arenaria incisa da torrenti e numerose sorgenti, mulini ed estesi castagneti a costituire la filiera economica tradizionale della montagna.\n\nAmmireremo le tre principali cascate che si formano all’ombra del torrente San Godenzo: Onda, Calabuia con i suoi salti e le belle marmitte dei giganti e Pretella, i più avventurosi potranno fare un bagno veramente selvaggio!",
+   "descrizione_breve": "Tra le cascate e i mulini di San Godenzo, per un tuffo selvaggio nelle Foreste Casentinesi",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-water",
+   "km_dislivello": "13km/500m",
+   "luogo": "Alto Mugello (FI)",
+   "numero_foto": 32,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Le Cascate di San Godenzo"
+  },
+  "libbiano-le-rupi-e-le-pieghe-del-trossa-19-05-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/libbiano",
+   "data": "19/05/2024",
+   "descrizione": "Incredibile anello escursionistico nell’area più selvaggia della Riserva Naturale Monterufoli Caselli alla scoperta di borghi dimenticati, imponenti ambienti rocciosi e selvaggi ecosistemi fluviali.\n\nPartiremo dal borgo di Libbiano, un gioiellino della Valdicecina con la piazza ed i resti della Rocca a dominio di bellissimi panorami che spaziano da Volterra alle Cornate di Gerfalco.\n\nScenderemo le scoscese rupi serpentinicole di Frontosini ammirando la rigogliosa gariga a ginepro ed i panorami che si aprono sulle aspre gole verdi, arriveremo sul torrente Trossa per ammirare lo straordinario geosito delle “pieghe”, una particolare ansa dove le stratificazioni rocciose hanno subito spettacolari deformazioni, luogo magico con massi di gabbro e pozze cristalline.\n\nSaliremo faticosamente i magnifici boschi Farneta dove troveremo i resti di diverse carbonaie, arriveremo al secondo guado dove è prevista la sosta pranzo in una spettacolare ansa fluviale.\n\nImmergeremo un po’ i piedi nelle limpide acque del fiume prima di impiegare le nostre energie per risalire una vecchia pista boschiva verso Libbiano tra i magnifici panorami delle gole.",
+   "descrizione_breve": "Trekking tra le gole di Monterufoli e il torrente Trossa, tra geostrati e pozze magiche",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-tree",
+   "km_dislivello": "12km/550m",
+   "luogo": "Alta Val di Cecina",
+   "numero_foto": 37,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Libbiano, le rupi e le pieghe del Trossa"
+  },
+  "madeira-trek-03-07-2025": {
+   "aggiornato": 1797878635449,
+   "date": {
+    "al": "12/07/2025",
+    "da": "03/07/2025"
+   },
+   "descrizione": "-",
+   "descrizione_breve": "-",
+   "guida_foto": "img/trekking/escursionisti/av.png",
+   "guida_nome": "Cecilia Montemitro",
+   "guida_sito": "https://www.viaggiavventurenelmondo.it/",
+   "icona": "fa-compass",
+   "luogo": "Madeira",
+   "stato": "c",
+   "tappe": [
+    {
+     "cartella_foto": "img/trekking/madeira/g02",
+     "descrizione_tappa": "-",
+     "giorno": "04/07/2025",
+     "km_dislivello": "-",
+     "numero_foto": 39
+    },
+    {
+     "cartella_foto": "img/trekking/madeira/g03",
+     "descrizione_tappa": "-",
+     "giorno": "05/07/2025",
+     "km_dislivello": "-",
+     "numero_foto": 51
+    },
+    {
+     "cartella_foto": "img/trekking/madeira/g04",
+     "descrizione_tappa": "-",
+     "giorno": "06/07/2025",
+     "km_dislivello": "-",
+     "numero_foto": 26
+    },
+    {
+     "cartella_foto": "img/trekking/madeira/g05",
+     "descrizione_tappa": "-",
+     "giorno": "07/07/2025",
+     "km_dislivello": "-",
+     "numero_foto": 72
+    },
+    {
+     "cartella_foto": "img/trekking/madeira/g06",
+     "descrizione_tappa": "-",
+     "giorno": "08/07/2025",
+     "km_dislivello": "-",
+     "numero_foto": 45
+    },
+    {
+     "cartella_foto": "img/trekking/madeira/g07",
+     "descrizione_tappa": "-",
+     "giorno": "09/07/2025",
+     "km_dislivello": "-",
+     "numero_foto": 68
+    },
+    {
+     "cartella_foto": "img/trekking/madeira/g08",
+     "descrizione_tappa": "-",
+     "giorno": "10/07/2025",
+     "km_dislivello": "-",
+     "numero_foto": 55
+    },
+    {
+     "cartella_foto": "img/trekking/madeira/g09",
+     "descrizione_tappa": "-",
+     "giorno": "11/07/2025",
+     "km_dislivello": "-",
+     "numero_foto": 81
+    },
+    {
+     "cartella_foto": "img/trekking/madeira/g10",
+     "descrizione_tappa": "-",
+     "giorno": "12/07/2025",
+     "km_dislivello": "-",
+     "numero_foto": 61
+    }
+   ],
+   "tipo": "viaggio",
+   "titolo": "Madeira Trek"
+  },
+  "mare-trekking-e-nuove-amicizie-25-04-2026": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/scarlino",
+   "data": "25/04/2026",
+   "descrizione": "Escursione ad anello nel cuore della Maremma, da Scarlino a Cala Violina. Cammineremo immersi nei profumi del lentisco e del rosmarino, con il blu del mare che fa capolino tra i lecci. Arrivati a destinazione, scarpe in mano, avremo finalmente l’occasione di camminare scalzi sulla sabbia finissima.",
+   "descrizione_breve": "Anello da Scarlino a Cala Violina: profumi di macchia mediterranea, mare blu e sabbia finissima",
+   "guida_foto": "img/trekking/escursionisti/wemeet.png",
+   "guida_nome": "Filippo Bianchi",
+   "guida_sito": "https://www.meetup.com/it-it/wemeet-toscana/",
+   "icona": "fa-map-location-dot",
+   "km_dislivello": "11km/350m",
+   "luogo": "Scarlino",
+   "numero_foto": 1,
+   "stato": "w",
+   "tipo": "giornaliero",
+   "titolo": "Mare, trekking e nuove amicizie"
+  },
+  "montecerboli-e-san-michele-alle-formiche-15-06-2025": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/montecerboli-san-michele",
+   "data": "15/06/2025",
+   "descrizione": "Immersiva escursione di territorio alle porte della Valle del Diavolo tra paesaggi straordinari, una natura incontenibile ed una storia che si lega con numerose leggende locali.\n\nDa Montecerboli, affascinante castello medievale abbarbicato su uno sperone di gabbro sopra il torrente Possera, raggiungeremo la sommità del Poggio della Marruca dove potremo osservare il giardino naturale delle rocce verdi unitamente ad un superbo panorama sull’area geotermica.\n\nAmmireremo spettacolari tonfi e cascate come quella del Fosso Radicagnoli ed il Pozzo della Campana, arrivando ai ruderi delle Terme di San Michele con il loro caratteristico ponte asimmetrico e le vasche termali oramai in stato di precarietà.\n\nRaggiungeremo la cima del Poggio di Spartacciano dove si trovano i resti dell’antico Eremo di San Michele e resteremo affascinati dalla curiosa leggenda delle “formiche volanti” godendoci una meritata pausa ristoratrice.\n\nCosteggiando l’imponente centrale geotermica “Nuova Gabbro”, la prima ad essere completamente telecomandata a distanza, rientreremo a Montecerboli dove non mancheremo di visitare l’affascinante nucleo storico molto ben preservato.",
+   "descrizione_breve": "Tra cascate e soffioni boraciferi a Montecerboli, dai ruderi di San Michele al Poggio Marruca",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-tree",
+   "km_dislivello": "13km/400m",
+   "luogo": "Alta Val di Cecina (PI)",
+   "numero_foto": 31,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Montecerboli e San Michele alle Formiche"
+  },
+  "montepulciano-e-monticchiello-tra-chiana-ed-orcia-27-10-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/montepulciano-monticchiello",
+   "data": "27/10/2024",
+   "descrizione": "Anello di straordinario interesse paesaggistico tra i due goielli posti tra Chiana ed Orcia, Montepulciano e Monticchiello.\n\nAmmireremo le dolci colline della Valdichiana con i suoi immensi panorami che nelle giornate più terse arrivano fino al Gran Sasso per camminare nelle terre del Nobile, prestigiosa DOCG ed uno tra i vini più antichi d’Italia.\n\nIn un crescendo di emozioni seguiremo un tratto del Cammino d’Assisi per arrivare a Monticchiello, autentico borgo fortificato d’origine romana e medievale di cui ammireremo le strutture fortificate e la Pieve dei Santi Leonardo e Cristoforo prima di ammirare il grandioso panorama su Pienza e la Val d’Orcia.\n\nNel pomeriggio completeremo il nostro percorso ad anello con un mini urban trek nel centro di Montepulciano, borgo che conserva numerose testimonianze storiche ed artistiche come il Palazzo Comunale, il Pozzo dei Grifi e Leoni, il Duomo, la Fortezza Medicea, la Casa di Poliziano e molti altri edifici civili e sacri come la Chiesa di Santa Maria dei Servi.\n\nPer chi lo vorrà (attività facoltativa e soggetta a bigliettazione) possibilità di salire sulla Torre del Palazzo Comunale per ammirare uno dei panorami più spettacolari del Centro Italia.",
+   "descrizione_breve": "Tra le vigne del Nobile da Montepulciano a Monticchiello, con panorami unici sulla Val d'Orcia",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-map-signs",
+   "km_dislivello": "17km/550m",
+   "luogo": "Val di Chiana - Val d'Orcia (SI)",
+   "numero_foto": 175,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Montepulciano e Monticchiello, tra Chiana ed Orcia"
+  },
+  "montieri-sulle-vie-dellargento-10-11-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/montieri",
+   "data": "10/11/2024",
+   "descrizione": "Escursione dalle mille emozioni alla scoperta del territorio di Montieri nel cuore delle Colline Metallifere.\n\nMontieri, antico castello minerario noto come “Mons Aeris” per i ricchi giacimenti di rame e d’argento, con il suo centro medievale, i suoi palazzi e le case torri è il fulcro della nostra escursione.\n\nSeguiremo le antiche vie delle miniere d’argento arrivando alla Buca delle Fate, galleria interamente scavata nel Diaspro ed osserveremo a distanza di sicurezza alcune curiosità mineralogiche come i “Diamanti di Montieri” ed il Marmo Rosso.\n\nAttraverso folti boschi di castagno arriveremo sulla cima del panoramico Poggio di Montieri, punto più alto della nostra escursione e secondo rilievo per elevazione delle Colline Metallifere, da cui la vista spazia dall’Amiata alla Corsica.\n\nNel pomeriggio ammireremo l’enigmatica e bellissima Canonica di San Niccolò, sito archeologico di grande fascino ed enigma con abside a sei petali e finiremo con un trek urbano del centro medievale con il Cassero, l’edificio delle ex Fonderie e le Case Torri Narducci e Biageschi.",
+   "descrizione_breve": "Tra le miniere d'argento e il borgo di Montieri, dalla vetta del Poggio alla Canonica di San Niccolò",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-mountain",
+   "km_dislivello": "13km/600m",
+   "luogo": "Colline Metallifere (GR)",
+   "numero_foto": 119,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Montieri sulle vie dell’Argento"
+  },
+  "passo-di-dante-e-monte-moriglione-19-04-2026": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/monte-moriglione",
+   "data": "19/04/2026",
+   "descrizione": "-",
+   "descrizione_breve": "-",
+   "guida_foto": "img/trekking/escursionisti/wemeet.png",
+   "guida_nome": "Matteo Cafferecci",
+   "guida_sito": "https://www.meetup.com/it-it/wemeet-toscana/",
+   "icona": "fa-tree",
+   "km_dislivello": "13km/600m",
+   "luogo": "-",
+   "numero_foto": 1,
+   "stato": "w",
+   "tipo": "giornaliero",
+   "titolo": "Passo di Dante e monte Moriglione"
+  },
+  "pienza-e-la-val-d-orcia-11-04-2026": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/val-d-orcia",
+   "data": "11/04/2026",
+   "descrizione": "Escursione ad anello nel cuore della Val D’Orcia che tocca due dei borghi più belli della Toscana: Pienza e San Quirico D’Orcia. A fargli da contorno ci sono vasti panorami, verdi colline, campi coltivati, cipressi, fioriture e antichi casolari.",
+   "descrizione_breve": "Tra Pienza e San Quirico: un anello di colline verdi, cipressi e borghi nel cuore della Val D'Orcia",
+   "guida_foto": "img/trekking/escursionisti/wemeet.png",
+   "guida_nome": "Filippo Bianchi",
+   "guida_sito": "https://www.meetup.com/it-it/wemeet-toscana/",
+   "icona": "fa-map-location-dot",
+   "km_dislivello": "18km/500m",
+   "luogo": "Pienza, San Quirico D'Orcia",
+   "numero_foto": 1,
+   "stato": "w",
+   "tipo": "giornaliero",
+   "titolo": "Pienza e la Val D'Orcia"
+  },
+  "porto-ercole-ed-i-forti-spagnoli-02-06-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/porto-ercole",
+   "data": "02/06/2024",
+   "descrizione": "Porto Ercole ed i Forti Spagnoli, itinerario di impagabile bellezza alla scoperta di alcuni degli angoli più storici e suggestivi dell’Argentario.\n\nDa Cala Galera ammireremo l’affascinante ed imponente Forte Santa Caterina a picco sul mare, ci dirigeremo verso il Forte Filippo, struttura fortificata con fossati e bastioni eretta in onore del Re di Spagna Filippo II.\n\nAttraversata Porta Pisana seguiremo il percorso “Caravaggio” nel cuore di Porto Ercole tra pittoreschi vicoli e scalinate, arrivando a Rocca Aldobrandesca che sovrasta il borgo.\n\nScenderemo quindi a mare e ci concederemo un picnic sulla spiaggia con bagno alla Piletta o Le Viste…!\nArriveremo nel pomeriggio a Forte Stella, vero gioiello architettonico completamente restaurato e saluteremo Porto Ercole ammirando un panorama meraviglioso.",
+   "descrizione_breve": "Tra i vicoli di Porto Ercole e i Forti Spagnoli, tra storia, panorami e bagni al mare",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-water",
+   "km_dislivello": "12km/550m",
+   "luogo": "Argentario (GR)",
+   "numero_foto": 46,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Porto Ercole ed i Forti Spagnoli"
+  },
+  "punta-ala-tra-cielo-e-mare-17-03-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/punta-ala",
+   "data": "17/03/2024",
+   "descrizione": "Punta Ala e la sua strepitosa costa, un percorso vario ed estremamente godibile tra mare e cielo che non mancherà di affascinare gli appassionati di percorsi panoramici costieri al di fuori dei circuiti più battuti.\n\nSaliremo sui panoramici crinali di poggi ammantati di essenze mediterranee e ci soffermeremo per riprendere il fiato….ammirando alcuni dei panorami più soprendenti che spaziano dal celebre Isolotto dello Sparviero di balbiana memoria alle Bandite di Scarlino e le isole dell’Arcipelago Toscano.\n\nRespireremo a lungo l’aria salmastra in questa entusiasmante “cavalcata” a fil di colle, raggiunto Poggio del Piastrone inizieremo una discesa che ci condurrà alla bellissima spiaggia di Capo Civinini, uno splendido arenile di sabbia fine e candida di circa 6 km che percorreremo fino ad arrivare a Punta Ala dove ammireremo il calar del sole di una giornata memorabile.",
+   "descrizione_breve": "Lungo i crinali di Punta Ala fino a Capo Civinini, tra panorami marini e spiagge candide",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-water",
+   "km_dislivello": "18km/550m",
+   "luogo": "Punta Ala (GR)",
+   "numero_foto": 33,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Punta Ala, tra cielo e mare"
+  },
+  "sgranar-per-colli-01-06-2024": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/sgranar-per-colli",
+   "data": "01/06/2024",
+   "descrizione": "La camminata al tramonto Sgranar per Colli è una passeggiata di circa 10 km alla scoperta di alcuni luoghi suggestivi del Comune di Buggiano (PT) in un percorso attraverso la storia, il paesaggio e le tradizioni.\n\nIl percorso è articolato in varie tappe con punti di degustazione, dove assaggiare piatti della tradizione, scoprire in libertà i paesaggi e i paesi attraversati; ad allietare ulteriormente la passeggiata ci saranno anche intrattenimenti musicali ad opera di gruppi nati e cresciuti nel nostro territorio.",
+   "descrizione_breve": "Passeggiata a tappe tra i colli di Buggiano, tra degustazioni tipiche e musica locale",
+   "guida_foto": "img/trekking/escursionisti/sgranar.png",
+   "guida_nome": "Selva Società Cooperativa Sociale",
+   "guida_sito": "https://sgranarpercolli.it/",
+   "icona": "fa-mountain",
+   "km_dislivello": "10km/-m",
+   "luogo": "Borgo a Buggiano (PT)",
+   "numero_foto": 22,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Sgranar per Colli"
+  },
+  "sicilia-la-perla-nera-del-mediterraneo-tra-trekking-capperi-": {
+   "aggiornato": 1797878635449,
+   "date": {
+    "al": "10/05/2026",
+    "da": "07/05/2026"
+   },
+   "descrizione": "Pantelleria è un'isola unica, sospesa tra influenze tunisine e siciliane, resa straordinaria dalla sua posizione che ha favorito un mix eccezionale di elementi naturali e culturali. La visita al Parco Nazionale dell'isola, il primo e unico in Sicilia, offre un’immersione totale in questo paesaggio esotico e affascinante: dal Lago di Venere all'Arco dell'Elefante, dai boschi di Montagna Grande alle vedute sconfinanti sul mare. Tra crateri spenti, piane fumaroliche e scogliere imponenti, Pantelleria rivela il suo carattere autentico, con i tipici dammusi, i muretti a secco e i giardini panteschi. In questa terra apparentemente ostile, nascono eccellenze gastronomiche come il cappero e il passito, riconosciute come patrimonio UNESCO. Un viaggio che unisce natura e sapori intensi, svelando il fascino della “Perla Nera” del Mediterraneo.",
+   "descrizione_breve": "Pantelleria: tra laghi, dammusi e sapori UNESCO, un viaggio unico nella natura selvaggia della Perla Nera",
+   "guida_foto": "img/trekking/escursionisti/itinerrando.png",
+   "guida_nome": "Giacomo Criscenti",
+   "guida_sito": "https://www.itinarrando.com/",
+   "icona": "fa-compass",
+   "luogo": "Pantelleria",
+   "stato": "p",
+   "tappe": [
+    {
+     "cartella_foto": "img/trekking/pantelleria/g01",
+     "descrizione_tappa": "Lago di Venere e Punta Spadillo - Trekking di benvenuto alla scoperta dell’incantevole costa nord Dati tecnici: Lunghezza: 8,5 km - Dislivello: +50 m/-300 m - Difficoltà: poco impegnativo.",
+     "giorno": "07/05/2026",
+     "km_dislivello": "8.5km/50m",
+     "numero_foto": 1
+    },
+    {
+     "cartella_foto": "img/trekking/pantelleria/g02",
+     "descrizione_tappa": "Piana di Ghirlanda - Un’immersione nel paesaggio pantesco, tra dammusi, capperi e passito Dati Tecnici: Lunghezza: 11 km - Dislivello: +300 m/-400 - Difficoltà: mediamente impegnativo.",
+     "giorno": "08/05/2026",
+     "km_dislivello": "11km/500m",
+     "numero_foto": 1
+    },
+    {
+     "cartella_foto": "img/trekking/pantelleria/g03",
+     "descrizione_tappa": "Montagna Grande - Trekking nel cuore dell’Isola, tra verdi crateri spenti e surreali fumarole attive Dati Tecnici: Lunghezza: 12 km - Dislivello: +650 m - Difficoltà: mediamente  impegnativo.",
+     "giorno": "09/05/2026",
+     "km_dislivello": "12km/650m",
+     "numero_foto": 1
+    },
+    {
+     "cartella_foto": "img/trekking/pantelleria/g04",
+     "descrizione_tappa": "Testimonianze del passato di un’isola straordinaria - sito archeologico del Sesi.",
+     "giorno": "10/05/2026",
+     "km_dislivello": "0km/0m",
+     "numero_foto": 1
+    }
+   ],
+   "tipo": "viaggio",
+   "titolo": "Sicilia: la perla nera del mediterraneo tra trekking, capperi e dammusi"
+  },
+  "trekking-a-caltabellotta-04-01-2026": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/caltabellotta",
+   "data": "04/01/2026",
+   "descrizione": "L'escursione sarà a Caltabellotta (AG) sui monti sicani, difficoltà media e durata di circa 6 ore. A fine escursione ci si potrà trattenere per visitare il presepe vivente, uno dei più belli della Sicilia.",
+   "descrizione_breve": "Sui Monti Sicani alla scoperta di Caltabellotta, tra trekking panoramico e presepe vivente",
+   "guida_foto": "img/trekking/escursionisti/itinerrando.png",
+   "guida_nome": "Giacomo Criscenti",
+   "guida_sito": "https://www.itinarrando.com/",
+   "icona": "fa-map-location-dot",
+   "km_dislivello": "20km/-m",
+   "luogo": "Caltabellotta",
+   "numero_foto": 22,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Trekking a Caltabellotta"
+  },
+  "trekking-sopra-firenze-sul-monte-morello-28-03-2026": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/monte-morello",
+   "data": "28/03/2026",
+   "descrizione": "I monti di Firenze e la vista piana, con possibilità di trovare la neve",
+   "descrizione_breve": "I monti di Firenze e la vista piana, con possibilità di trovare la neve",
+   "guida_foto": "img/trekking/escursionisti/wemeet.png",
+   "guida_nome": "Filippo Bianchi",
+   "guida_sito": "https://www.meetup.com/it-it/wemeet-toscana/",
+   "icona": "fa-map-location-dot",
+   "km_dislivello": "13km/700m",
+   "luogo": "Monte Morello",
+   "numero_foto": 21,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Trekking sopra Firenze sul Monte Morello"
+  },
+  "valle-della-luna-incanto-di-pietra-e-mare-11-05-2025": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/valle-luna",
+   "data": "11/05/2025",
+   "descrizione": "Esploreremo un ambiente naturale mozzafiato, vetuste leccete ed intricata macchia mediterranea che si aprono nello spettacolare anfiteatro roccioso della Valle della Luna, una vera e propria poesia di roccia con incredibili fioriture primaverili.\n\nCi addentreremo nei caratteristici “botri” del Masaccio e del Fortulla, dove scopriremo le vecchie gallerie minerarie di Campolecciano ed Escafrullina e raggiungeremo Monte Carvoli e Monte Pelato, due straordinari balconi panoramici vista Arcipelago.",
+   "descrizione_breve": "Tra la Valle della Luna e i botri del Masaccio, tra miniere e vette panoramiche vista mare",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-mountain",
+   "km_dislivello": "17km/560m",
+   "luogo": "Monti Livornesi",
+   "numero_foto": 88,
+   "stato": "c",
+   "tipo": "giornaliero",
+   "titolo": "Valle della Luna, Incanto di Pietra e Mare"
+  },
+  "vivo-d-orcia-e-le-sorgenti-dell-ermicciolo-07-09-2025": {
+   "aggiornato": 1797878635449,
+   "cartella_foto": "img/trekking/vivo-orcia",
+   "data": "07/09/2025",
+   "descrizione": "Visiteremo (1 ora circa) la Sorgente dell’Ermicciolo, una galleria di 80 metri dove ammireremo il fragore dell’acqua che esce dalla roccia collegando la sorgente con lo storico Acquedotto del Vivo.\n\nEsploreremo i boschi alle pendici del Monte Amiata, un ambiente naturale di elevato pregio costituito da estese faggete e castagni, enormi massi erratici, torrenti, cascatelle e piccoli ponti in legno, luoghi che incarnano a pieno la definizione di realismo magico.\n\nCi godremo il fresco con un bel picnic nella secolare faggeta e completeremo il nostro itinerario tra scenari incantati, essiccatoi e l’affascinante Oratorio di San Bartolomeo.",
+   "descrizione_breve": "Dalla sorgente dell'Ermicciolo alle faggete dell'Amiata, tra cascatelle e boschi incantati",
+   "guida_foto": "img/trekking/escursionisti/landscape.png",
+   "guida_nome": "Dario Favi",
+   "guida_sito": "https://landscapewalkingtours.com/",
+   "icona": "fa-mountain",
+   "km_dislivello": "13km/380m",
+   "luogo": "Amiata (SI)",
+   "numero_foto": 1,
+   "stato": "w",
+   "tipo": "giornaliero",
+   "titolo": "Vivo d'Orcia e le Sorgenti dell'Ermicciolo"
+  }
+ },
+ "citazioni": {
+  "-P9RtUpjfImSqvJmMk8c": {
+   "aggiornato": 1797928655845,
+   "autore": "Oscar Wilde - Il ritratto di Dorian Gray",
+   "frase": "Lord Henry disse: \"La gente ama molto dare quello che avrebbe bisogno di ricevere; è quello che io chiamo un abisso di generosità\""
+  },
+  "antonino-daidone-4": {
+   "aggiornato": 1797878635449,
+   "autore": "Antonino Daidone",
+   "frase": "Avanti SEMPRE indietro MAI"
+  },
+  "erich-fromm-2": {
+   "aggiornato": 1797928758303,
+   "autore": "Erich Fromm - L'arte di amare",
+   "frase": "l'amore maturo è unione a condizione di preservare la propria integrità, la propria individualità, l'amore è un potere attivo dell'uomo; un potere che annulla le pareti che lo separano dai suoi simili, che gli fa superare il senso di isolamento e di separazione, e tuttavia gli permette di essere se stesso e di conservare la propria integrità."
+  },
+  "gabriella-tupini-1": {
+   "aggiornato": 1797878635449,
+   "autore": "Gabriella Tupini",
+   "frase": "la consapevolezza è la capacità di togliere tutto ciò che ci hanno raccontato gli altri e di fare leva su quello che sperimentiamo noi, senza pensare che quello che abbiamo sperimentato è la verità assoluta."
+  },
+  "luigi-pirandello-5": {
+   "aggiornato": 1797928730541,
+   "autore": "Luigi Pirandello -  Uno, nessuno e centomila",
+   "frase": "La vera solitudine è in un luogo che vive per sé e che per voi non ha traccia né voce, e dove dunque l'estraneo siete voi."
+  },
+  "treccani-3": {
+   "aggiornato": 1797928786065,
+   "autore": "Treccani - Definizione classica di libertà",
+   "frase": "la libertà è la capacità del soggetto di agire (o di non agire) senza costrizioni o impedimenti esterni, e di autodeterminarsi scegliendo autonomamente i fini e i mezzi atti a conseguirli"
+  }
+ }
+}

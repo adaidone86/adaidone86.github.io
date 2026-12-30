@@ -224,7 +224,7 @@
 /* La tracklist resta nascosta finché la puntina non è sul disco */
 .tracklist-attesa { display: none; margin: 0; color: var(--grigio); font-size: 0.95rem; }
 .modal-tracklist.bloccata .tracklist-attesa { display: block; }
-.modal-tracklist.bloccata .tracklist-tabs, .modal-tracklist.bloccata .tracklist-containers { display: none; }
+.modal-tracklist.bloccata .tracklist-containers { display: none; }
 .modal-tracklist:not(.bloccata) .tracklist-containers { animation: compaiono 0.5s ease; }
 @keyframes compaiono { from { opacity: 0; transform: translateY(8px); } }
 
@@ -290,10 +290,6 @@
 .modal-tracklist { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--linea); }
 .modal-tracklist h4 { font-size: 1rem; margin-bottom: 12px; }
 .modal-tracklist h4 i { color: var(--giallo-scuro); margin-right: 6px; }
-.tracklist-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-.tab-btn { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--linea); background: var(--bianco); color: var(--testo); cursor: pointer; font: inherit; font-size: 0.82rem; font-weight: 500; transition: background-color 0.15s, color 0.15s; }
-.tab-btn:hover { border-color: var(--giallo-scuro); }
-.tab-btn.active { background: var(--inchiostro); color: var(--giallo); border-color: var(--inchiostro); }
 .tab-content { list-style: none; margin: 0; padding: 0; }
 .track-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--linea); font-size: 0.93rem; }
 .track-title { flex: 1; }

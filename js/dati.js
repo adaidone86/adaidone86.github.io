@@ -7,7 +7,7 @@
  *   (nodi /vinili, /trekking, /citazioni): quello che inserisci dalla pagina admin
  *   compare subito sul sito, senza commit.
  * - Se Firebase non è configurato, non risponde o il nodo è vuoto,
- *   usa i file JSON in dati/ (il sito funziona comunque).
+ *   usa la copia in dati/backup.json (il sito funziona comunque).
  *
  * Le pagine del sito leggono con una semplice richiesta (API REST); l'SDK di Firebase lo carica solo admin.html.
  * Ogni elemento letto dal database ha anche "id" (la sua chiave nel database).
@@ -15,11 +15,7 @@
  */
 window.Dati = (function () {
     const SDK = "https://www.gstatic.com/firebasejs/10.7.0/";
-    const FILE = {
-        vinili: "dati/vinili/vinili.json",
-        trekking: "dati/trekking/trekking.json",
-        citazioni: "dati/citazioni/citazioni.json"
-    };
+    const BACKUP = "dati/backup.json"; // copia del database: la aggiorna py/backup.py
     const ATTESA_MAX = 6000; // ms: oltre, si passa ai file
 
     const scriptCaricati = {};
@@ -60,14 +56,20 @@ window.Dati = (function () {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const valori = await res.json();
         if (!valori) return null;
-        return Object.entries(valori).filter(([, valore]) => valore).map(([id, valore]) => ({ ...valore, id }));
+        return inElenco(valori);
     }
 
-    async function daFile(raccolta) {
-        const res = await fetch(FILE[raccolta]);
+    /** Il backup intero: { creato, vinili: { chiave: {...} }, trekking: {...}, citazioni: {...} } */
+    async function backup() {
+        const res = await fetch(BACKUP, { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const dati = await res.json();
-        return Array.isArray(dati) ? dati : [];
+        return res.json();
+    }
+
+    const inElenco = (valori) => Object.entries(valori || {}).filter(([, valore]) => valore).map(([id, valore]) => ({ ...valore, id }));
+
+    async function daFile(raccolta) {
+        return inElenco((await backup())[raccolta]);
     }
 
     async function carica(raccolta) {
@@ -75,7 +77,7 @@ window.Dati = (function () {
             const elenco = await daFirebase(raccolta);
             if (elenco && elenco.length) return { elenco, fonte: "firebase" };
         } catch (e) {
-            console.warn(`Firebase non disponibile per "${raccolta}", uso il file:`, e.message);
+            console.warn(`Firebase non disponibile per "${raccolta}", uso il backup:`, e.message);
         }
         return { elenco: await daFile(raccolta), fonte: "file" };
     }
@@ -85,8 +87,8 @@ window.Dati = (function () {
 
     /**
      * Identificativo di un'uscita (usato nell'indirizzo escursione.html?id=…).
-     * Dal database è la sua chiave; dai file è costruito come la chiave dell'importazione
-     * (titolo + data, in minuscolo e senza accenti), così l'indirizzo è lo stesso in entrambi i casi.
+     * È la sua chiave nel database, la stessa anche nel backup.
+     * Se manca si costruisce da titolo + data (in minuscolo e senza accenti).
      */
     function slug(testo) {
         return String(testo || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -96,5 +98,5 @@ window.Dati = (function () {
         return t.id || slug(`${t.titolo}-${t.data || (t.date && t.date.da) || ""}`);
     }
 
-    return { carica, firebase: caricaFirebase, daFile, FILE, url, slug, idTrek };
+    return { carica, firebase: caricaFirebase, daFile, backup, url, slug, idTrek };
 })();

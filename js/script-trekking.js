@@ -19,12 +19,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const linkSicuro = (u) => /^https?:\/\//i.test(String(u || "")) ? u : "#";
 
     // --- 1. CARICAMENTO DATI ---
-    // Dal database (se Firebase è configurato) oppure da dati/trekking/trekking.json
+    // Dal database (se Firebase è configurato) oppure da dati/backup.json
     Dati.carica('trekking')
         .then(({ elenco }) => {
             tuttiITrek = elenco.filter(t => t && t.titolo)
                 .sort((a, b) => comeData(dataInizio(b)) - comeData(dataInizio(a)));
             renderTrek(tuttiITrek);
+            Cartina.disegna(tuttiITrek);
 
             if (typeof initGlobalSearch === "function") {
                 initGlobalSearch('trek-search', tuttiITrek, renderTrek, ['titolo', 'luogo', 'descrizione_breve']);

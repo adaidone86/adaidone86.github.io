@@ -110,3 +110,78 @@
 
 /* La card è un link alla pagina dell'uscita (escursione.html) */
 a.trek-item { text-decoration: none; color: inherit; }
+
+/* ---------- Cartina 3D dell'Italia (js/cartina.js) ---------- */
+.cartina { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.cartina-palco { position: relative; scroll-margin: 80px 0 20px; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 945 / 1070; }
+.cartina-palco svg { display: block; width: 100%; height: 100%; }
+.ombra-italia { fill: rgba(26, 26, 26, 0.07); transition: opacity 0.5s; }
+.regione { transition: opacity 0.5s, transform 0.25s; outline: none; }
+.regione .faccia { stroke-width: 1px; stroke-linejoin: round; transition: fill 0.2s; }
+.regione.spenta .faccia { fill: #b5b0a4; stroke: #dedbd2; }
+.regione.spenta .lati { fill: #88837a; }
+.regione.visitata .faccia { fill: #f58a1f; stroke: #ffc27f; }
+.regione.visitata .lati { fill: #b4590a; }
+.regione.prevista .faccia { fill: url(#righe); stroke: #f58a1f; }
+.regione.prevista .lati { fill: #9a7f5e; }
+.regione.visitata, .regione.prevista { cursor: pointer; }
+.cartina-palco:not(.ingrandita) .regione:is(.visitata, .prevista):is(:hover, :focus-visible) { transform: translateY(-70px); }
+.regione.visitata:is(:hover, :focus-visible) .faccia { fill: #ff9d3b; }
+.ingrandita .regione:not(.scelta) { opacity: 0; pointer-events: none; }
+.ingrandita .regione.scelta { cursor: default; }
+.ingrandita .regione.visitata.scelta .faccia { fill: #f79a3e; }
+.ingrandita .ombra-italia { opacity: 0; }
+
+.cartina-puntine { position: absolute; inset: 0; pointer-events: none; }
+.puntina {
+    position: absolute; width: 22px; height: 30px; margin: -30px 0 0 -11px; padding: 0; border: 0; background: none;
+    cursor: pointer; pointer-events: auto; animation: puntina-cade 0.45s cubic-bezier(0.3, 1.4, 0.6, 1) backwards;
+}
+.puntina::before {
+    content: ""; position: absolute; left: 1px; top: 1px; width: 20px; height: 20px;
+    background: var(--inchiostro); border: 2px solid var(--bianco); border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+    box-shadow: -2px 3px 5px rgba(0, 0, 0, 0.35); transition: background-color 0.15s;
+}
+.puntina::after { content: ""; position: absolute; left: 7px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--giallo); }
+.puntina.vuota::before { background: var(--bianco); border-color: var(--inchiostro); }
+.puntina:is(:hover, :focus-visible, .scelta) { z-index: 3; outline: none; }
+.puntina:is(:hover, :focus-visible, .scelta)::before { background: #c62828; }
+@keyframes puntina-cade { from { opacity: 0; transform: translateY(-60px); } to { opacity: 1; transform: none; } }
+
+.cartellino {
+    position: absolute; z-index: 5; width: 240px; padding: 14px 16px; pointer-events: auto;
+    display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem;
+    background: var(--bianco); border: 1px solid var(--linea); border-radius: 12px; box-shadow: 0 12px 30px rgba(26, 26, 26, 0.22);
+}
+.cartellino strong { font-size: 0.95rem; line-height: 1.3; padding-right: 20px; color: var(--inchiostro); }
+.cartellino span, .cartellino em { color: var(--grigio); }
+.cartellino a { margin-top: 4px; font-weight: 600; color: var(--marrone); }
+.cartellino-chiudi { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border: 0; background: none; color: var(--grigio); cursor: pointer; }
+
+.cartina-pannello h3 { font-size: 1.5rem; margin-bottom: 8px; }
+.cartina-pannello p { color: var(--grigio); margin: 0 0 18px; }
+.cartina-scelte { display: grid; gap: 10px; }
+.scelta-regione {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; font: inherit; text-align: left;
+    color: var(--inchiostro); text-decoration: none; background: var(--bianco); border: 1px solid var(--linea); border-left: 6px solid #f58a1f; border-radius: 12px;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.scelta-regione span { font-size: 0.88rem; color: var(--grigio); }
+.scelta-regione.prevista { border-left-style: dashed; }
+.scelta-regione.estero { border-left-color: var(--giallo); }
+button.scelta-regione { cursor: pointer; }
+:is(button, a).scelta-regione:hover { transform: translateX(4px); box-shadow: var(--ombra); }
+.cartina-indietro { padding: 0; margin-bottom: 14px; border: 0; background: none; font: inherit; font-weight: 600; color: var(--marrone); cursor: pointer; }
+.cartina-elenco { list-style: none; margin: 0; padding: 0 6px 0 0; max-height: 460px; overflow-y: auto; }
+.cartina-elenco button {
+    display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 10px 8px; font: inherit; font-size: 0.92rem; text-align: left;
+    color: var(--inchiostro); background: none; border: 0; border-bottom: 1px solid var(--linea); cursor: pointer;
+}
+.cartina-elenco button:hover { background: var(--giallo-chiaro); }
+.cartina-elenco strong { font-weight: 500; }
+.cartina-elenco span { flex-shrink: 0; font-size: 0.84rem; color: var(--grigio); }
+.cartina-fonte { margin: 22px 0 0; font-size: 0.78rem; color: var(--grigio); }
+.cartina { grid-template-columns: 1fr; gap: 20px; }
+.cartina-elenco { max-height: 300px; }
+.cartellino { width: 210px; }
+.puntina { transform-origin: bottom; scale: 0.85; }

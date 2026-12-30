@@ -87,6 +87,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const nascosta = i > limite;
             const indice = foto.length;
             foto.push({
+                gruppo, prima: i === 1,
                 grande: [`${base}/${i}.webp`, `${base}/${i}.jpg`],
                 mini: [`${base}/mini/${i}.webp`, `${base}/${i}.webp`, `${base}/${i}.jpg`],
                 didascalia: `${etichetta} · ${i}/${quante}`
@@ -95,7 +96,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             nodi.push(`
                 <figure class="nodo polaroid ${lato++ % 2 ? "sinistra" : "destra"}${nascosta ? " in-attesa" : ""}" data-foto="${indice}" data-gruppo="${gruppo}" style="--giro:${inclinazione}deg">
                     <button class="pol-foto" aria-label="Apri la foto ${i}">
-                        <img data-foto-img="${indice}" alt="${esc(trek.titolo)} - foto ${i}" loading="lazy" decoding="async" width="320" height="320">
+                        <img data-foto-img="${indice}" alt="${esc(trek.titolo)} - foto ${i}" loading="${i === 1 ? "eager" : "lazy"}" decoding="async" width="320" height="320">
                     </button>
                     <figcaption>${esc(etichetta)} · ${i}</figcaption>
                 </figure>`);
@@ -105,6 +106,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     };
 
+    const FOTO_IN_ARRIVO = `<div class="nodo punto in-arrivo"><span>📸 Foto in arrivo</span></div>`;
     if (viaggio) {
         trek.tappe.forEach((tp, g) => {
             const km = kmDislivello(tp);
@@ -121,20 +123,32 @@ document.addEventListener("DOMContentLoaded", async () => {
     } else {
         aggiungiFoto(trek.cartella_foto, Number(trek.numero_foto) || 0, trek.luogo && trek.luogo !== "-" ? trek.luogo : trek.titolo, 20);
     }
-    if (!foto.length) nodi.push(`<div class="nodo punto"><span>📸 Foto in arrivo</span></div>`);
+    if (!foto.length) nodi.push(FOTO_IN_ARRIVO);
     nodi.push(`<div class="nodo punto arrivo"><span>🏁 Arrivo</span></div>`);
     contenitoreTappe.innerHTML = nodi.join("");
+    const arrivo = contenitoreTappe.querySelector(".arrivo");
+
+    foto.forEach((f, i) => { f.el = contenitoreTappe.querySelector(`.polaroid[data-foto="${i}"]`); });
 
     // Foto delle polaroid: miniatura, poi le alternative; se manca del tutto la polaroid sparisce
     foto.forEach((f, i) => {
         const img = contenitoreTappe.querySelector(`[data-foto-img="${i}"]`);
-        f.el = img.closest(".polaroid");
         let tentativo = 0;
         img.onerror = () => {
             img.removeAttribute("srcset");   // se la versione scelta manca, si provano le alternative una per una
             tentativo++;
             if (tentativo < f.mini.length) img.src = f.mini[tentativo];
-            else { f.mancante = true; f.el.remove(); ricalcolaPresto(); }
+            else {
+                // Le foto sono numerate da 1 senza buchi: se manca la prima, la cartella è vuota e spariscono tutte
+                foto.filter(x => x === f || (f.prima && x.gruppo === f.gruppo)).forEach(x => { x.mancante = true; x.el.remove(); });
+                if (f.prima) contenitoreTappe.querySelector(`.altre [data-gruppo="${f.gruppo}"]`)?.closest(".altre").remove();
+                if (foto.every(x => x.mancante) && !contenitoreTappe.querySelector(".in-arrivo")) {   // il numero di foto è scritto, ma i file non ci sono ancora
+                    arrivo.insertAdjacentHTML("beforebegin", FOTO_IN_ARRIVO);
+                    osserva.observe(arrivo.previousElementSibling);
+                    $("esc-dati").querySelector(".fa-camera")?.closest("li").remove();
+                }
+                ricalcolaPresto();
+            }
         };
         f.mostra = () => {
             // Il browser sceglie da solo: miniatura (320px) sul telefono, foto grande (1600px)

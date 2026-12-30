@@ -82,11 +82,10 @@
     // Il fronte della moneta è l'immagine con cui si è lasciata la pagina precedente
     // (es. da Trekking a Vinili: si parte dalla foto del trekking e si gira sul vinile).
     // Viene scritta SUBITO nell'HTML, già giusta: niente scambio di immagine dopo.
-    const CHIAVE_MEMORIA = "lastProfileImage";
+    const CHIAVE_MEMORIA = "lastProfileImageV2"; // la v1 ha la sua: le immagini non sono le stesse
     let fronte = FOTO_PROFILO;
     try {
-        // la v1 usa la stessa memoria, ma scrive "../img/..."
-        const ultima = (localStorage.getItem(CHIAVE_MEMORIA) || "").replace(/^\.\.\//, "");
+        const ultima = localStorage.getItem(CHIAVE_MEMORIA) || "";
         if (ultima && /^img\/[\w\-./]+\.(png|jpe?g|webp|svg)$/i.test(ultima)) fronte = ultima;
         // la prossima pagina partirà da quella che mostra questa (dalla Home: la foto profilo)
         localStorage.setItem(CHIAVE_MEMORIA, retro || FOTO_PROFILO);

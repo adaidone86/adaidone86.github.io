@@ -9,6 +9,8 @@ cartella come argomento:  python rinomina.py img/trekking/nuovo-trekking).
 - Tutte le foto diventano .jpg minuscolo (.JPG, .jpeg, .JPEG -> .jpg);
   le .png restano .png
 - Non sovrascrive mai niente: rinomina prima con nomi temporanei, poi con quelli finali
+- Se nella cartella ci sono già foto ottimizzate (1.webp, 2.webp, ...) continua dal numero
+  successivo: così si possono aggiungere foto a un trekking già pubblicato
 - Tocca solo le immagini (non lo script stesso, né file come desktop.ini)
 
 Dopo, dalla cartella principale del sito:  python py/ottimizza-foto.py
@@ -24,6 +26,12 @@ def ordine_naturale(nome):
     return [int(p) if p.isdigit() else p.lower() for p in re.split(r"(\d+)", nome)]
 
 
+def ultima_ottimizzata(cartella):
+    """Il numero più alto tra le foto già convertite in .webp (0 se non ce ne sono)."""
+    numeri = [int(m.group(1)) for m in (re.fullmatch(r"(\d+)\.webp", f, re.IGNORECASE) for f in os.listdir(cartella)) if m]
+    return max(numeri, default=0)
+
+
 def rinomina_file(cartella):
     nome_script = os.path.basename(__file__)
     foto = [f for f in os.listdir(cartella)
@@ -32,7 +40,11 @@ def rinomina_file(cartella):
             and os.path.splitext(f)[1].lower() in ESTENSIONI]
     foto.sort(key=ordine_naturale)
 
-    print(f"Trovate {len(foto)} foto da rinominare in {cartella}\n")
+    print(f"Trovate {len(foto)} foto da rinominare in {cartella}")
+    gia_presenti = ultima_ottimizzata(cartella)
+    if gia_presenti:
+        print(f"Ci sono già foto ottimizzate fino alla {gia_presenti}: le nuove partono da {gia_presenti + 1}")
+    print()
 
     # 1. nomi temporanei (evita di sovrascrivere un file che si chiama già "2.jpg")
     temporanei = []
@@ -42,13 +54,13 @@ def rinomina_file(cartella):
         temporanei.append((nome, tmp))
 
     # 2. nomi finali
-    for numero, (originale, tmp) in enumerate(temporanei, 1):
+    for numero, (originale, tmp) in enumerate(temporanei, gia_presenti + 1):
         estensione = ESTENSIONI[os.path.splitext(tmp)[1].lower()]
         nuovo = f"{numero}{estensione}"
         os.rename(os.path.join(cartella, tmp), os.path.join(cartella, nuovo))
         print(f"Rinominato: {originale}  -->  {nuovo}")
 
-    print(f"\nOperazione completata! Nel JSON metti \"numero_foto\": {len(foto)}")
+    print(f"\nOperazione completata! Dopo ottimizza-foto.py, nella pagina admin metti \"Numero foto\": {gia_presenti + len(foto)}")
 
 
 if __name__ == "__main__":

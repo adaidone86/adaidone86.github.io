@@ -9,7 +9,7 @@
  *    scende sulla traccia e parte l'anteprima (le note volano). "Salta" va dritto alle canzoni.
  *  - Filtri per genere e ricerca lavorano insieme.
  *
- * I dati arrivano da Firebase (se configurato) oppure da dati/vinili/vinili.json (Dati.carica).
+ * I dati arrivano da Firebase (se configurato) oppure da dati/backup.json (Dati.carica).
  */
 (function () {
     let allAlbums = [];
@@ -444,6 +444,7 @@
                     ? "🎚️ Il disco gira: trascina la puntina sul disco · oppure spegni e togli il disco"
                     : "⏻ Accendi il giradischi col pulsante in basso · oppure trascina via il disco";
             case "braccio":
+                if (gioco.acceso && !lati.length) return "🤷 Di questo disco non ho ancora scritto le canzoni · per toglierlo riporta prima la puntina a riposo";
                 return gioco.acceso
                     ? "🎵 Scegli una canzone qui sotto · per togliere il disco riporta prima la puntina a riposo"
                     : "⏻ La puntina è sul disco: accendi il giradischi per sentire le canzoni";
@@ -851,7 +852,8 @@
             await audioCorrente.play();
             if (richiesta === richiestaAudio) impostaIcona(btn, 'pausa');
         } catch (e) {
-            fermaAudio();
+            // Se intanto è partito un altro brano, l'errore di questo non deve fermarlo né alzargli la puntina
+            if (richiesta === richiestaAudio) fermaAudio();
         }
     }
 

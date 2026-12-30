@@ -46,7 +46,7 @@
             <button class="scheda" data-scheda="trekking">🥾 Trekking</button>
             <button class="scheda" data-scheda="citazioni">💡 Citazioni</button>
             <button class="scheda" data-scheda="visite">📊 Visite</button>
-            <button class="scheda" data-scheda="importa">📦 Importa / Backup</button>
+            <button class="scheda" data-scheda="importa">📦 Backup</button>
         </nav>
 
         <!-- Elenco + modulo, uguale per vinili / trekking / citazioni -->
@@ -74,21 +74,25 @@
 
         <!-- Importa / backup -->
         <div class="area riquadro" id="area-importa" hidden>
-            <h2>Importa i dati attuali</h2>
+            <h2>Copia di sicurezza</h2>
             <p class="nota">
-                Da fare una volta sola, all'inizio: copia nel database i dati che oggi stanno nei file JSON del sito.
-                Se il database contiene già dei dati, ti viene chiesto se sostituirli.
+                Scarica vinili, trekking e citazioni in <code>backup.json</code>. Il sito ne tiene una copia in
+                <code>dati/backup.json</code>: per aggiornarla lancia <code>py/backup.py</code>, oppure metti lì il file
+                scaricato da qui, e fai il commit.
             </p>
             <div class="azioni">
-                <button class="btn" data-importa="vinili">💿 Importa vinili</button>
-                <button class="btn" data-importa="trekking">🥾 Importa trekking</button>
-                <button class="btn" data-importa="citazioni">💡 Importa citazioni</button>
+                <button class="btn" id="btn-backup"><i class="fa-solid fa-download"></i> Scarica backup</button>
             </div>
 
-            <h2>Copia di sicurezza</h2>
-            <p class="nota">Scarica tutto il contenuto del database in un file JSON, da tenere da parte.</p>
+            <h2>Ripristina dal backup</h2>
+            <p class="nota">
+                Rimette nel database i dati di <code>dati/backup.json</code>. Serve solo se qualcosa è andato perso:
+                quello che hai aggiunto o cambiato dopo il backup viene sostituito. Ti viene chiesta conferma.
+            </p>
             <div class="azioni">
-                <button class="btn" id="btn-backup"><i class="fa-solid fa-download"></i> Scarica backup</button>
+                <button class="btn" data-importa="vinili">💿 Ripristina vinili</button>
+                <button class="btn" data-importa="trekking">🥾 Ripristina trekking</button>
+                <button class="btn" data-importa="citazioni">💡 Ripristina citazioni</button>
             </div>
             <p class="esito" id="esito-importa" hidden></p>
         </div>

@@ -38,8 +38,8 @@ Tutte le pagine hanno lo stesso stile (restyling): barra in alto, testata con la
   sfogliano con rotellina, trascinamento o frecce. Tirando SU il disco davanti (o con "Guardalo da
   vicino") il disco si solleva al centro e si gira col mouse/dito per vedere il retro: se il vinile ha il
   campo "retro" (immagine del retro della copertina) si vede quella, altrimenti un retro disegnato con
-  titolo e tracklist. Il retro si aggiunge dalla pagina admin ("Retro della copertina") oppure mettendo
-  retro.jpg nella cartella del disco e rilanciando py/indice-vinili.py. Un clic sul disco sollevato
+  titolo e tracklist. Il retro si aggiunge dalla pagina admin ("Retro della copertina"),
+  per esempio img/vinile/<cartella>/retro.jpg. Un clic sul disco sollevato
   apre il giradischi.
   Cliccando il disco davanti si apre la scheda col
   giradischi, che è un piccolo gioco: clic sulla copertina (il disco esce a metà), lo trascini fuori
@@ -73,7 +73,7 @@ Le due versioni sono DUE SITI SEPARATI che raccontano le stesse cose in modo div
 - versione 2 (attuale, creata a dicembre 2026, nella cartella principale): adaidone86.github.io/
 - v1/ (aprile 2026 - dicembre 2026, archivio da NON modificare): solo dall'indirizzo adaidone86.github.io/v1/
 - nessuna delle due ha link verso l'altra (niente interruttore): chi è in una non vede l'altra
-- in comune hanno solo le immagini della cartella img/ (../img/): per questo nella galleria della v1
+- le immagini usate solo dalla v1 stanno in v1/img/; le altre sono in comune, nella cartella img/ (../img/): per questo nella galleria della v1
   le foto sono le .webp nuove, perché le .jpg originali non sono più nel sito
 - la v1 ha il suo CV (v1/dati/lavoro/CV.pdf) e i suoi dati (v1/dati/)
 - uniche modifiche fatte alla copia v1: percorsi delle immagini, foto .webp, data di dismissione
@@ -83,7 +83,7 @@ Le due versioni sono DUE SITI SEPARATI che raccontano le stesse cose in modo div
 FIREBASE: VINILI, TREKKING E CITAZIONI DAL DATABASE
 Con Firebase collegato, vinili, trekking e citazioni si aggiungono e modificano dalla pagina
 admin.html (anche dal telefono): appena salvi, il sito li mostra, senza commit.
-Senza Firebase (js/firebase-config.js con null) il sito usa i file JSON in dati/, come prima.
+Se Firebase non risponde (o in js/firebase-config.js c'è null) il sito usa la copia in dati/backup.json.
 
 Messa in funzione (una volta sola):
   1. console.firebase.google.com -> Crea un progetto (Analytics e Gemini si possono disattivare)
@@ -95,8 +95,8 @@ Messa in funzione (una volta sola):
      e copia il suo "UID utente"
   6. Realtime Database -> Dati: aggiungi il nodo  admins  con dentro  <il tuo UID> = true
      (solo chi è in admins può scrivere; tutti possono leggere vinili, trekking e citazioni)
-  7. Apri admin.html, accedi, scheda "Importa / Backup": importa vinili, trekking e citazioni
-     (copia nel database i dati attuali dei file JSON)
+  7. Apri admin.html, accedi, scheda "Backup": ripristina vinili, trekking e citazioni
+     (copia nel database i dati di dati/backup.json)
 
 Da sapere:
 - Le foto dei trekking restano file del sito (cartella + py/rinomina.py + py/ottimizza-foto.py + commit):
@@ -104,8 +104,6 @@ Da sapere:
 - Per i vinili la copertina è un indirizzo: "Compila da iTunes" la trova da solo
   (insieme ad anno, genere e tracklist); in alternativa img/vinile/<cartella>/cover.jpg.
 - Nel database "km/dislivello" si chiama "km_dislivello" (Firebase non accetta la / nei nomi): il sito legge entrambi.
-- Dopo l'importazione i file dati/*.json restano come riserva, ma non vengono più aggiornati:
-  per una copia aggiornata usa "Scarica backup" nella pagina admin.
 - Se le regole vengono cambiate nella console, ricopiale in firebase/database.rules.json.
 ----------------------------------------------------------------------------------------------------------------------------------
 
@@ -121,6 +119,17 @@ Le pagine li richiamano in coppia, e il browser applica solo quello della larghe
 - Nei file desktop restano le regole per finestre "strette ma non telefono" (es. max-width 900px o 1100px).
 ----------------------------------------------------------------------------------------------------------------------------------
 
+BACKUP DEL DATABASE (dati/backup.json)
+Prima di un commit, se hai cambiato qualcosa dalla pagina admin:
+  python py/backup.py
+Legge vinili, trekking e citazioni da Firebase e riscrive dati/backup.json (se una lettura fallisce non tocca nulla).
+Senza Python: pagina admin -> Backup -> Scarica backup, e metti il file in dati/ al posto di quello vecchio.
+- Il sito lo usa come riserva se Firebase non risponde; dalla pagina admin si può anche ripristinare.
+- Formato, per portarlo in un altro database:
+    { "creato": "data e ora", "vinili": { "<chiave>": { ... } }, "trekking": { ... }, "citazioni": { ... } }
+- Visite e amministratori non ci sono: il file è pubblico, come tutto il sito.
+----------------------------------------------------------------------------------------------------------------------------------
+
 FOTO DEI TREKKING (ottimizzate)
 Nel sito NON ci sono più le foto originali: ci sono
   <cartella_foto>/N.webp       foto grande (lato lungo 1600 px)
@@ -128,24 +137,32 @@ Nel sito NON ci sono più le foto originali: ci sono
 Gli originali sono in C:\Users\adaid\git\PERSONALE\SITO\foto-originali\trekking (fuori dal sito, non su git).
 Per un nuovo trekking:
   1. copia le foto in img/trekking/<nuova-cartella>
-  2. python py/rinomina.py img/trekking/<nuova-cartella>     (diventano 1.jpg, 2.jpg, ...)
+  2. python py/rinomina.py img/trekking/<nuova-cartella>     (diventano 1.jpg, 2.jpg, ...; se ci sono già foto
+                                                              ottimizzate continua dal numero successivo)
   3. python py/ottimizza-foto.py                              (crea webp + miniature, sposta gli originali nel backup)
-  4. nel JSON: "cartella_foto": "img/trekking/<nuova-cartella>", "numero_foto": quante sono
+  4. nella pagina admin: Cartella foto = img/trekking/<nuova-cartella>, Numero foto = quante sono
+Per aggiungere foto a un trekking già pubblicato i passi sono gli stessi, nella stessa cartella.
+ottimizza-foto.py non sovrascrive mai una foto esistente: se un numero è già usato la lascia dov'è e lo segnala.
+Numerazione sempre da 1 e senza buchi: se manca la foto 1 la pagina considera vuota tutta la cartella.
 Serve Pillow:  pip install pillow
 ----------------------------------------------------------------------------------------------------------------------------------
 
 VINILI
-La pagina legge un solo file: dati/vinili/vinili.json (non chiede più nulla alle API di GitHub).
-Dopo aver aggiunto o modificato un vinile (img/vinile/<cartella>/info.json + cover.jpg):
-  python py/indice-vinili.py
-py/vinile.py ora NON sovrascrive gli info.json esistenti (SOVRASCRIVI_JSON = False) e alla fine
-rigenera da solo vinili.json.
+I vinili si aggiungono e modificano dalla pagina admin. Gli info.json li usa solo la versione 1 e stanno in v1/img/vinile/.
+py/vinile.py NON sovrascrive gli info.json esistenti (SOVRASCRIVI_JSON = False).
 ----------------------------------------------------------------------------------------------------------------------------------
+
+CARTINA 3D DEI TREKKING (js/cartina.js)
+- Una regione diventa arancione da sola quando ha almeno un'uscita fatta; a righe se ha solo uscite in programma.
+- Posizione di un'uscita: campi Latitudine e Longitudine nella pagina admin; se vuoti vale dati/trekking/coordinate.json
+  (chiave dell'uscita: [latitudine, longitudine]). Senza posizione l'uscita resta solo nelle card.
+- I confini sono in dati/trekking/regioni.json, creato da py/cartina-regioni.py (dati ISTAT via openpolis, CC BY:
+  la fonte scritta sotto la cartina va lasciata).
 
 PAGINA TREKKING
 Di seguito le icone da poter usare per la pagina trekking:
 # ---------------------------------------------------------#
-# || Attività      ||  Codice da mettere nel JSON (icona)  ||
+# || Attività      ||  Codice da mettere in "Icona"       ||
 # ---------------------------------------------------------#
 Montagna                fa-mountain
 Vulcani / Fuoco         fa-fire-flame-curved (Ottima per l'Etna)
@@ -160,74 +177,8 @@ Mare                    fa-water
 Foglia / Natura         fa-leaf / fa-seedling
 Indicazioni             fa-map-signs
 ----------------------------------------------------------------------------------------------------------------------------------
-Il Json deve essere così composto.
-Se Trekking giornaliero:
-{
-"tipo": "giornaliero",
-"stato": "c",
-"titolo": "Mare, trekking e nuove amicizie",
-"luogo": "Scarlino",
-"data": "25/04/2026",
-"km/dislivello": "11km / 350m",
-"descrizione_breve": "Anello da Scarlino a Cala Violina: profumi di macchia mediterranea, mare blu e sabbia finissima",
-"descrizione": "...",
-"icona": "fa-map-location-dot",
-"guida_nome": "Filippo Bianchi",
-"guida_foto": "img/trekking/escursionisti/wemeet.png",
-"guida_sito": "https://www.meetup.com/it-it/wemeet-toscana/",
-"cartella_foto": "img/trekking/scarlino",
-"numero_foto": 1
-}
-
-
-Se invece è un viaggio Trekking:
-{
-"tipo": "viaggio",
-"stato": "c",
-"titolo": "Sicilia: la perla nera del mediterraneo tra trekking, capperi e dammusi",
-"luogo": "Pantelleria",
-"date": {
-"da": "07/05/2026",
-"al": "10/05/2026"
-},
-"tappe": [
-{
-"giorno": "07/05/2026",
-"km/dislivello": "8.5km/50m",
-"descrizione_tappa": "Lago di Venere e Punta Spadillo - Trekking di benvenuto alla scoperta dell’incantevole costa nord Dati tecnici: Lunghezza: 8,5 km - Dislivello: +50 m/-300 m - Difficoltà: poco impegnativo.",
-"cartella_foto": "img/trekking/pantelleria/g01",
-"numero_foto": 1
-},
-{
-"giorno": "08/05/2026",
-"km/dislivello": "11km/500m",
-"descrizione_tappa": "Piana di Ghirlanda - Un’immersione nel paesaggio pantesco, tra dammusi, capperi e passito Dati Tecnici: Lunghezza: 11 km - Dislivello: +300 m/-400 - Difficoltà: mediamente impegnativo.",
-"cartella_foto": "img/trekking/pantelleria/g02",
-"numero_foto": 1
-},
-{
-"giorno": "09/05/2026",
-"km/dislivello": "12km/650m",
-"descrizione_tappa": "Montagna Grande - Trekking nel cuore dell’Isola, tra verdi crateri spenti e surreali fumarole attive Dati Tecnici: Lunghezza: 12 km - Dislivello: +650 m - Difficoltà: mediamente  impegnativo.",
-"cartella_foto": "img/trekking/pantelleria/g03",
-"numero_foto": 1
-},
-{
-"giorno": "10/05/2026",
-"km/dislivello": "0km/0m",
-"descrizione_tappa": "Testimonianze del passato di un’isola straordinaria - sito archeologico del Sesi.",
-"cartella_foto": "img/trekking/pantelleria/g04",
-"numero_foto": 1
-}
-],
-"descrizione_breve": "Pantelleria: tra laghi, dammusi e sapori UNESCO, un viaggio unico nella natura selvaggia della Perla Nera",
-"descrizione": "Pantelleria è un'isola unica, sospesa tra influenze tunisine e siciliane, resa straordinaria dalla sua posizione che ha favorito un mix eccezionale di elementi naturali e culturali. La visita al Parco Nazionale dell'isola, il primo e unico in Sicilia, offre un’immersione totale in questo paesaggio esotico e affascinante: dal Lago di Venere all'Arco dell'Elefante, dai boschi di Montagna Grande alle vedute sconfinanti sul mare. Tra crateri spenti, piane fumaroliche e scogliere imponenti, Pantelleria rivela il suo carattere autentico, con i tipici dammusi, i muretti a secco e i giardini panteschi. In questa terra apparentemente ostile, nascono eccellenze gastronomiche come il cappero e il passito, riconosciute come patrimonio UNESCO. Un viaggio che unisce natura e sapori intensi, svelando il fascino della “Perla Nera” del Mediterraneo.",
-"icona": "fa-compass",
-"guida_nome": "Giacomo Criscenti",
-"guida_foto": "img/trekking/escursionisti/itinerrando.png",
-"guida_sito": "https://www.itinarrando.com/"
-}
-------------------------------------------------------------------------------------------------------------------------
+I trekking si aggiungono e modificano dalla pagina admin (admin.html), non a mano nei file JSON:
+dati/backup.json viene riscritto da py/backup.py.
 Ricordo che il campo:
 "stato": può avere i seguenti valori:
 "c" = completato
@@ -238,30 +189,9 @@ Ricordo che il campo:
 ------------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------------------------------------
 PAGINA VINILI
-Aggiungere Manualmente traccia audio sul json:
-{
-    "artista": "Jackson 5",
-    "album": "ABC",
-    "anno": "1970",
-    "genere": "R&B/Soul",
-    "descrizione": "L'energia contagiosa di un giovanissimo Michael Jackson.",
-    "video": "https://www.youtube.com/watch?v=gjWbaCLq6L4&list=PL2720135626C6DF05",
-    "tracklist": [
-        {
-        "disco": 1,
-        "lato": "A",
-        "n": 1,
-        "titolo": "The Love You Save",
-        "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d3/cc/ad/d3ccadba-3063-760d-73bb-eb8887432eb0/mzaf_12878611304078062054.plus.aac.p.m4a"
-        },
-        
-        ......
-    
-    ]
-}
-
-
-
+I vinili si aggiungono dalla pagina admin: "Compila da iTunes" trova da solo copertina, anno, genere e canzoni.
+Le anteprime audio vengono cercate su iTunes al momento del clic. Se per un brano ne vuoi una precisa, nella console
+di Firebase aggiungi al brano il campo "audio" con il link: la pagina admin non lo mostra, ma non lo cancella.
 
 // URL di esempio per il satellite (Esri è ottimo perché non richiede API key immediate)
 private satelliteUrl: string =

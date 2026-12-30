@@ -115,7 +115,7 @@ img { max-width: 100%; }
 /* ---------- Testi e componenti ---------- */
 .etichetta { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--giallo-chiaro); color: var(--marrone); font-weight: 600; font-size: 0.85rem; }
 .frase { font-size: 1.25rem; color: var(--testo); }
-.frase strong, .evidenzia { color: var(--inchiostro); background: linear-gradient(transparent 62%, var(--giallo) 62%); }
+.frase strong { color: var(--inchiostro); background: linear-gradient(transparent 62%, var(--giallo) 62%); }
 
 section.blocco { padding: 80px 0; }
 section.blocco.stretto { padding: 56px 0; }
@@ -141,8 +141,6 @@ section.bianco { background: var(--bianco); border-top: 1px solid var(--linea); 
 .scheda { background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 24px; }
 .scheda h3 { font-size: 1.15rem; margin-bottom: 8px; }
 .scheda p { margin: 0; color: var(--grigio); font-size: 0.95rem; line-height: 1.55; }
-.griglia-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-.griglia-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .griglia-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .due-colonne { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
 
@@ -187,12 +185,12 @@ body[data-pagina="index"] .piede-social { display: none; } /* in Home i contatti
 
 /* ---------- Popup (citazione, galleria trekking, vinile) ----------
    Aperti e chiusi da Modal in js/layout.js: entrano ed escono in dissolvenza. */
-.quote-overlay, .modal, .modal-cinema { display: none; opacity: 0; transition: opacity 0.25s ease; }
-.quote-overlay.is-visible, .modal-cinema.is-visible { display: flex; }
+.quote-overlay, .modal { display: none; opacity: 0; transition: opacity 0.25s ease; }
+.quote-overlay.is-visible { display: flex; }
 .modal.is-visible { display: block; overflow-y: auto; overscroll-behavior: contain; }
-.quote-overlay.is-open, .modal.is-open, .modal-cinema.is-open { opacity: 1; }
-.quote-content, .modal-content, .modal-cinema-content { transform: translateY(12px) scale(0.97); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.is-open .quote-content, .is-open .modal-content, .is-open .modal-cinema-content { transform: none; }
+.quote-overlay.is-open, .modal.is-open { opacity: 1; }
+.quote-content, .modal-content { transform: translateY(12px) scale(0.97); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.is-open .quote-content, .is-open .modal-content { transform: none; }
 
 /* Citazione */
 .quote-overlay {
@@ -250,7 +248,7 @@ section.blocco { padding: 52px 0; }
 section.blocco.stretto { padding: 40px 0; }
 .titolo-sezione { margin-bottom: 24px; }
 .sottotitolo { margin: -10px 0 24px; }
-.due-colonne, .griglia-2, .griglia-3 { grid-template-columns: 1fr; gap: 28px; }
+.due-colonne { grid-template-columns: 1fr; gap: 28px; }
 .griglia-4 { grid-template-columns: 1fr 1fr; gap: 14px; }
 .chiusura { flex-direction: column; align-items: flex-start; }
 .btn { padding: 12px 20px; font-size: 0.95rem; }

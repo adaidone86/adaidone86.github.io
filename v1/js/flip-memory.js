@@ -3,9 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const container = document.querySelector('.profile-flip-container');
 
     // Recupera l'ultima immagine dal localStorage
-    // (aggiunta della v1 archiviata: la versione 2 salva "img/...", qui serve "../img/...")
-    let lastImage = localStorage.getItem('lastProfileImage');
-    if (lastImage && lastImage.startsWith('img/')) lastImage = '../' + lastImage;
+    // (v1 archiviata: chiave diversa da quella della versione 2, che ha le sue immagini)
+    let lastImage = localStorage.getItem('lastProfileImageV1');
 
     if (lastImage && frontImg) {
         // Applichiamo subito l'immagine precedente
@@ -25,8 +24,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const indexImg = document.querySelector('.main-header .profile-img:not(.back)');
 
     if (currentBackImg) {
-        localStorage.setItem('lastProfileImage', currentBackImg.getAttribute('src'));
+        localStorage.setItem('lastProfileImageV1', currentBackImg.getAttribute('src'));
     } else if (indexImg) {
-        localStorage.setItem('lastProfileImage', indexImg.getAttribute('src'));
+        localStorage.setItem('lastProfileImageV1', indexImg.getAttribute('src'));
     }
 });

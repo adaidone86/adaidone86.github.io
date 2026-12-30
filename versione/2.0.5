@@ -1,0 +1,42 @@
+🆕 Versione 2.0.5
+La cartina dei trekking
+
+✨ NOVITÀ
+
+   🥾 Trekking
+      • Cartina 3D dell'Italia divisa in regioni: quelle dove ho camminato
+        sono arancioni, quelle in programma a righe, le altre spente
+      • Cliccando una regione si ingrandisce e cadono le puntine delle uscite
+      • Cliccando una puntina (o una voce dell'elenco) compare un cartellino
+        con il link all'uscita
+      • Le uscite fuori dall'Italia, come Madeira, hanno il loro pulsante
+
+   🔐 Amministrazione
+      • Nei trekking si possono indicare latitudine e longitudine, per mettere
+        la puntina nel punto giusto
+      • Dalla scheda "Backup" si scarica una copia dei dati o si ripristina
+        quella del sito
+
+   💾 Dati
+      • Un solo file di backup, dati/backup.json, con vinili, trekking e
+        citazioni: il sito lo usa se il database non risponde
+      • py/backup.py lo aggiorna leggendo il database
+
+🔧 CORREZIONI
+
+   💿 Vinili
+      • Cambiando canzone mentre la prima sta per partire, la puntina resta
+        sul disco
+      • Se di un disco mancano le canzoni, il giradischi lo dice
+
+   🥾 Trekking
+      • Se le foto non ci sono ancora compare "Foto in arrivo"
+      • Tolte le vecchie foto: ne arriva una scelta nuova e più breve
+
+   📸 Script delle foto
+      • Si possono aggiungere foto a un trekking già pubblicato senza
+        sovrascrivere quelle che ci sono
+
+   🧹 Pulizia
+      • I file usati solo dalla versione 1 stanno nella sua cartella (v1/img)
+      • Tolti gli stili che non usava più nessuno
