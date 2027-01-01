@@ -41,8 +41,13 @@
 .competenze h3 { font-size: 1.05rem; margin-bottom: 12px; }
 
 /* ---------- Lato libero: card degli hobby ---------- */
-.griglia-hobby { grid-template-columns: repeat(5, 1fr); gap: 16px; }
-@media (max-width: 1050px) { .griglia-hobby { grid-template-columns: repeat(3, 1fr); } }
+.griglia-hobby { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+#invenzioni { margin-top: 56px; scroll-margin-top: 90px; }
+.invenzioni-titolo { margin: 0 0 6px; font-size: 1.7rem; }
+#invenzioni .sottotitolo { margin: 0 0 22px; }
+.griglia-invenzioni { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.griglia-invenzioni .hobby { flex-direction: row; }
+.griglia-invenzioni .hobby-foto { flex: 0 0 36%; aspect-ratio: auto; }
 .hobby {
     background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); overflow: hidden;
     text-decoration: none; display: flex; flex-direction: column;

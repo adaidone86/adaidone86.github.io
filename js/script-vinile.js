@@ -399,7 +399,7 @@
         if (!carta) return;
         // Solo le canzoni con la spunta "Usa nella carta" (admin, scheda Canzoni). Se non ce n'è nessuna, la carta gira e torna alla frase iniziale
         const scelte = allAlbums.flatMap(disco => Object.values(disco.canzoni || {})
-            .filter(c => c && !c.nascosta && (c.titolo || c.testo)).map(canzone => ({ disco, canzone })));
+            .filter(c => c && !c.nascosta && (c.titolo || c.testo || c.traduzione)).map(canzone => ({ disco, canzone })));
         let pescato = null, ultimoVerso = -1, gira = false, mazzo = [];
         const acaso = (l) => l[Math.floor(Math.random() * l.length)];
 
@@ -425,17 +425,21 @@
             const citazione = (l) => l.map((r, i) => {
                 if (!r) return r;
                 if (i === 0) r = r.replace(/^[\s«"“”.…]+/, "");
-                if (i === versi.length - 1) r = r.replace(/[\s»"“”.,;…]+$/, "");
+                if (i === l.length - 1) r = r.replace(/[\s»"“”.,;…]+$/, "");
                 return r;
             });
-            const originale = citazione(versi), traduzione = citazione(tradotti.slice(0, versi.length));
+            const originale = citazione(versi), traduzione = citazione(versi.length ? tradotti.slice(0, versi.length) : tradotti);
+            // Originale in grassetto, italiano in corsivo: ognuno ha il suo stile anche se l'altro manca
+            const strofa = versi.length
+                ? originale.map((v, i) => `<li>${esc(v)}${traduzione[i] ? `<small>${esc(traduzione[i])}</small>` : ""}</li>`)
+                : traduzione.map(t => `<li class="solo-italiano">${esc(t)}</li>`);
             return `<div class="piatto-chi">
                     ${logo ? `<img class="piatto-logo" src="${esc(logo)}" alt="${esc(d.artista)}">` : `<b class="piatto-nome">${esc(d.artista)}</b>`}
                 </div>
                 <div class="piatto-testo">
                     <b class="piatto-brano">${esc(canzone.titolo || d.album)}</b><hr>
-                    ${versi.length ? `<ul class="piatto-versi">${originale.map((v, i) =>
-                        `<li>${esc(v)}${traduzione[i] ? `<small>${esc(traduzione[i])}</small>` : ""}</li>`).join("")}</ul>` : ""}
+                    ${strofa.length ? `<ul class="piatto-versi">${strofa.join("")}</ul>`
+                        : `<p class="piatto-attesa"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Testo in arrivo…<small>Sto ancora scegliendo le righe che preferisco.</small></p>`}
                 </div>`;
         };
 

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tanto altro… — Antonino Daidone</title>
-    <meta name="description" content="Boxe, kart e le altre cose che piacciono ad Antonino Daidone.">
+    <title>Altre passioni — Antonino Daidone</title>
+    <meta name="description" content="Boxe, go kart, chitarra e le altre cose che piacciono ad Antonino Daidone.">
     <link rel="icon" type="image/png" href="img/ico/logo-ad.png">
     <link rel="stylesheet" href="fonts/caratteri.css">
     <link rel="stylesheet" href="fonts/icone.css">
@@ -14,58 +14,28 @@
     <link rel="stylesheet" href="css/desktop/progetti.css" media="not all and (max-width: 768px)">
     <link rel="stylesheet" href="css/mobile/progetti.css" media="(max-width: 768px)">
 </head>
-<!-- PAGINA IN PAUSA: si riaccende togliendo inPausa in js/layout.js. Per vederla sul PC: tanto-altro.html?anteprima -->
 <body data-pagina="tanto-altro"
       data-etichetta="🍌 Il lato libero"
-      data-titolo="Tanto altro…"
-      data-sottotitolo="Boxe, kart e tutto quello che non sta nelle altre pagine."
+      data-titolo="Altre passioni"
+      data-sottotitolo="Boxe, go kart, chitarra e tutto quello che non sta nelle altre pagine."
       data-retro="img/ico/tanto-altro.svg"
       data-retro-alt="Un guantone da boxe e una bandiera a scacchi">
 <script src="js/layout.js"></script>
 
-<main>
-    <!-- Una sezione per passione: per aggiungerne una copia un blocco <section>, alterna "bianco" e cambia il numero.
-         Foto: al posto del riquadro foto-attesa metti <img class="foto-passione" src="img/…" alt="…" loading="lazy"> -->
-    <section class="blocco" id="boxe">
-        <div class="contenitore">
-            <div class="titolo-sezione compare"><span class="numero">01</span><h2>🥊 Boxe</h2></div>
-            <div class="due-colonne">
-                <div class="testo compare">
-                    <p>Testo da scrivere: come ho iniziato, cosa mi dà, dove mi alleno.</p>
-                </div>
-                <div class="foto-attesa compare">📸 Foto in arrivo</div>
-            </div>
-        </div>
-    </section>
-
-    <section class="blocco bianco" id="kart">
-        <div class="contenitore">
-            <div class="titolo-sezione compare"><span class="numero">02</span><h2>🏎️ Kart</h2></div>
-            <div class="due-colonne">
-                <div class="testo compare">
-                    <p>Testo da scrivere: le piste, le sfide con gli amici, il giro migliore.</p>
-                </div>
-                <div class="foto-attesa compare">📸 Foto in arrivo</div>
-            </div>
-        </div>
-    </section>
-
-    <section class="blocco" id="altro">
-        <div class="contenitore">
-            <div class="titolo-sezione compare"><span class="numero">03</span><h2>✨ E poi…</h2></div>
-            <div class="due-colonne">
-                <div class="testo compare">
-                    <p>Testo da scrivere: le altre cose che mi piace fare.</p>
-                </div>
-                <div class="foto-attesa compare">📸 Foto in arrivo</div>
-            </div>
-        </div>
-    </section>
+<main id="passioni" aria-live="polite">
+    <!-- I capitoli li scrive js/passioni.js: si aggiungono e modificano dalla pagina admin, scheda Passioni -->
 </main>
+
+<dialog class="foto-grande" id="foto-grande" aria-label="Foto ingrandita">
+    <button type="button" class="btn-icona" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button>
+    <img id="foto-grande-img" alt="">
+    <p id="foto-grande-nome"></p>
+</dialog>
 
 <script src="js/firebase-config.js"></script>
 <script src="js/visite.js"></script>
 <script src="js/dati.js"></script>
+<script src="js/passioni.js"></script>
 <script src="js/versione.js"></script>
 <script src="js/quote-handler.js"></script>
 </body>

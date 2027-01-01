@@ -2,7 +2,7 @@
    Le modifiche qui NON toccano il telefono (css/mobile/progetti.css). */
 
 /* ============================================================
-   PROGETTI.CSS - Pagine Gioco del Setteh, Bacheca e Tanto altro:
+   PROGETTI.CSS - Pagine Gioco del Setteh, Bacheca e Altre passioni:
    funzioni in schede, galleria di schermate, blocco "sette".
    ============================================================ */
 
@@ -46,6 +46,35 @@
 }
 .passi strong { color: var(--inchiostro); }
 
-/* Foto delle passioni (Tanto altro) */
-.foto-passione { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--raggio); display: block; }
-.foto-attesa { aspect-ratio: 4 / 3; display: grid; place-items: center; border: 2px dashed var(--giallo-scuro); border-radius: var(--raggio); background: var(--giallo-chiaro); color: var(--marrone); font-weight: 600; }
+/* ---------- Altre passioni: testo e tre foto a ventaglio (js/passioni.js) ---------- */
+#passioni { overflow-x: clip; }
+.passione { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.passione.inversa > :first-child { order: 2; }
+.passione .titolo-sezione { margin-bottom: 6px; }
+.passione-motto { margin: 0 0 14px; font-family: var(--font-titoli); font-weight: 700; font-size: 1.15rem; color: var(--marrone); }
+.passione-fatti { margin: 18px 0 0; }
+.passione-fatti span { background: var(--giallo-chiaro); border-color: var(--giallo); font-weight: 600; }
+.ventaglio { position: relative; display: grid; place-items: center; min-height: 340px; } /* misure e posizioni: disponi() in js/passioni.js */
+.polaroid {
+    grid-area: 1 / 1; padding: 9px 9px 0; border: 0; border-radius: 5px; background: #fff; font: inherit; color: var(--inchiostro);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2); cursor: zoom-in;
+    transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--giro, 0deg));
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s;
+}
+.polaroid:nth-child(2):not(:last-child) { z-index: 1; } /* quella al centro sta sempre davanti */
+.polaroid-foto { display: grid; place-items: center; aspect-ratio: var(--r, 0.8); overflow: hidden; border-radius: 2px; background: var(--giallo-chiaro); color: var(--marrone); font-weight: 600; font-size: 0.88rem; text-align: center; }
+.polaroid-foto img { width: 100%; height: 100%; object-fit: contain; }
+.polaroid-foto img[hidden] { display: none; }
+.polaroid-nome { display: block; min-height: 42px; padding: 9px 2px 11px; font-family: var(--font-titoli); font-weight: 600; font-size: 0.92rem; line-height: 1.25; overflow-wrap: anywhere; }
+.polaroid.vuota { width: 200px; padding-bottom: 42px; cursor: default; transform: rotate(-3deg); }
+@media (hover: hover) {
+    .ventaglio[data-id]:hover .polaroid { transform: translate(var(--atx, 0), var(--aty, 0)) rotate(var(--giro, 0deg)); }
+    .ventaglio[data-id] .polaroid:hover { box-shadow: 0 20px 38px rgba(0, 0, 0, 0.32); }
+}
+.ventaglio .polaroid:focus-visible { outline: 3px solid var(--giallo-scuro); outline-offset: 3px; }
+.foto-grande { padding: 0; border: 0; background: none; max-width: 94vw; max-height: 94vh; color: #fff; text-align: center; overflow: visible; }
+.foto-grande::backdrop { background: rgba(20, 18, 12, 0.8); }
+.foto-grande img { display: block; max-width: min(900px, 94vw); max-height: 84vh; border-radius: 6px; }
+.foto-grande p { margin: 10px 0 0; font-weight: 600; }
+.foto-grande .btn-icona { position: absolute; top: 10px; right: 10px; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .polaroid { transition: none; } }

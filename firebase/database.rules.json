@@ -37,6 +37,25 @@
         }
       }
     },
+    "passioni": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins/' + auth.uid).val() === true",
+      "$id": {
+        ".validate": "newData.hasChildren(['titolo'])",
+        "titolo": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+        }
+      }
+    },
+    "passioni_foto": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins/' + auth.uid).val() === true",
+      "$id": {
+        "$foto": {
+          ".validate": "($foto === 'f1' || $foto === 'f2' || $foto === 'f3') && newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 400000"
+        }
+      }
+    },
     "citazioni": {
       ".read": true,
       ".write": "auth != null && root.child('admins/' + auth.uid).val() === true",

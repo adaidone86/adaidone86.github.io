@@ -30,7 +30,7 @@
     <!-- LOGIN -->
     <section class="riquadro login" id="sez-login" hidden>
         <h1>Accedi</h1>
-        <p class="nota">Solo per Antonino: da qui si aggiungono e modificano vinili, trekking e citazioni.</p>
+        <p class="nota">Solo per Antonino: da qui si aggiungono e modificano vinili, trekking, passioni e citazioni.</p>
         <form id="form-login">
             <label>Email <input type="email" id="login-email" autocomplete="username" required></label>
             <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
@@ -42,10 +42,11 @@
     <!-- AREA DI GESTIONE -->
     <section id="sez-gestione" hidden>
         <nav class="schede" role="tablist">
-            <button class="scheda attiva" data-scheda="vinili">💿 Vinili</button>
-            <button class="scheda" data-scheda="canzoni">🎲 Canzoni</button>
+            <button class="scheda attiva" data-scheda="citazioni">💡 Citazioni</button>
             <button class="scheda" data-scheda="trekking">🥾 Trekking</button>
-            <button class="scheda" data-scheda="citazioni">💡 Citazioni</button>
+            <button class="scheda" data-scheda="vinili">💿 Vinili</button>
+            <button class="scheda" data-scheda="canzoni">🎲 Canzoni</button>
+            <button class="scheda" data-scheda="passioni">🔥 Passioni</button>
             <button class="scheda" data-scheda="visite">📊 Visite</button>
             <button class="scheda" data-scheda="importa">📦 Backup</button>
         </nav>
@@ -93,7 +94,7 @@
         <div class="area riquadro" id="area-importa" hidden>
             <h2>Copia di sicurezza</h2>
             <p class="nota">
-                Scarica vinili, trekking e citazioni in <code>backup.json</code>. Il sito ne tiene una copia in
+                Scarica vinili, trekking, passioni (senza foto) e citazioni in <code>backup.json</code>. Il sito ne tiene una copia in
                 <code>dati/backup.json</code>: per aggiornarla lancia <code>py/backup.py</code>, oppure metti lì il file
                 scaricato da qui, e fai il commit.
             </p>
@@ -107,9 +108,10 @@
                 quello che hai aggiunto o cambiato dopo il backup viene sostituito. Ti viene chiesta conferma.
             </p>
             <div class="azioni">
-                <button class="btn" data-importa="vinili">💿 Ripristina vinili</button>
-                <button class="btn" data-importa="trekking">🥾 Ripristina trekking</button>
                 <button class="btn" data-importa="citazioni">💡 Ripristina citazioni</button>
+                <button class="btn" data-importa="trekking">🥾 Ripristina trekking</button>
+                <button class="btn" data-importa="vinili">💿 Ripristina vinili</button>
+                <button class="btn" data-importa="passioni">🔥 Ripristina passioni</button>
             </div>
             <p class="esito" id="esito-importa" hidden></p>
         </div>
@@ -203,6 +205,7 @@
 <script src="js/dati.js"></script>
 <script src="js/admin-visite.js"></script>
 <script src="js/admin-canzoni.js"></script>
+<script src="js/admin-passioni.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>

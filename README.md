@@ -26,11 +26,11 @@ Tutte le pagine hanno lo stesso stile (restyling): barra in alto, testata con la
   (le virgolette " dentro gli attributi vanno scritte &quot;)
 - Stile comune: css/desktop/base.css (colori, caratteri, barra, testata, pulsanti, schede, footer, popup)
   + un CSS per pagina: home.css, trekking.css, escursione.css (pagina della singola uscita), vinili.css,
-  progetti.css (Setteh, Bacheca e Tanto altro). La pagina Lavoro usa solo base.css. Tutti esistono anche in css/mobile/.
+  progetti.css (Setteh, Bacheca e Altre passioni). La pagina Lavoro usa solo base.css. Tutti esistono anche in css/mobile/.
 - Classi utili già pronte in base.css: blocco / blocco stretto / bianco (sezioni), titolo-sezione,
   testo (+ capolettera), due-colonne, griglia-2/3/4, scheda, riquadro-giallo, etichette, linea-tempo,
   btn btn-serio / btn-banana / btn-chiaro, compare (compare in dissolvenza scorrendo).
-- Menu "Tempo libero": per aggiungere una pagina basta una riga in TEMPO_LIBERO in js/layout.js.
+- Menu "Tempo libero" e "Invenzioni": per aggiungere una pagina basta una riga in TEMPO_LIBERO o INVENZIONI in js/layout.js.
 - Link social ed email: solo in js/layout.js. Versione nel footer: js/versione.js.
 - Popup: Modal.open(el) / Modal.close(el) (in layout.js): dissolvenza, Esc, clic sullo sfondo.
 - Home: testi in index.html, comportamento in js/home.js (moneta, numeri e citazioni dai dati).
@@ -46,6 +46,7 @@ Tutte le pagine hanno lo stesso stile (restyling): barra in alto, testata con la
 - Vinili, "Sul mio piatto": a ogni clic la carta gira in una direzione a caso e pesca un disco (initPiatto in
   js/script-vinile.js). Mostra il logo dell'artista, se c'è, altrimenti il nome; a destra la
   canzone, una linea e il testo, con la traduzione sotto ogni riga. «… e …» li aggiunge la carta.
+  Originale in grassetto, italiano in corsivo, anche da soli; se mancano entrambi: "Testo in arrivo…".
   Loghi: da Wikimedia Commons, TheAudioDB e raccolte di loghi; i crediti di quelli CC BY-SA sono in fondo a vinili.html (.crediti-loghi).
   Si scrive tutto nell'admin, scheda Canzoni (js/admin-canzoni.js, si salva da sola): una o più canzoni per disco,
   campo "canzoni" = [{ titolo, testo, traduzione, nascosta }]. Escono solo le canzoni
@@ -93,8 +94,8 @@ Le due versioni sono DUE SITI SEPARATI che raccontano le stesse cose in modo div
   nel footer ("Aprile 2026 - Dicembre 2026") e noindex per i motori di ricerca
 ----------------------------------------------------------------------------------------------------------------------------------
 
-FIREBASE: VINILI, TREKKING E CITAZIONI DAL DATABASE
-Con Firebase collegato, vinili, trekking e citazioni si aggiungono e modificano dalla pagina
+FIREBASE: VINILI, TREKKING, PASSIONI E CITAZIONI DAL DATABASE
+Con Firebase collegato, vinili, trekking, passioni e citazioni si aggiungono e modificano dalla pagina
 admin.html (anche dal telefono): appena salvi, il sito li mostra, senza commit.
 Se Firebase non risponde (o in js/firebase-config.js c'è null) il sito usa la copia in dati/backup.json.
 
@@ -108,7 +109,7 @@ Messa in funzione (una volta sola):
      e copia il suo "UID utente"
   6. Realtime Database -> Dati: aggiungi il nodo  admins  con dentro  <il tuo UID> = true
      (solo chi è in admins può scrivere; tutti possono leggere vinili, trekking e citazioni)
-  7. Apri admin.html, accedi, scheda "Backup": ripristina vinili, trekking e citazioni
+  7. Apri admin.html, accedi, scheda "Backup": ripristina vinili, trekking, passioni e citazioni
      (copia nel database i dati di dati/backup.json)
 
 Da sapere:
@@ -135,7 +136,7 @@ Le pagine li richiamano in coppia, e il browser applica solo quello della larghe
 BACKUP DEL DATABASE (dati/backup.json)
 Prima di un commit, se hai cambiato qualcosa dalla pagina admin:
   python py/backup.py      (non serve se hai appena usato py/scegli-foto.py: lo fa da solo)
-Legge vinili, trekking e citazioni da Firebase e riscrive dati/backup.json (se una lettura fallisce non tocca nulla).
+Legge vinili, trekking, passioni e citazioni da Firebase e riscrive dati/backup.json (se una lettura fallisce non tocca nulla).
 Senza Python: pagina admin -> Backup -> Scarica backup, e metti il file in dati/ al posto di quello vecchio.
 - Il sito lo usa come riserva se Firebase non risponde; dalla pagina admin si può anche ripristinare.
 - Formato, per portarlo in un altro database:
@@ -239,10 +240,18 @@ private placesUrl: string =
 
 ----------------------------------------------------------------------------------------------------------------------------------
 
+ALTRE PASSIONI (tanto-altro.html, js/passioni.js)
+- Tutto si fa dalla pagina admin, scheda "🔥 Passioni" (js/admin-passioni.js), anche dal telefono: testi, etichette, posizione,
+  "Nascondi dal sito" e le tre foto del ventaglio. Online subito, senza commit.
+- Le foto vengono rimpicciolite (1000 px) e firmate nel browser, poi salvate nel database in passioni_foto/<chiave>/f1, f2, f3,
+  separate dai testi: la pagina le scarica solo quando servono.
+- py/backup.py ne salva una copia in img/passioni/ (riserva se Firebase non risponde).
+- Una passione nascosta non compare nella pagina, ma resta nel database, che è leggibile da tutti.
+
 PAGINE IN PAUSA
-- In js/layout.js, elenco TEMPO_LIBERO: "inPausa: true" spegne una pagina (menu e scheda della Home grigi, indirizzo
+- In js/layout.js, elenchi TEMPO_LIBERO e INVENZIONI: "inPausa: true" spegne una pagina (menu e scheda della Home grigi, indirizzo
   diretto che rimanda alla Home). Per riaccenderla togliere inPausa: il resto torna com'era da solo.
-- Per vederla mentre è spenta, sul PC: aggiungere ?anteprima all'indirizzo (es. tanto-altro.html?anteprima).
+- Per vederla mentre è spenta, sul PC: aggiungere ?anteprima all'indirizzo (es. bacheca.html?anteprima).
 
 VISITE (contatore senza cookie)
 - js/visite.js, incluso in tutte le pagine pubbliche della versione 2: a ogni pagina vista scrive un record nel nodo

@@ -24,7 +24,7 @@
     let db = null;
 
     // Nomi leggibili
-    const NOMI_PAGINE = { index: "Home", lavoro: "Lavoro", trekking: "Trekking", vinili: "Vinili", setteh: "Gioco del Setteh", bacheca: "Bacheca", "tanto-altro": "Tanto altro", privacy: "Privacy" };
+    const NOMI_PAGINE = { index: "Home", lavoro: "Lavoro", trekking: "Trekking", vinili: "Vinili", setteh: "Gioco del Setteh", bacheca: "Bacheca", "tanto-altro": "Altre passioni", privacy: "Privacy" };
     function nomePagina(p) {
         if (p.startsWith("escursione:")) return "Uscita: " + p.slice(11).replace(/-/g, " ");
         return NOMI_PAGINE[p] || p;

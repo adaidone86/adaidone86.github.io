@@ -20,15 +20,17 @@
  * Deve stare lì (non in fondo): barra e testata vengono scritte prima del resto
  * della pagina, così compaiono subito e gli altri script le trovano già pronte.
  *
- * Per aggiungere una pagina al menu "Tempo libero" basta aggiungere una riga a TEMPO_LIBERO.
+ * Per aggiungere una pagina ai menu "Tempo libero" e "Invenzioni" basta una riga in TEMPO_LIBERO o INVENZIONI.
  */
 (function () {
     const TEMPO_LIBERO = [
         { pagina: "trekking", href: "trekking.html", testo: "🥾 Trekking" },
         { pagina: "vinili",   href: "vinili.html",   testo: "💿 Vinili" },
+        { pagina: "tanto-altro", href: "tanto-altro.html", testo: "🔥 Altre passioni" }
+    ];
+    const INVENZIONI = [
         { pagina: "setteh",   href: "setteh.html",   testo: "7️⃣ Gioco del Setteh", inPausa: true },
-        { pagina: "bacheca",  href: "bacheca.html",  testo: "📅 Bacheca", inPausa: true },
-        { pagina: "tanto-altro", href: "tanto-altro.html", testo: "🥊 Tanto altro…", inPausa: true }
+        { pagina: "bacheca",  href: "bacheca.html",  testo: "📅 Bacheca", inPausa: true }
     ];
 
     const FOTO_PROFILO = "img/personali/foto-libero.webp";
@@ -49,10 +51,10 @@
     const home = pagina === "index";
 
     // --- Pagine in pausa ---
-    // inPausa: true (in TEMPO_LIBERO) spegne la pagina: voce del menu e scheda della Home grigie e non cliccabili,
+    // inPausa: true (in TEMPO_LIBERO o INVENZIONI) spegne la pagina: voce del menu e scheda della Home grigie e non cliccabili,
     // e chi apre l'indirizzo diretto finisce nella Home. Per riaccenderla basta togliere inPausa.
     // Per lavorarci mentre è spenta: aprirla sul PC (localhost) con ?anteprima in fondo all'indirizzo.
-    const inPausa = TEMPO_LIBERO.filter(v => v.inPausa);
+    const inPausa = [...TEMPO_LIBERO, ...INVENZIONI].filter(v => v.inPausa);
     const anteprima = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("anteprima");
     if (!anteprima && inPausa.some(v => v.pagina === pagina)) {
         window.PAGINA_IN_PAUSA = true; // js/visite.js non la conta
@@ -63,7 +65,7 @@
             try { da = new URL(document.referrer).hostname; } catch (e) { /* arrivo diretto */ }
             if (da !== location.hostname) q.set("rif", da);
         }
-        location.replace("./" + (q.toString() ? "?" + q : "") + "#tempo-libero");
+        location.replace("./" + (q.toString() ? "?" + q : "") + (INVENZIONI.some(v => v.pagina === pagina) ? "#invenzioni" : "#tempo-libero"));
         return;
     }
     if (home) document.addEventListener("DOMContentLoaded", () => inPausa.forEach(v => {
@@ -97,12 +99,17 @@
     // Link alle sezioni della Home: nella Home bastano le ancore, altrove si passa da "./" (indirizzo pulito, senza index.html)
     const ancora = (id) => (home ? "" : "./") + "#" + id;
     const inizioHome = home ? "#top" : "./"; // "Chi sono": la Home dall'inizio, non la sezione 01
-    const nelTempoLibero = TEMPO_LIBERO.some(v => v.pagina === pagina);
+    const qui = (elenco) => elenco.some(v => v.pagina === pagina);
     const attiva = (cond) => cond ? ' class="attiva" aria-current="page"' : "";
 
-    const vociTempoLibero = TEMPO_LIBERO.map(v => v.inPausa
+    const voci = (elenco) => elenco.map(v => v.inPausa
         ? `<a class="in-pausa" aria-disabled="true" title="Presto disponibile">${v.testo}</a>`
         : `<a href="${v.href}"${attiva(v.pagina === pagina)}>${v.testo}</a>`).join("");
+
+    const tendina = (nome, id, elenco) => `<div class="tendina">
+                <a href="${ancora(id)}"${qui(elenco) ? ' class="attiva"' : ""}>${nome} <i class="fa-solid fa-chevron-down freccina"></i></a>
+                <div class="tendina-voci">${voci(elenco)}</div>
+            </div>`;
 
     const barraHTML = `
 <header class="barra">
@@ -111,10 +118,8 @@
         <nav class="menu" aria-label="Menu principale">
             <a href="${inizioHome}">Chi sono</a>
             <a href="lavoro.html"${attiva(pagina === "lavoro")}>Lavoro</a>
-            <div class="tendina">
-                <a href="${ancora("tempo-libero")}"${nelTempoLibero ? ' class="attiva"' : ""}>Tempo libero <i class="fa-solid fa-chevron-down freccina"></i></a>
-                <div class="tendina-voci">${vociTempoLibero}</div>
-            </div>
+            ${tendina("Tempo libero", "tempo-libero", TEMPO_LIBERO)}
+            ${tendina("Invenzioni", "invenzioni", INVENZIONI)}
             ${home ? "" : `<button class="btn-icona" id="btn-random-quote" title="Un'ispirazione a caso" aria-label="Un'ispirazione a caso"><i class="fa-solid fa-lightbulb"></i></button>`}
             <a href="${ancora("contatti")}" class="pillola">Contattami</a>
             <button class="btn-icona menu-telefono" id="menu-telefono" aria-label="Apri il menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
@@ -123,7 +128,10 @@
     <nav class="pannello-telefono" id="pannello-telefono" aria-label="Menu" hidden>
         <a href="${inizioHome}">Chi sono</a>
         <a href="lavoro.html"${attiva(pagina === "lavoro")}>💼 Lavoro</a>
-        ${vociTempoLibero}
+        <span class="gruppo">Tempo libero</span>
+        ${voci(TEMPO_LIBERO)}
+        <span class="gruppo">Invenzioni</span>
+        ${voci(INVENZIONI)}
         <a href="${ancora("contatti")}">✉️ Contatti</a>
     </nav>
 </header>`;

@@ -1,6 +1,6 @@
 /**
  * ADMIN.JS - Pagina di gestione (admin.html): aggiungi, modifica ed elimina
- * vinili, trekking e citazioni direttamente nel Firebase Realtime Database.
+ * vinili, trekking, passioni e citazioni direttamente nel Firebase Realtime Database.
  * Appena salvi, le pagine del sito mostrano i dati nuovi (nessun commit).
  *
  * Chi può scrivere lo decidono le regole del database (firebase/database.rules.json):
@@ -32,8 +32,8 @@
 
     const stato = {
         db: null,
-        raccolta: "vinili",
-        dati: { vinili: {}, trekking: {}, citazioni: {} },
+        raccolta: "citazioni",   // la scheda aperta all'inizio: la prima in admin.html
+        dati: { vinili: {}, trekking: {}, passioni: {}, citazioni: {} },
         idCorrente: null,     // null = nuovo elemento
         originale: null
     };
@@ -58,8 +58,17 @@
             disegna: disegnaTrekking,
             leggi: leggiTrekking
         },
+        passioni: {   // campi e foto: js/admin-passioni.js
+            nome: "passione",
+            nuovo: "Nuova",
+            titolo: (p) => `${p.emoji || ""} ${p.titolo || "?"}`.trim(),
+            dettaglio: (p) => [p.nascosta ? "nascosta" : "", `${Object.values(p.foto || {}).filter(f => f && f.c).length} foto su 3`].filter(Boolean).join(" · "),
+            ordina: (a, b) => (a.ordine || 99) - (b.ordine || 99),
+            disegna: (p) => AdminPassioni.disegna({ ...p, id: stato.idCorrente }, stato.dati.passioni),
+            leggi: () => AdminPassioni.leggi()
+        },
         citazioni: {
-            nome: "citazione",
+            nome: "citazione", nuovo: "Nuova",
             titolo: (c) => `“${String(c.frase || "").slice(0, 60)}${String(c.frase || "").length > 60 ? "…" : ""}”`,
             dettaglio: (c) => c.autore || "",
             ordina: (a, b) => String(a.autore || "").localeCompare(String(b.autore || ""), "it"),
@@ -357,7 +366,10 @@
         $("elenco-voci").innerHTML = voci.map(v => `
             <li><button class="voce ${v.id === stato.idCorrente ? "attiva" : ""}" data-id="${esc(v.id)}">
                 <strong>${esc(conf.titolo(v))}</strong><small>${esc(conf.dettaglio(v))}</small>
-            </button></li>`).join("") || `<li class="nota">Nessun elemento. Premi “Nuovo” oppure importa i dati attuali.</li>`;
+            </button></li>`).join("") || (stato.raccolta === "passioni" && !testo && !regoleVecchie.has("passioni")
+            ? `<li class="nota">Le passioni che vedi nel sito non sono ancora nel database: caricale per poterle modificare.</li>
+               <li><button class="btn btn-primario" id="btn-carica-passioni">Carica le passioni del sito</button></li>`
+            : `<li class="nota">Nessun elemento. Premi “Nuovo” oppure importa i dati attuali.</li>`);
     }
 
     function apriModulo(id) {
@@ -366,7 +378,7 @@
         stato.idCorrente = id || null;
         stato.originale = elemento ? JSON.parse(JSON.stringify(elemento)) : null;
 
-        $("modulo-titolo").textContent = elemento ? `Modifica ${conf.nome}` : `Nuovo ${conf.nome}`;
+        $("modulo-titolo").textContent = elemento ? `Modifica ${conf.nome}` : `${conf.nuovo || "Nuovo"} ${conf.nome}`;
         $("modulo").innerHTML = conf.disegna(elemento || {});
         $("btn-elimina").hidden = !elemento;
         nascondiEsito();
@@ -406,6 +418,7 @@
             document.querySelectorAll(".solo-viaggio").forEach(el => el.hidden = !viaggio);
             document.querySelectorAll(".solo-giornaliero").forEach(el => el.hidden = viaggio);
         };
+        if (stato.raccolta === "passioni") AdminPassioni.collega(stato.db, stato.idCorrente, (testo) => testo ? mostraEsito(testo, "errore") : nascondiEsito());
         const icona = $("f-icona");
         if (icona) icona.oninput = () => { $("anteprima-icona").className = `fa-solid ${icona.value.trim()}`; };
         const btnTappa = $("btn-tappa");
@@ -439,7 +452,12 @@
         btn.disabled = true;
         try {
             const ref = stato.db.ref(stato.raccolta);
-            if (stato.idCorrente) {
+            if (stato.raccolta === "passioni") {   // passione, foto e posizione delle altre: o tutto o niente
+                const id = stato.idCorrente || ref.push().key;
+                await stato.db.ref().update({ [`passioni/${id}`]: nuovo, ...AdminPassioni.insieme(id, stato.dati.passioni, nuovo.ordine) });
+                stato.idCorrente = id;
+                AdminPassioni.salvate();
+            } else if (stato.idCorrente) {
                 await ref.child(stato.idCorrente).set(nuovo);
             } else {
                 const nuovoRef = ref.push();
@@ -465,7 +483,9 @@
         const conf = RACCOLTE[stato.raccolta];
         if (!confirm(`Eliminare definitivamente questo ${conf.nome} dal sito?\n\n${conf.titolo(stato.originale || {})}`)) return;
         try {
-            await stato.db.ref(`${stato.raccolta}/${stato.idCorrente}`).remove();
+            const via = { [`${stato.raccolta}/${stato.idCorrente}`]: null };
+            if (stato.raccolta === "passioni") via[`passioni_foto/${stato.idCorrente}`] = null;
+            await stato.db.ref().update(via);
             apriModulo(null);
             mostraEsito("Eliminato.", "ok");
         } catch (e) {
@@ -490,6 +510,7 @@
                 if (!confirm(`Nel database ci sono già ${n} ${raccolta}.\nSostituirli con i ${quanti} del backup${delGiorno}? (quelli aggiunti o cambiati dopo andrebbero persi)`)) return;
             }
             await stato.db.ref(raccolta).set(oggetto);
+            if (raccolta === "passioni") await AdminPassioni.ripristinaFoto(stato.db, oggetto);
             esito.className = "esito ok";
             esito.textContent = `Ripristinati ${quanti} ${raccolta} dal backup${delGiorno} ✓`;
         } catch (e) {
@@ -499,9 +520,11 @@
         esito.hidden = false;
     }
 
+    const regoleVecchie = new Set();   // raccolte che le regole pubblicate su Firebase non conoscono ancora
     async function backup() {
         const copia = { creato: new Date().toISOString() };
         for (const r of Object.keys(RACCOLTE)) {
+            if (regoleVecchie.has(r)) continue;
             const snap = await stato.db.ref(r).get();
             copia[r] = snap.val() || {};
         }
@@ -608,12 +631,13 @@
             for (const r of Object.keys(RACCOLTE)) {
                 const ref = stato.db.ref(r);
                 const cb = ref.on("value", snap => {
+                    regoleVecchie.delete(r);
                     stato.dati[r] = snap.val() || {};
                     if (r === "vinili") aggiornaSuggerimenti();
                     if (r === "trekking") aggiornaSuggerimenti();
                     if (r === stato.raccolta) disegnaElenco();
                     if (r === "trekking" && daAprire) { const q = daAprire; daAprire = null; apriDaIndirizzo(q); }
-                });
+                }, () => { regoleVecchie.add(r); });
                 ascoltatori.push(() => ref.off("value", cb));
             }
             apriModulo(null);
@@ -632,6 +656,9 @@
             if (visiteAperto) { if (window.AdminVisite) AdminVisite.carica(); return; }
             if (!importaAperto) {
                 stato.raccolta = scheda;
+                avviso(regoleVecchie.has(scheda) ? `<strong>Mancano le regole nuove su Firebase.</strong><br>
+                    Console di Firebase → Realtime Database → Regole: incolla il contenuto di
+                    <code>firebase/database.rules.json</code>, premi Pubblica e ricarica questa pagina.` : "");
                 $("elenco-cerca").value = "";
                 apriModulo(null);
             }
@@ -639,6 +666,10 @@
 
         $("elenco-cerca").addEventListener("input", disegnaElenco);
         $("elenco-voci").addEventListener("click", (e) => {
+            if (e.target.closest("#btn-carica-passioni")) {
+                importa("passioni").then(() => { if ($("esito-importa").classList.contains("errore")) mostraEsito($("esito-importa").textContent, "errore"); });
+                return;
+            }
             const voce = e.target.closest(".voce");
             if (voce) apriModulo(voce.dataset.id);
         });

@@ -1,5 +1,5 @@
 {
- "creato": "2026-12-30T18:49:11+01:00",
+ "creato": "2027-01-01T12:52:04+01:00",
  "vinili": {
   "abc": {
    "aggiornato": 1797878635449,
@@ -86,10 +86,17 @@
    ]
   },
   "adele-21": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798654723890,
    "album": "21",
    "anno": "2011",
    "artista": "Adele",
+   "canzoni": [
+    {
+     "testo": "I don't know why I'm scared\nI′ve been here before\nEvery feeling, every word\nI′ve imagined it all\nYou'll never know if you never try to forget your past and simply be mine",
+     "titolo": "Take It All",
+     "traduzione": "Non so perché ho paura\nSono stata qui prima\nOgni sensazione, ogni parola\nHo immaginato tutto\nNon saprai mai se mai lascerai andare il tuo passato e semplicemente sarai mio"
+    }
+   ],
    "cartella": "adele-21",
    "cover": "img/vinile/adele-21/cover.jpg",
    "descrizione": "Emozioni crude e una potenza vocale senza precedenti.",
@@ -170,10 +177,17 @@
    ]
   },
   "am": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798705794915,
    "album": "AM",
    "anno": "2013",
    "artista": "Arctic Monkeys",
+   "canzoni": [
+    {
+     "testo": "(Do I wanna know?) If this feeling flows both ways\n(Sad to see you go) Was sorta hoping that you’d stay\n(Baby we both know) That the nights were mainly made\nFor saying things that you can’t say tomorrow day\n(Yeah)",
+     "titolo": "Do I Wanna Know?",
+     "traduzione": "(Voglio saperlo?) Se questo sentimento viene da entrambe le parti\n(Triste vederti andar via) quasi speravo che restassi\n(Baby, lo sappiamo entrambi) che le notti sono state fatte\nper dire cose che il giorno dopo non diresti\n(sì)\n\n(Voglio sap"
+    }
+   ],
    "cartella": "am",
    "cover": "img/vinile/am/cover.jpg",
    "descrizione": "Riff magnetici e un sound notturno e sexy.",
@@ -422,10 +436,17 @@
    ]
   },
   "at-last": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798706681857,
    "album": "At Last!",
    "anno": "1960",
    "artista": "Etta James",
+   "canzoni": [
+    {
+     "testo": "At last\nThe skies above are blue\nMy heart was wrapped up in clover\nThe night I looked at you",
+     "titolo": "At Last",
+     "traduzione": "oh, finalmente\nI cieli lassù sono blu\nbeh, il mio cuore è stato ben chiuso nel lusso\nla notte in cui ti ho guardato"
+    }
+   ],
    "cartella": "at-last",
    "cover": "img/vinile/at-last/cover.jpg",
    "descrizione": "La voce definitiva del blues e dell'R&B classico.",
@@ -518,10 +539,17 @@
    ]
   },
   "back-in-black": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798654243103,
    "album": "Back in Black",
    "anno": "1980",
    "artista": "AC/DC",
+   "canzoni": [
+    {
+     "testo": "I’ve been too long\nI’m glad to be back\n[I bet you know i’m…]\nYes, I’m let loose",
+     "titolo": "Back In Black",
+     "traduzione": "Sono stato via troppo tempo,\nsono felice di essere tornato\n(penso tu sappia che io sono..)\nSi, sono stato liberato"
+    }
+   ],
    "cartella": "back-in-black",
    "cover": "img/vinile/back-in-black/cover.jpg",
    "descrizione": "Un muro di suono dedicato alla memoria di Bon Scott.",
@@ -590,13 +618,15 @@
    ]
   },
   "back-to-black-amy": {
-   "aggiornato": 1798652163316,
+   "aggiornato": 1798653849573,
    "album": "Back To Black",
    "anno": "2006",
    "artista": "Amy Winehouse",
    "canzoni": [
     {
-     "titolo": "Back to Black"
+     "testo": "We only said goodbye with words\nI died a hundred times\nYou go back to her\nAnd I go back to\nI go back to us",
+     "titolo": "Back to Black",
+     "traduzione": "Ci siamo detti addio solo a parole\nSono morta cento volte\nTu torni da lei\nE io tornerò nel buio\nTornerò nel buio"
     }
    ],
    "cartella": "back-to-black-amy",
@@ -1225,10 +1255,17 @@
    ]
   },
   "corinne-bailey-rae": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798706329154,
    "album": "Corinne Bailey Rae",
    "anno": "2006",
    "artista": "Corinne Bailey Rae",
+   "canzoni": [
+    {
+     "testo": "Could it be I'm suffering\nBecause I'm never give in?\nWon't say that I'm falling in love\nTell me I don't seem myself\nCouldn't I blame something else?",
+     "titolo": "Enchantment",
+     "traduzione": "Che sia perché sto soffrendo\nChe non cederò mai?\nNon dirò che mi sto innamorando\nDimmi che non sembro me stesso\nNon potrei dare la colpa a qualcos’altro?"
+    }
+   ],
    "cartella": "corinne-bailey-rae",
    "cover": "img/vinile/corinne-bailey-rae/cover.jpg",
    "descrizione": "Soul delicato e solare, perfetto per il relax.",
@@ -1387,10 +1424,17 @@
    ]
   },
   "dizzy-up-the-girl": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798655188187,
    "album": "Dizzy Up the Girl",
    "anno": "1998",
    "artista": "Goo Goo Dolls",
+   "canzoni": [
+    {
+     "testo": "And I don’t want the world to see me\n‘Cause I don’t think that they’d understand\nWhen everything’s made to be broken\nI just want you to know who I am",
+     "titolo": "Iris",
+     "traduzione": "e io non voglio che il mondo mi veda                                                          \nperché non penso che la gente potrebbe capire\nquando tutto è stato fatto per essere distrutto\nio voglio solo che tu sappia chi sono"
+    }
+   ],
    "cartella": "dizzy-up-the-girl",
    "cover": "img/vinile/dizzy-up-the-girl/cover.jpg",
    "descrizione": "Contiene la celeberrima Iris, un pezzo di storia degli anni '90.",
@@ -1657,10 +1701,17 @@
    ]
   },
   "earth-wind-fire-hits": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798706477948,
    "album": "Greatest Hits Vol 1",
    "anno": "1978",
    "artista": "Earth, Wind & Fire",
+   "canzoni": [
+    {
+     "testo": "Do you remember\nThe twenty-first night of September?\nLove was changin’ the minds of pretenders\nWhile chasin’ the clouds away\nOur hearts were ringin’\nIn the key that our souls were singin’\nAs we danced in the night, remember\nHow the stars stole the night away, oh yeah",
+     "titolo": "September",
+     "traduzione": "Ti ricordi\nLa ventunesima notte di settembre?\nL’amore stava cambiando le menti dei finti\nMentre scacciava le nuvole\nI nostri cuori risuonavano\nNella tonalità in cui cantavano le nostre anime\nMentre danzavamo nella notte, ricorda\nCome le stelle rubarono la notte, oh sì"
+    }
+   ],
    "cartella": "earth-wind-fire-hits",
    "cover": "img/vinile/earth-wind-fire-hits/cover.jpg",
    "descrizione": "Il groove assoluto che ha fatto ballare il mondo intero.",
@@ -1771,10 +1822,22 @@
    ]
   },
   "fallen": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798706934210,
    "album": "Fallen",
    "anno": "2003",
    "artista": "Evanescence",
+   "canzoni": [
+    {
+     "testo": "Now that I know what I′m without, you can′t just leave me\nBreathe into me and make me real, bring (bring) me (me) to life",
+     "titolo": "Bring Me to Life",
+     "traduzione": "Ora che so cosa mi manca, non puoi semplicemente lasciarmi\nRespira dentro di me e rendimi reale, riportami (riportami) in vita"
+    },
+    {
+     "testo": "These wounds won't seem to heal, this pain is just too real\nThere's just too much that time cannot erase",
+     "titolo": "My Immortal",
+     "traduzione": "Queste ferite sembrano non guarire, questo dolore è troppo reale\nC'è semplicemente troppo che il tempo non può cancellare"
+    }
+   ],
    "cartella": "fallen",
    "cover": "img/vinile/fallen/cover.jpg",
    "descrizione": "Gothic rock potente con la voce angelica di Amy Lee.",
@@ -2185,10 +2248,16 @@
    ]
   },
   "gli-anni": {
-   "aggiornato": 1798649801005,
+   "aggiornato": 1798705929254,
    "album": "Gli anni",
    "anno": "1998",
    "artista": "883",
+   "canzoni": [
+    {
+     "titolo": "Io Ci Sarò",
+     "traduzione": "Non posso giurare\nChe ogni giorno sarò\nBello, eccezionale, allegro\nSensibile, fantastico\nCi saranno dei giorni grigi\nMa passeranno sai\nSpero che tu mi capirai"
+    }
+   ],
    "cartella": "gli-anni",
    "cover": "img/vinile/gli-anni/cover.jpg",
    "descrizione": "Le canzoni che sanno a memoria tutti, anche chi dice di no.",
@@ -2629,10 +2698,16 @@
    ]
   },
   "italiano-medio": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798705924696,
    "album": "Italiano Medio",
    "anno": "2003",
    "artista": "Articolo 31",
+   "canzoni": [
+    {
+     "titolo": "L'Italiano medio",
+     "traduzione": "(Ohoo Ohoo) Ma a me non me ne frega tanto\n(Ohoo Ohoo) Io sono un italiano e canto\nE datemi Fiorello e Panariello alla tv\nSono l'italiano medio nel blu dipinto di blu"
+    }
+   ],
    "cartella": "italiano-medio",
    "cover": "img/vinile/italiano-medio/cover.jpg",
    "descrizione": "L'ironia di J-Ax che fotografa i vizi dell'Italia.",
@@ -3758,10 +3833,16 @@
    ]
   },
   "nord-sud-ovest-est": {
-   "aggiornato": 1797878635449,
+   "aggiornato": 1798705931622,
    "album": "Nord sud ovest est",
    "anno": "1993",
    "artista": "883",
+   "canzoni": [
+    {
+     "titolo": "Nord sud ovest est",
+     "traduzione": "Ed il vento mi sta sussurrando\nNon ti fermerai\nC'è qualcuno che ti sta aspettando\nTu sai dove andrai"
+    }
+   ],
    "cartella": "nord-sud-ovest-est",
    "cover": "img/vinile/nord-sud-ovest-est/cover.jpg",
    "descrizione": "Il viaggio zaino in spalla della generazione anni '90.",
@@ -5702,6 +5783,40 @@
    "stato": "w",
    "tipo": "giornaliero",
    "titolo": "Vivo d'Orcia e le Sorgenti dell'Ermicciolo"
+  }
+ },
+ "passioni": {
+  "boxe": {
+   "titolo": "Boxe",
+   "emoji": "🥊",
+   "motto": "Il mio modo di staccare",
+   "testo": "Il sacco, il fiato corto e la testa che si svuota. In palestra non conta che giornata hai avuto: suona il gong e per tre minuti esiste solo quello.",
+   "fatti": [
+    "Cosa mi dà: testa libera",
+    "Dopo: cena con il gruppo"
+   ],
+   "ordine": 1
+  },
+  "go-kart": {
+   "titolo": "Go kart",
+   "emoji": "🏎️",
+   "motto": "Amici, finché non si accende il semaforo",
+   "testo": "In pista si va per divertirsi. Poi qualcuno fa il giro veloce, e la serata diventa una questione d'onore.",
+   "fatti": [
+    "Obiettivo: arrivare davanti agli amici"
+   ],
+   "ordine": 2
+  },
+  "chitarra": {
+   "titolo": "Chitarra",
+   "emoji": "🎸",
+   "motto": "Strimpello, con convinzione",
+   "testo": "La suono da autodidatta, con le cuffie, così i vicini mi vogliono ancora bene. La tecnica arriverà: la passione c'è già.",
+   "fatti": [
+    "Livello: coraggioso",
+    "Pubblico: nessuno, per ora"
+   ],
+   "ordine": 3
   }
  },
  "citazioni": {
