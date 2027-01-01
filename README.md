@@ -11,7 +11,7 @@ Nei dati (JSON e database) i percorsi delle immagini si scrivono dalla radice: "
 
 STILE E PARTI COMUNI DELLA VERSIONE 2
 Tutte le pagine hanno lo stesso stile (restyling): barra in alto, testata con la moneta, sezioni, footer.
-- Barra in alto, testata della pagina, popup della citazione e footer sono scritti UNA volta in js/layout.js.
+- Barra in alto, testata della pagina, popup della citazione, finestrella dei contatti e footer sono scritti UNA volta in js/layout.js.
   Ogni pagina indica solo cosa cambia, con attributi sul <body>, e richiama layout.js subito dopo:
     <body data-pagina="trekking"
           data-etichetta="🍌 Il lato libero"

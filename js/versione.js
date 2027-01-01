@@ -7,7 +7,7 @@
  *   2. creare il file versione/<numero> (es. versione/2.0.1, senza estensione)
  *      con dentro tutte le modifiche di quel rilascio
  */
-const VERSIONE_SITO = "2.0.10";
+const VERSIONE_SITO = "2.0.11";
 const AGGIORNATO_IL = "1 gennaio 2027";
 
 document.addEventListener("DOMContentLoaded", () => {

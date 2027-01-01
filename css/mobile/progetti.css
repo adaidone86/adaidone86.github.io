@@ -29,14 +29,31 @@
 .tecnologie { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .tecnologie li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
 .tecnologie i { width: 40px; height: 40px; border-radius: 50%; background: var(--giallo-chiaro); display: grid; place-items: center; color: var(--inchiostro); }
+.tecnologie.sotto-testo { margin: 22px 0 -16px; } /* le prime voci, sotto il testo: si uniscono a quelle dopo (Setteh) */
 
-/* Il sette (Setteh) */
-.sette-grande {
-    display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 28px;
-    background: var(--inchiostro); color: var(--giallo);
-    font-family: var(--font-titoli); font-weight: 800; font-size: 9rem; line-height: 1;
-    box-shadow: var(--ombra);
-}
+/* Titolo e motto del Setteh, scritti come nel gioco */
+.pagina-testa .scritta { display: block; width: 200px; max-width: 100%; aspect-ratio: 900 / 218; }
+.pagina-testa .frase .scritta { width: 200px; aspect-ratio: 900 / 50; }
+
+/* Le carte del Setteh: in testa a ventaglio, poi in fila; i Capitalisti senza cornice, con il nome sotto */
+.compari { display: flex; align-items: flex-end; align-self: center; } /* Sponge e Krogyn ai lati di tre carte viste dal retro */
+.compari > img { position: relative; z-index: 2; }
+.mazzetto img, .carte-setteh img { height: auto; border-radius: 10px; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22); }
+.compari > img { height: auto; width: 37%; }
+.compari > img:last-child { width: 31.7%; } /* stessa scala: Sponge è più largo per via del bicchiere */
+.mazzetto { flex: 1; align-self: stretch; display: grid; place-items: center; }
+.mazzetto img { grid-area: 1 / 1; width: 80%; transform-origin: 50% 115%; }
+.mazzetto img:nth-child(1) { transform: rotate(-24deg); }
+.mazzetto img:nth-child(2) { z-index: 1; }
+.mazzetto img:nth-child(3) { transform: rotate(24deg); }
+.carte-setteh { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.carte-mercato { grid-column: 1 / -1; display: grid; gap: 14px; } /* orizzontali: fronte sopra, retro sotto */
+.carte-setteh img { width: 100%; }
+.capitalisti { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 14px; }
+.capitalisti figure { width: calc(50% - 7px); margin: 0; }
+.capitalisti img { display: block; width: 84%; height: auto; margin: 0 auto; }
+.capitalisti .targa { width: 100%; margin-top: -2%; } /* il nome, scritto come sulle carte */
+.capitalisti figcaption { margin-top: 10px; font-size: 0.84rem; line-height: 1.4; font-style: italic; color: var(--grigio); text-align: center; }
 .passi { counter-reset: passo; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .passi li { counter-increment: passo; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
 .passi li::before {
@@ -48,7 +65,6 @@
 
 /* ---------- Telefono (prima versione, da rifinire) ---------- */
 .schermate { grid-template-columns: 1fr 1fr; gap: 14px; }
-.sette-grande { font-size: 6rem; max-width: 220px; justify-self: center; width: 100%; }
 
 /* ---------- Altre passioni: testo e tre foto a ventaglio (js/passioni.js) ---------- */
 #passioni { overflow-x: clip; }

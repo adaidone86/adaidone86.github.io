@@ -73,6 +73,8 @@ img { max-width: 100%; }
 .tendina:hover .tendina-voci, .tendina:focus-within .tendina-voci { opacity: 1; visibility: visible; transform: none; }
 .tendina-voci a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; font-size: 0.95rem; }
 .tendina-voci a:hover { background: var(--giallo-chiaro); }
+.tm { font-size: 0.8em; line-height: 0; vertical-align: 0.25em; margin-left: 1px; }
+.voce-logo { width: 1.3em; height: 1.3em; border-radius: 5px; vertical-align: -0.28em; } /* logo al posto della faccina, nelle voci del menu */
 .tendina-voci a.attiva { background: var(--giallo); font-weight: 600; }
 /* Pagine in pausa (inPausa in layout.js): grigie e non cliccabili */
 .tendina-voci a.in-pausa, .pannello-telefono a.in-pausa { color: #8a8a8a; background: none; filter: grayscale(1); opacity: 0.75; cursor: not-allowed; }
@@ -179,15 +181,11 @@ section.bianco { background: var(--bianco); border-top: 1px solid var(--linea); 
 .piede-social { display: flex; gap: 10px; }
 .piede-social a { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid #4a4a4a; text-decoration: none; color: var(--giallo); transition: background-color 0.15s; }
 .piede-social a:hover { background: var(--giallo); border-color: var(--giallo); }
-/* col mouse sopra, ogni contatto prende i colori del suo social (footer e "Parliamone" in Home) */
+/* col mouse sopra, ogni contatto prende i colori del suo social (footer e finestrella di "Contattami") */
 .piede-social a:hover:has(.fa-envelope), .canale:hover .fa-envelope { background: #ea4335; border-color: #ea4335; color: #fff; }
 .piede-social a:hover:has(.fa-linkedin-in), .canale:hover .fa-linkedin-in { background: #0a66c2; border-color: #0a66c2; color: #fff; }
 .piede-social a:hover:has(.fa-facebook-f), .canale:hover .fa-facebook-f { background: #1877f2; border-color: #1877f2; color: #fff; }
 .piede-social a:hover:has(.fa-instagram), .canale:hover .fa-instagram { background: linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af) border-box; border-color: transparent; color: #fff; }
-/* in Home i contatti sono già nella sezione "Parliamone": al posto delle icone resta un puntino */
-body[data-pagina="index"] .piede .contenitore { display: flex; justify-content: center; gap: 6px; }
-body[data-pagina="index"] .piede-social a { display: none; }
-body[data-pagina="index"] .piede-social::before { content: "·"; }
 
 /* ---------- Popup (citazione, galleria trekking, vinile) ----------
    Aperti e chiusi da Modal in js/layout.js: entrano ed escono in dissolvenza. */
@@ -207,11 +205,38 @@ body[data-pagina="index"] .piede-social::before { content: "·"; }
     position: relative; max-width: 560px; width: 100%; padding: 48px 44px 40px; text-align: center;
     background: var(--carta); border-radius: 20px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
 }
-#quote-text { font-family: var(--font-titoli); font-size: 1.7rem; line-height: 1.3; color: var(--inchiostro); margin: 0 0 18px; }
-#quote-text::before { content: "“"; display: block; color: var(--giallo-scuro); font-size: 3.5rem; line-height: 0.6; margin-bottom: 8px; }
-#quote-author { color: var(--marrone); font-weight: 600; }
+/* Ispirazione (pulsante 💡): la frase sta sulle pennellate gialle disegnate da js/quote-handler.js */
+#quote-overlay { background: rgba(26, 26, 26, 0.6); }
+.pennellate { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#quote-overlay .quote-content { max-width: 760px; padding: 30px 50px; background: none; box-shadow: none; transform: none; }
+#quote-overlay .quote-content > * { opacity: 0; transition: opacity 0.35s ease, translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); translate: 0 14px; }
+#quote-overlay.asciutta .quote-content > * { opacity: 1; translate: none; }
+#quote-overlay.asciutta #quote-author { transition-delay: 0.2s; }
+#quote-text { font-family: var(--font-titoli); font-weight: 700; font-size: 2.1rem; line-height: 1.25; color: var(--inchiostro); margin: 0 0 18px; text-wrap: balance; }
+#quote-text.lunga { font-size: 1.55rem; }
+#quote-text::before { content: "“"; display: block; font-size: 3.5rem; line-height: 0.6; margin-bottom: 8px; }
+#quote-author { display: block; color: var(--inchiostro); font-weight: 600; }
+#quote-overlay .close-quote { top: 0; right: 0; width: 48px; height: 48px; padding: 0; border-radius: 50%; } /* la X la dipinge js/quote-handler.js */
+#quote-overlay .close-quote canvas { display: block; width: 100%; height: 100%; transition: rotate 0.3s ease, scale 0.3s ease; }
+#quote-overlay .close-quote:hover canvas { rotate: 90deg; scale: 1.15; }
 .close-quote { position: absolute; top: 12px; right: 16px; border: none; background: none; font-size: 2rem; line-height: 1; cursor: pointer; color: var(--grigio); }
 .close-quote:hover { color: var(--inchiostro); }
+
+/* Contatti: la finestrella di "Contattami" */
+.canali { display: grid; gap: 12px; }
+.canale { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--bianco); border: 1px solid var(--linea); border-radius: 14px; text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
+.canale:hover { border-color: var(--giallo-scuro); transform: translateX(4px); }
+.canale i { width: 38px; height: 38px; border-radius: 50%; background: var(--giallo-chiaro); display: grid; place-items: center; color: var(--inchiostro); }
+.canale small { display: block; color: var(--grigio); }
+.finestra-contatti { max-width: 530px; max-height: 100%; overflow-y: auto; padding: 36px 32px 32px; text-align: left; }
+.finestra-contatti h2 { margin: 0 0 6px; font-size: 2rem; }
+.finestra-contatti > p { margin: 0 0 20px; color: var(--grigio); }
+.finestra-contatti .canale > div { min-width: 0; }
+.finestra-contatti .canale small { overflow-wrap: anywhere; }
+.canale-email { position: relative; }
+.canale-email .canale { padding-right: 112px; }
+.copia-email { position: absolute; right: 12px; top: 50%; translate: 0 -50%; padding: 8px 12px; border: 1px solid var(--linea); border-radius: 999px; background: var(--giallo-chiaro); color: var(--inchiostro); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.copia-email:hover { background: var(--giallo); border-color: var(--giallo); }
 
 /* ---------- Passaggio tra le pagine e accessibilità ---------- */
 @view-transition { navigation: auto; }

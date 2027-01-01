@@ -3,6 +3,7 @@
  *   - barra in alto (logo, menu, Contattami, menu del telefono)
  *   - testata della pagina (etichetta, titolo, frase e moneta che gira) — non nella Home
  *   - popup della citazione (pulsante 💡 nella barra) — non nella Home, che ha la sua sezione
+ *   - finestrella dei contatti (pulsante Contattami), in tutte le pagine
  *   - footer
  *   - Modal: apertura e chiusura morbide dei popup
  *
@@ -10,6 +11,7 @@
  *   data-pagina      = nome della pagina (index, lavoro, trekking, vinili, setteh, bacheca, tanto-altro)
  *   data-titolo      = titolo grande della testata (es. "Trekking")
  *   data-sottotitolo = frase sotto il titolo
+ *   data-titolo-img, data-sottotitolo-img = immagini al posto delle scritte, che restano come testo alternativo (Setteh)
  *   data-etichetta   = etichetta sopra il titolo (es. "🍌 Il lato libero")
  *   data-retro       = immagine sul retro della moneta
  *   data-retro-alt   = descrizione dell'immagine del retro
@@ -29,8 +31,8 @@
         { pagina: "tanto-altro", href: "tanto-altro.html", testo: "🔥 Altre passioni" }
     ];
     const INVENZIONI = [
-        { pagina: "setteh",   href: "setteh.html",   testo: "7️⃣ Gioco del Setteh", inPausa: true },
-        { pagina: "bacheca",  href: "bacheca.html",  testo: "📅 Bacheca", inPausa: true }
+        { pagina: "bacheca",  href: "bacheca.html",  testo: "📅 Bacheca" },
+        { pagina: "setteh",   href: "setteh.html",   testo: `<img class="voce-logo" src="img/setteh/logo-menu.webp" alt="" width="20" height="20"> Gioco del Setteh<sup class="tm">™</sup>` }
     ];
 
     const FOTO_PROFILO = "img/personali/foto-libero.webp";
@@ -121,7 +123,7 @@
             ${tendina("Tempo libero", "tempo-libero", TEMPO_LIBERO)}
             ${tendina("Invenzioni", "invenzioni", INVENZIONI)}
             ${home ? "" : `<button class="btn-icona" id="btn-random-quote" title="Un'ispirazione a caso" aria-label="Un'ispirazione a caso"><i class="fa-solid fa-lightbulb"></i></button>`}
-            <a href="${ancora("contatti")}" class="pillola">Contattami</a>
+            <a href="${ancora("contatti")}" class="pillola" data-contatti aria-haspopup="dialog">Contattami</a>
             <button class="btn-icona menu-telefono" id="menu-telefono" aria-label="Apri il menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
         </nav>
     </div>
@@ -132,19 +134,20 @@
         ${voci(TEMPO_LIBERO)}
         <span class="gruppo">Invenzioni</span>
         ${voci(INVENZIONI)}
-        <a href="${ancora("contatti")}">✉️ Contatti</a>
+        <a href="${ancora("contatti")}" data-contatti aria-haspopup="dialog">✉️ Contattami</a>
     </nav>
 </header>`;
 
     // data-testata="no": la pagina disegna da sola la sua testata (es. escursione.html, che la riempie coi dati)
     const senzaTestata = home || body.dataset.testata === "no";
+    const scritta = (testo, img) => img ? `<img class="scritta" src="${esc(img)}" alt="${esc(testo)}">` : esc(testo);
     const testataHTML = senzaTestata ? "" : `
 <header class="pagina-testa">
     <div class="contenitore">
         <div class="pagina-testo">
             ${etichetta ? `<span class="etichetta">${esc(etichetta)}</span>` : ""}
-            <h1>${esc(titolo)}</h1>
-            ${sottotitolo ? `<p class="frase">${esc(sottotitolo)}</p>` : ""}
+            <h1>${scritta(titolo, body.dataset.titoloImg)}</h1>
+            ${sottotitolo ? `<p class="frase">${scritta(sottotitolo, body.dataset.sottotitoloImg)}</p>` : ""}
         </div>
         ${retro ? `
         <div class="moneta-pagina" aria-hidden="true">
@@ -158,10 +161,31 @@
 
     const citazioneHTML = home ? "" : `
 <div id="quote-overlay" class="quote-overlay" role="dialog" aria-modal="true" aria-label="Ispirazione">
+    <canvas class="pennellate" aria-hidden="true"></canvas>
     <div class="quote-content">
-        <button class="close-quote" title="Chiudi (Esc)" aria-label="Chiudi">&times;</button>
+        <button class="close-quote" title="Chiudi (Esc)" aria-label="Chiudi"><canvas width="96" height="96" aria-hidden="true"></canvas></button>
         <p id="quote-text"></p>
         <strong id="quote-author"></strong>
+    </div>
+</div>`;
+
+    // Finestrella dei contatti: la apre ogni link con data-contatti, senza cambiare pagina
+    const canale = (href, icona, nome, testo) => `<a class="canale" href="${href}"${href.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"'}><i class="${icona}"></i><div><strong>${nome}</strong><small>${testo}</small></div></a>`;
+    const contattiHTML = `
+<div id="contatti-overlay" class="quote-overlay" role="dialog" aria-modal="true" aria-labelledby="contatti-titolo">
+    <div class="quote-content finestra-contatti">
+        <button type="button" class="close-quote" id="contatti-chiudi" title="Chiudi (Esc)" aria-label="Chiudi">&times;</button>
+        <h2 id="contatti-titolo">Parliamone</h2>
+        <p>Per una proposta di lavoro, una collaborazione, un consiglio su un sentiero o su un disco: scrivimi.</p>
+        <div class="canali">
+            <div class="canale-email">
+                ${canale(`mailto:${EMAIL}`, "fa-solid fa-envelope", "Email", EMAIL)}
+                <button type="button" class="copia-email" id="copia-email" title="Copia l'indirizzo email"><i class="fa-solid fa-copy"></i> <span aria-live="polite">Copia</span></button>
+            </div>
+            ${canale(LINKEDIN, "fa-brands fa-linkedin-in", "LinkedIn", "Antonino Daidone")}
+            ${canale(INSTAGRAM, "fa-brands fa-instagram", "Instagram", "@daidone_antonino")}
+            ${canale(FACEBOOK, "fa-brands fa-facebook-f", "Facebook", "Antonino Daidone")}
+        </div>
     </div>
 </div>`;
 
@@ -181,7 +205,7 @@
 
     // Barra, testata e popup: scritti subito, al posto di questo <script>
     const questoScript = document.currentScript;
-    const inizio = citazioneHTML + barraHTML + testataHTML;
+    const inizio = citazioneHTML + contattiHTML + barraHTML + testataHTML;
     if (questoScript) questoScript.insertAdjacentHTML("beforebegin", inizio);
     else body.insertAdjacentHTML("afterbegin", inizio);
 
@@ -245,6 +269,51 @@
             return aperti.length > 0;
         }
     };
+
+    // --- Finestrella dei contatti ---
+    (function () {
+        const finestra = document.getElementById("contatti-overlay");
+        const copia = document.getElementById("copia-email");
+        const scritta = copia.querySelector("span");
+        let timer;
+
+        document.addEventListener("click", (e) => {
+            const link = e.target instanceof Element && e.target.closest("[data-contatti]");
+            if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            // dal menu del telefono il link sparisce col pannello: si torna sul pulsante del menu
+            const ritorno = link.closest("#pannello-telefono") ? document.getElementById("menu-telefono") : link;
+            window.Modal.open(finestra, { onClose: () => ritorno.focus({ preventScroll: true }) });
+            document.getElementById("contatti-chiudi").focus({ preventScroll: true });
+        });
+        // indirizzo della Home con #contatti (link già condivisi, o aperto in un'altra scheda): si apre da sola
+        if (home && location.hash === "#contatti") document.addEventListener("DOMContentLoaded", () => window.Modal.open(finestra));
+        document.getElementById("contatti-chiudi").addEventListener("click", () => window.Modal.close(finestra));
+
+        // Con Tab si resta dentro la finestrella
+        finestra.addEventListener("keydown", (e) => {
+            if (e.key !== "Tab") return;
+            const voci = [...finestra.querySelectorAll("a, button")];
+            const esce = e.shiftKey ? voci[0] : voci[voci.length - 1];
+            if (document.activeElement !== esce) return;
+            e.preventDefault();
+            (e.shiftKey ? voci[voci.length - 1] : voci[0]).focus();
+        });
+
+        copia.addEventListener("click", async () => {
+            let fatto = true;
+            try { await navigator.clipboard.writeText(EMAIL); }
+            catch (err) { // browser senza permesso: l'indirizzo viene selezionato, pronto da copiare a mano
+                fatto = false;
+                window.getSelection().selectAllChildren(finestra.querySelector(".canale-email small"));
+            }
+            const icona = copia.querySelector("i"); // sul telefono si vede solo questa
+            scritta.textContent = fatto ? "Copiato!" : "Selezionato";
+            if (fatto) icona.className = "fa-solid fa-check";
+            clearTimeout(timer);
+            timer = setTimeout(() => { scritta.textContent = "Copia"; icona.className = "fa-solid fa-copy"; }, 2500);
+        });
+    })();
 
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && aperti.length) window.Modal.close(aperti[aperti.length - 1]);

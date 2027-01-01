@@ -4,7 +4,7 @@
 /* ============================================================
    HOME.CSS - Solo le parti della Home (barra, footer, pulsanti, linea del tempo,
    etichette… sono in base.css): apertura con la moneta, Chi sono, numeri,
-   lato serio, lato libero, ispirazione e contatti.
+   lato serio, lato libero, ispirazione e IA.
    ============================================================ */
 
 /* ---------- Apertura ---------- */
@@ -57,7 +57,6 @@
 .hobby-foto { aspect-ratio: 4 / 3; overflow: hidden; background: var(--giallo-chiaro); }
 .hobby-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
 .hobby:hover .hobby-foto img { transform: scale(1.05); }
-.hobby-foto.intera img { object-fit: contain; } /* foto verticale: si vede tutta, non ritagliata */
 .hobby-foto.icona { display: grid; place-items: center; }
 .hobby-foto.icona img { width: 55%; height: auto; object-fit: contain; border-radius: 22px; }
 /* Pagine in pausa (inPausa in layout.js): grigie e non cliccabili */
@@ -80,15 +79,6 @@
 .ispirazione button { margin-top: 26px; background: none; border: 1px solid #555; color: #ccc; padding: 8px 18px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.9rem; }
 .ispirazione button:hover { border-color: var(--giallo); color: var(--giallo); }
 
-/* ---------- Contatti ---------- */
-.contatti .contenitore { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; }
-.contatti h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
-.canali { display: grid; gap: 12px; }
-.canale { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--bianco); border: 1px solid var(--linea); border-radius: 14px; text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
-.canale:hover { border-color: var(--giallo-scuro); transform: translateX(4px); }
-.canale i { width: 38px; height: 38px; border-radius: 50%; background: var(--giallo-chiaro); display: grid; place-items: center; color: var(--inchiostro); }
-.canale small { display: block; color: var(--grigio); }
-
 /* ---------- Telefono (prima versione, da rifinire) ---------- */
 .apertura { padding: 36px 0 28px; }
 .apertura .contenitore { grid-template-columns: 1fr; gap: 30px; text-align: center; }
@@ -97,7 +87,7 @@
 .moneta-area::before { width: 270px; height: 270px; }
 .apertura .frase { margin-left: auto; margin-right: auto; font-size: 1.1rem; }
 .apertura .pulsanti { justify-content: center; }
-.chi-sono, .contatti .contenitore { grid-template-columns: 1fr; gap: 28px; }
+.chi-sono { grid-template-columns: 1fr; gap: 28px; }
 .hobby-testo { padding: 14px; }
 .hobby p { display: none; }
 
