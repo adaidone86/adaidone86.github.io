@@ -108,8 +108,9 @@
         ? `<a class="in-pausa" aria-disabled="true" title="Presto disponibile">${v.testo}</a>`
         : `<a href="${v.href}"${attiva(v.pagina === pagina)}>${v.testo}</a>`).join("");
 
-    const tendina = (nome, id, elenco) => `<div class="tendina">
-                <a href="${ancora(id)}"${qui(elenco) ? ' class="attiva"' : ""}>${nome} <i class="fa-solid fa-chevron-down freccina"></i></a>
+    // Il titolo non porta da nessuna parte: apre solo il menu (col mouse si apre anche passandoci sopra)
+    const tendina = (nome, elenco) => `<div class="tendina">
+                <button type="button"${qui(elenco) ? ' class="attiva"' : ""} aria-expanded="false">${nome} <i class="fa-solid fa-chevron-down freccina" aria-hidden="true"></i></button>
                 <div class="tendina-voci">${voci(elenco)}</div>
             </div>`;
 
@@ -120,8 +121,8 @@
         <nav class="menu" aria-label="Menu principale">
             <a href="${inizioHome}">Chi sono</a>
             <a href="lavoro.html"${attiva(pagina === "lavoro")}>Lavoro</a>
-            ${tendina("Tempo libero", "tempo-libero", TEMPO_LIBERO)}
-            ${tendina("Invenzioni", "invenzioni", INVENZIONI)}
+            ${tendina("Tempo libero", TEMPO_LIBERO)}
+            ${tendina("Invenzioni", INVENZIONI)}
             ${home ? "" : `<button class="btn-icona" id="btn-random-quote" title="Un'ispirazione a caso" aria-label="Un'ispirazione a caso"><i class="fa-solid fa-lightbulb"></i></button>`}
             <a href="${ancora("contatti")}" class="pillola" data-contatti aria-haspopup="dialog">Contattami</a>
             <button class="btn-icona menu-telefono" id="menu-telefono" aria-label="Apri il menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
@@ -208,6 +209,29 @@
     const inizio = citazioneHTML + contattiHTML + barraHTML + testataHTML;
     if (questoScript) questoScript.insertAdjacentHTML("beforebegin", inizio);
     else body.insertAdjacentHTML("afterbegin", inizio);
+
+    // --- Tendine "Tempo libero" e "Invenzioni" ---
+    // Il clic le apre e le tiene aperte; si chiudono con un altro clic, cliccando fuori, con Esc o passando all'altra
+    const tendine = [...document.querySelectorAll(".barra .tendina")];
+    const segna = (t, apri) => {
+        t.classList.toggle("aperta", apri);
+        t.querySelector("button").setAttribute("aria-expanded", String(apri));
+    };
+    const chiudiTendine = (tranne) => tendine.forEach(t => { if (t !== tranne) segna(t, false); });
+    tendine.forEach(t => {
+        t.querySelector("button").addEventListener("click", () => {
+            chiudiTendine(t);
+            segna(t, !t.classList.contains("aperta"));
+        });
+        t.addEventListener("mouseenter", () => chiudiTendine(t));
+        t.addEventListener("focusout", (e) => { if (e.relatedTarget && !t.contains(e.relatedTarget)) segna(t, false); });
+    });
+    document.addEventListener("click", (e) => { if (!(e.target instanceof Element && e.target.closest(".tendina > button"))) chiudiTendine(); });
+    document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        const t = tendine.find(x => x.classList.contains("aperta"));
+        if (t) { segna(t, false); t.querySelector("button").focus(); }
+    });
 
     // --- Menu del telefono ---
     document.addEventListener("click", (e) => {

@@ -57,8 +57,9 @@
 .hobby-foto { aspect-ratio: 4 / 3; overflow: hidden; background: var(--giallo-chiaro); }
 .hobby-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
 .hobby:hover .hobby-foto img { transform: scale(1.05); }
-.hobby-foto.icona { display: grid; place-items: center; }
-.hobby-foto.icona img { width: 55%; height: auto; object-fit: contain; border-radius: 22px; }
+/* icone (Invenzioni): il riquadro ha lo stesso colore di sfondo dell'icona, così sembra riempirlo tutto */
+.hobby-foto.icona { position: relative; }
+.hobby-foto.icona img { position: absolute; inset: 0; object-fit: contain; }
 /* Pagine in pausa (inPausa in layout.js): grigie e non cliccabili */
 .hobby.in-pausa { background: #f1f1f1; cursor: not-allowed; }
 .hobby.in-pausa:hover { transform: none; box-shadow: none; }
