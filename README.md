@@ -246,6 +246,9 @@ ALTRE PASSIONI (tanto-altro.html, js/passioni.js)
 - Le foto vengono rimpicciolite (1000 px) e firmate nel browser, poi salvate nel database in passioni_foto/<chiave>/f1, f2, f3,
   separate dai testi: la pagina le scarica solo quando servono.
 - py/backup.py ne salva una copia in img/passioni/ (riserva se Firebase non risponde).
+- Foto affiancate sotto "E la prossima?": stessa scheda dell'admin, secondo elenco a sinistra, "Nuova". La frase esce col mouse;
+  nel database stanno in passioni/ con tipo: "scheda" (la foto è f1, x, y, w, h la parte che si vede, scelta con la cornice). Senza foto, lo spazio non compare.
+  Su PC se ne vedono sei; da sette in su scorrono da sole verso sinistra e si fermano col mouse sopra.
 - Una passione nascosta non compare nella pagina, ma resta nel database, che è leggibile da tutti.
 
 PAGINE IN PAUSA

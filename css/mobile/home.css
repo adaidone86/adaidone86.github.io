@@ -46,8 +46,8 @@
 #invenzioni .sottotitolo { margin: 0 0 22px; }
 .griglia-invenzioni { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .griglia-hobby .hobby:last-child:nth-child(odd) { grid-column: 1 / -1; } /* se sono dispari, l'ultima occupa tutta la riga */
-.griglia-hobby .hobby:last-child:nth-child(odd) .hobby-foto { aspect-ratio: 5 / 2; }
-.griglia-hobby .hobby:last-child:nth-child(odd) .hobby-foto img { width: 28%; }
+.griglia-hobby .hobby:last-child:nth-child(odd) .hobby-foto.icona { aspect-ratio: 5 / 2; }
+.griglia-hobby .hobby:last-child:nth-child(odd) .hobby-foto.icona img { width: 28%; }
 .hobby {
     background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--raggio); overflow: hidden;
     text-decoration: none; display: flex; flex-direction: column;
@@ -57,6 +57,7 @@
 .hobby-foto { aspect-ratio: 4 / 3; overflow: hidden; background: var(--giallo-chiaro); }
 .hobby-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
 .hobby:hover .hobby-foto img { transform: scale(1.05); }
+.hobby-foto.intera img { object-fit: contain; } /* foto verticale: si vede tutta, non ritagliata */
 .hobby-foto.icona { display: grid; place-items: center; }
 .hobby-foto.icona img { width: 55%; height: auto; object-fit: contain; border-radius: 22px; }
 /* Pagine in pausa (inPausa in layout.js): grigie e non cliccabili */

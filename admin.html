@@ -53,14 +53,27 @@
 
         <!-- Elenco + modulo, uguale per vinili / trekking / citazioni -->
         <div class="area" id="area-raccolta">
+            <div class="elenchi">
             <aside class="elenco riquadro">
+                <h3 id="elenco-titolo" hidden>🔥 Passioni</h3>
                 <div class="elenco-testa">
                     <input type="search" id="elenco-cerca" placeholder="Cerca...">
                     <button class="btn btn-primario" id="btn-nuovo"><i class="fa-solid fa-plus"></i> Nuovo</button>
                 </div>
                 <p class="nota" id="elenco-conteggio"></p>
-                <ul id="elenco-voci"></ul>
+                <ul class="elenco-voci" id="elenco-voci"></ul>
             </aside>
+            <!-- Solo nella scheda Passioni: le foto affiancate sotto "E la prossima?" -->
+            <aside class="elenco riquadro" id="elenco-foto" hidden>
+                <h3>📸 Foto sotto “E la prossima?”</h3>
+                <div class="elenco-testa">
+                    <input type="search" id="foto-cerca" placeholder="Cerca...">
+                    <button class="btn btn-primario" id="btn-nuova-foto"><i class="fa-solid fa-plus"></i> Nuova</button>
+                </div>
+                <p class="nota" id="foto-conteggio"></p>
+                <ul class="elenco-voci" id="foto-voci"></ul>
+            </aside>
+            </div>
 
             <section class="modulo riquadro">
                 <h2 id="modulo-titolo">Nuovo</h2>

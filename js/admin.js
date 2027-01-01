@@ -62,8 +62,8 @@
             nome: "passione",
             nuovo: "Nuova",
             titolo: (p) => `${p.emoji || ""} ${p.titolo || "?"}`.trim(),
-            dettaglio: (p) => [p.nascosta ? "nascosta" : "", `${Object.values(p.foto || {}).filter(f => f && f.c).length} foto su 3`].filter(Boolean).join(" · "),
-            ordina: (a, b) => (a.ordine || 99) - (b.ordine || 99),
+            dettaglio: (p) => [p.nascosta ? "nascosta" : "", p.tipo === "scheda" ? p.motto : `${Object.values(p.foto || {}).filter(f => f && f.c).length} foto su 3`].filter(Boolean).join(" · "),
+            ordina: (a, b) => (a.tipo === "scheda") - (b.tipo === "scheda") || (a.ordine || 99) - (b.ordine || 99),   // prima i capitoli, poi le schede
             disegna: (p) => AdminPassioni.disegna({ ...p, id: stato.idCorrente }, stato.dati.passioni),
             leggi: () => AdminPassioni.leggi()
         },
@@ -354,32 +354,38 @@
     // =====================================================================
     // ELENCO E MODULO
     // =====================================================================
-    function disegnaElenco() {
-        const conf = RACCOLTE[stato.raccolta];
-        const testo = $("elenco-cerca").value.toLowerCase().trim();
-        const voci = Object.entries(stato.dati[stato.raccolta] || {})
-            .map(([id, v]) => ({ ...v, id }))
-            .filter(v => !testo || JSON.stringify(v).toLowerCase().includes(testo))
-            .sort(conf.ordina);
+    // Nella scheda Passioni gli elenchi sono due: i capitoli e, sotto, le foto con frase (tipo "scheda")
+    const nomeVoce = (v) => v?.tipo === "scheda" ? "foto con frase" : RACCOLTE[stato.raccolta].nome;
 
-        $("elenco-conteggio").textContent = `${voci.length} ${voci.length === 1 ? conf.nome : "elementi"}`;
-        $("elenco-voci").innerHTML = voci.map(v => `
-            <li><button class="voce ${v.id === stato.idCorrente ? "attiva" : ""}" data-id="${esc(v.id)}">
-                <strong>${esc(conf.titolo(v))}</strong><small>${esc(conf.dettaglio(v))}</small>
-            </button></li>`).join("") || (stato.raccolta === "passioni" && !testo && !regoleVecchie.has("passioni")
-            ? `<li class="nota">Le passioni che vedi nel sito non sono ancora nel database: caricale per poterle modificare.</li>
-               <li><button class="btn btn-primario" id="btn-carica-passioni">Carica le passioni del sito</button></li>`
-            : `<li class="nota">Nessun elemento. Premi “Nuovo” oppure importa i dati attuali.</li>`);
+    function disegnaElenco() {
+        const conf = RACCOLTE[stato.raccolta], passioni = stato.raccolta === "passioni";
+        const tutte = Object.entries(stato.dati[stato.raccolta] || {}).map(([id, v]) => ({ ...v, id })).sort(conf.ordina);
+        const riempi = (prefisso, elenco, vuoto) => {
+            const testo = $(prefisso + "-cerca").value.toLowerCase().trim();
+            const voci = elenco.filter(v => !testo || JSON.stringify(v).toLowerCase().includes(testo));
+            $(prefisso + "-conteggio").textContent = `${voci.length} ${prefisso === "foto" ? "foto" : voci.length === 1 ? conf.nome : "elementi"}`;
+            $(prefisso + "-voci").innerHTML = voci.map(v => `
+                <li><button class="voce ${v.id === stato.idCorrente ? "attiva" : ""}" data-id="${esc(v.id)}">
+                    <strong>${esc(conf.titolo(v))}</strong><small>${esc(conf.dettaglio(v))}</small>
+                </button></li>`).join("") || `<li class="nota">${testo ? "Nessun risultato." : vuoto}</li>`;
+        };
+        $("elenco-titolo").hidden = $("elenco-foto").hidden = !passioni;
+        riempi("elenco", passioni ? tutte.filter(v => v.tipo !== "scheda") : tutte, passioni && !tutte.length && !regoleVecchie.has("passioni")
+            ? `Le passioni che vedi nel sito non sono ancora nel database: caricale per poterle modificare.</li>
+               <li><button class="btn btn-primario" id="btn-carica-passioni">Carica le passioni del sito</button>`
+            : "Nessun elemento. Premi “Nuovo” oppure importa i dati attuali.");
+        if (passioni) riempi("foto", tutte.filter(v => v.tipo === "scheda"), "Nessuna foto. Premi “Nuova”.");
     }
 
-    function apriModulo(id) {
+    function apriModulo(id, tipo = "") {   // tipo: solo per le passioni nuove, "scheda" = foto con frase
         const conf = RACCOLTE[stato.raccolta];
         const elemento = id ? stato.dati[stato.raccolta][id] : null;
         stato.idCorrente = id || null;
+        stato.tipoNuovo = tipo;
         stato.originale = elemento ? JSON.parse(JSON.stringify(elemento)) : null;
 
-        $("modulo-titolo").textContent = elemento ? `Modifica ${conf.nome}` : `${conf.nuovo || "Nuovo"} ${conf.nome}`;
-        $("modulo").innerHTML = conf.disegna(elemento || {});
+        $("modulo-titolo").textContent = elemento ? `Modifica ${nomeVoce(elemento)}` : `${conf.nuovo || "Nuovo"} ${nomeVoce({ tipo })}`;
+        $("modulo").innerHTML = conf.disegna(elemento || (tipo ? { tipo } : {}));
         $("btn-elimina").hidden = !elemento;
         nascondiEsito();
         disegnaElenco();
@@ -467,7 +473,7 @@
             stato.originale = nuovo;
             // Le tappe nuove tengono la cartella appena ricevuta, anche se poi si aggiungono o tolgono giorni
             document.querySelectorAll("#tappe-righe .tappa").forEach((r, i) => { r.dataset.cartella = nuovo.tappe?.[i]?.cartella_foto || ""; });
-            $("modulo-titolo").textContent = `Modifica ${conf.nome}`;
+            $("modulo-titolo").textContent = `Modifica ${nomeVoce(nuovo)}`;
             $("btn-elimina").hidden = false;
             mostraEsito("Salvato ✓ — è già visibile sul sito.", "ok");
             disegnaElenco();
@@ -481,12 +487,13 @@
     async function elimina() {
         if (!stato.idCorrente) return;
         const conf = RACCOLTE[stato.raccolta];
-        if (!confirm(`Eliminare definitivamente questo ${conf.nome} dal sito?\n\n${conf.titolo(stato.originale || {})}`)) return;
+        if (!confirm(`Eliminare definitivamente dal sito?\n\n${conf.titolo(stato.originale || {})}`)) return;
         try {
             const via = { [`${stato.raccolta}/${stato.idCorrente}`]: null };
             if (stato.raccolta === "passioni") via[`passioni_foto/${stato.idCorrente}`] = null;
+            const tipo = stato.raccolta === "passioni" ? stato.originale?.tipo : "";
             await stato.db.ref().update(via);
-            apriModulo(null);
+            apriModulo(null, tipo);
             mostraEsito("Eliminato.", "ok");
         } catch (e) {
             mostraEsito(messaggioErrore(e), "errore");
@@ -659,13 +666,14 @@
                 avviso(regoleVecchie.has(scheda) ? `<strong>Mancano le regole nuove su Firebase.</strong><br>
                     Console di Firebase → Realtime Database → Regole: incolla il contenuto di
                     <code>firebase/database.rules.json</code>, premi Pubblica e ricarica questa pagina.` : "");
-                $("elenco-cerca").value = "";
+                $("elenco-cerca").value = $("foto-cerca").value = "";
                 apriModulo(null);
             }
         }));
 
         $("elenco-cerca").addEventListener("input", disegnaElenco);
-        $("elenco-voci").addEventListener("click", (e) => {
+        $("foto-cerca").addEventListener("input", disegnaElenco);
+        document.querySelector(".elenchi").addEventListener("click", (e) => {
             if (e.target.closest("#btn-carica-passioni")) {
                 importa("passioni").then(() => { if ($("esito-importa").classList.contains("errore")) mostraEsito($("esito-importa").textContent, "errore"); });
                 return;
@@ -674,7 +682,8 @@
             if (voce) apriModulo(voce.dataset.id);
         });
         $("btn-nuovo").onclick = () => apriModulo(null);
-        $("btn-annulla").onclick = () => apriModulo(stato.idCorrente);
+        $("btn-nuova-foto").onclick = () => apriModulo(null, "scheda");
+        $("btn-annulla").onclick = () => apriModulo(stato.idCorrente, stato.tipoNuovo);
         $("btn-salva").onclick = salva;
         $("btn-elimina").onclick = elimina;
         $("modulo").addEventListener("submit", (e) => { e.preventDefault(); salva(); });

@@ -1,5 +1,5 @@
 {
- "creato": "2027-01-01T12:52:04+01:00",
+ "creato": "2027-01-01T15:25:33+01:00",
  "vinili": {
   "abc": {
    "aggiornato": 1797878635449,
@@ -5787,36 +5787,75 @@
  },
  "passioni": {
   "boxe": {
-   "titolo": "Boxe",
+   "aggiornato": 1798813423948,
    "emoji": "🥊",
-   "motto": "Il mio modo di staccare",
-   "testo": "Il sacco, il fiato corto e la testa che si svuota. In palestra non conta che giornata hai avuto: suona il gong e per tre minuti esiste solo quello.",
    "fatti": [
     "Cosa mi dà: testa libera",
     "Dopo: cena con il gruppo"
    ],
-   "ordine": 1
-  },
-  "go-kart": {
-   "titolo": "Go kart",
-   "emoji": "🏎️",
-   "motto": "Amici, finché non si accende il semaforo",
-   "testo": "In pista si va per divertirsi. Poi qualcuno fa il giro veloce, e la serata diventa una questione d'onore.",
-   "fatti": [
-    "Obiettivo: arrivare davanti agli amici"
-   ],
-   "ordine": 2
+   "foto": {
+    "f1": {
+     "c": true,
+     "didascalia": "Ci si allena e si mangia"
+    },
+    "f2": {
+     "c": true,
+     "didascalia": "Grazie coach"
+    },
+    "f3": {
+     "c": true,
+     "didascalia": "Sempre in forma"
+    }
+   },
+   "motto": "Il mio modo di staccare",
+   "ordine": 1,
+   "testo": "Il sacco, il fiato corto e la testa che si svuota. In palestra non conta che giornata hai avuto: suona il gong e per tre minuti esiste solo quello.",
+   "titolo": "Boxe"
   },
   "chitarra": {
-   "titolo": "Chitarra",
+   "aggiornato": 1798812674474,
    "emoji": "🎸",
-   "motto": "Strimpello, con convinzione",
-   "testo": "La suono da autodidatta, con le cuffie, così i vicini mi vogliono ancora bene. La tecnica arriverà: la passione c'è già.",
    "fatti": [
     "Livello: coraggioso",
     "Pubblico: nessuno, per ora"
    ],
-   "ordine": 3
+   "foto": {
+    "f1": {
+     "c": true
+    },
+    "f2": {
+     "c": true
+    },
+    "f3": {
+     "c": true
+    }
+   },
+   "motto": "Strimpello, con convinzione",
+   "ordine": 3,
+   "testo": "La suono da autodidatta, con le cuffie, così i vicini mi vogliono ancora bene. La tecnica arriverà: la passione c'è già.",
+   "titolo": "Chitarra"
+  },
+  "go-kart": {
+   "aggiornato": 1798812520236,
+   "emoji": "🏎️",
+   "fatti": [
+    "Obiettivo: arrivare davanti agli amici"
+   ],
+   "foto": {
+    "f1": {
+     "c": true
+    },
+    "f2": {
+     "c": true
+    },
+    "f3": {
+     "c": true
+    }
+   },
+   "motto": "Amici, finché non si accende il semaforo",
+   "ordine": 2,
+   "testo": "In pista si va per divertirsi. Poi qualcuno fa il giro veloce, e la serata diventa una questione d'onore.",
+   "titolo": "Go kart"
   }
  },
  "citazioni": {

@@ -18,18 +18,27 @@
       data-etichetta="🍌 Il lato libero"
       data-titolo="Altre passioni"
       data-sottotitolo="Boxe, go kart, chitarra e tutto quello che non sta nelle altre pagine."
-      data-retro="img/ico/tanto-altro.svg"
-      data-retro-alt="Un guantone da boxe e una bandiera a scacchi">
+      data-retro="img/ico/altre-passioni.webp"
+      data-retro-alt="Un cappellino verde con un'etichetta spiritosa">
 <script src="js/layout.js"></script>
 
 <main id="passioni" aria-live="polite">
     <!-- I capitoli li scrive js/passioni.js: si aggiungono e modificano dalla pagina admin, scheda Passioni -->
 </main>
 
+<section class="passioni-fine">
+    <div class="contenitore compare">
+        <h2>E la prossima?</h2>
+        <p>Non lo so ancora, ed è questo il bello. Sono sempre aperto a cose nuove: mi piace sperimentare, sbagliare, riprovare. E non fermarmi mai.</p>
+    </div>
+</section>
+<section class="schede" id="schede" aria-label="Altre foto" hidden></section> <!-- foto con frase: js/passioni.js, dalla pagina admin -->
+
 <dialog class="foto-grande" id="foto-grande" aria-label="Foto ingrandita">
     <button type="button" class="btn-icona" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button>
     <img id="foto-grande-img" alt="">
     <p id="foto-grande-nome"></p>
+    <span class="polaroid-retro" aria-hidden="true"></span>
 </dialog>
 
 <script src="js/firebase-config.js"></script>

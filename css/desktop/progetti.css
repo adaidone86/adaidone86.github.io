@@ -48,33 +48,64 @@
 
 /* ---------- Altre passioni: testo e tre foto a ventaglio (js/passioni.js) ---------- */
 #passioni { overflow-x: clip; }
-.passione { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.passione { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 48px; align-items: center; } /* più spazio alle foto */
+.passione.inversa { grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr); }
 .passione.inversa > :first-child { order: 2; }
 .passione .titolo-sezione { margin-bottom: 6px; }
 .passione-motto { margin: 0 0 14px; font-family: var(--font-titoli); font-weight: 700; font-size: 1.15rem; color: var(--marrone); }
 .passione-fatti { margin: 18px 0 0; }
 .passione-fatti span { background: var(--giallo-chiaro); border-color: var(--giallo); font-weight: 600; }
-.ventaglio { position: relative; display: grid; place-items: center; min-height: 340px; } /* misure e posizioni: disponi() in js/passioni.js */
-.polaroid {
-    grid-area: 1 / 1; padding: 9px 9px 0; border: 0; border-radius: 5px; background: #fff; font: inherit; color: var(--inchiostro);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2); cursor: zoom-in;
-    transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--giro, 0deg));
-    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s;
+.passioni-fine { padding: 76px 0; background: var(--giallo); text-align: center; }
+.passioni-fine h2 { margin: 0 0 12px; font-size: 2.5rem; color: var(--inchiostro); }
+.passioni-fine p { max-width: 56ch; margin: 0 auto; font-size: 1.2rem; line-height: 1.6; color: var(--inchiostro); }
+/* Foto affiancate sotto la striscia gialla: stessa misura, la frase sale al passaggio del mouse */
+.schede { container-type: inline-size; overflow: hidden; border-top: 4px solid var(--inchiostro); }
+.schede-nastro { display: flex; flex-wrap: wrap; justify-content: center; }
+/* Più di sei foto: scorrono da destra a sinistra e si fermano col mouse sopra (o con una frase aperta) */
+.scorre .schede-nastro { flex-wrap: nowrap; justify-content: flex-start; width: max-content; animation: scorriSchede var(--durata, 40s) linear infinite; }
+.scorre .schede-nastro:has(.aperta, :focus-visible) { animation-play-state: paused; }
+@media (hover: hover) { .scorre .schede-nastro:hover { animation-play-state: paused; } }
+@keyframes scorriSchede { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .scorre { overflow-x: auto; } .scorre .schede-nastro { animation: none; } .scorre [aria-hidden] { display: none; } }
+.schede[hidden] { display: none; }
+.scheda-foto { position: relative; flex: 0 0 auto; width: calc(100cqw / 6); aspect-ratio: 4 / 5; padding: 0; border: 0; overflow: hidden; background: var(--giallo-chiaro); cursor: pointer; }
+.scheda-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.scheda-foto img.ritagliata { position: absolute; max-width: none; }
+.scheda-foto img[hidden] { display: none; }
+.scheda-frase { position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; background: rgba(20, 18, 12, 0.72); opacity: 0; transition: opacity 0.35s; }
+.scheda-frase > span { max-width: 100%; color: var(--giallo); font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(1.05rem, 1.5vw, 1.7rem); line-height: 1.15; text-align: center; overflow-wrap: anywhere; transform: translateY(45px); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.scheda-foto.aperta img { transform: scale(1.06); }
+.scheda-foto.aperta .scheda-frase { opacity: 1; }
+.scheda-foto.aperta .scheda-frase > span { transform: none; }
+@media (hover: hover) {
+    .scheda-foto:hover img { transform: scale(1.06); }
+    .scheda-foto:hover .scheda-frase { opacity: 1; }
+    .scheda-foto:hover .scheda-frase > span { transform: none; }
 }
-.polaroid:nth-child(2):not(:last-child) { z-index: 1; } /* quella al centro sta sempre davanti */
+.scheda-foto:focus-visible { outline: 4px solid var(--giallo); outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .scheda-foto img, .scheda-frase, .scheda-frase > span { transition: none; } }
+.ventaglio { position: relative; display: grid; place-items: center; min-height: 340px; } /* misure e posizioni: disponi() in js/passioni.js */
+.polaroid { grid-area: 1 / 1; z-index: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--inchiostro); cursor: zoom-in; transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--giro, 0deg)); }
+.polaroid-carta { display: block; padding: 9px 9px 0; border-radius: 5px; background: #fff; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2); transition: box-shadow 0.3s; }
+.polaroid:nth-child(2):not(:last-child) { z-index: 1; } /* quella al centro sta davanti... */
+.ventaglio .polaroid.davanti { z-index: 3; }              /* ...finché il mouse non va su un'altra: sfila() in js/passioni.js */
+.polaroid.davanti .polaroid-carta { box-shadow: 0 20px 38px rgba(0, 0, 0, 0.32); }
 .polaroid-foto { display: grid; place-items: center; aspect-ratio: var(--r, 0.8); overflow: hidden; border-radius: 2px; background: var(--giallo-chiaro); color: var(--marrone); font-weight: 600; font-size: 0.88rem; text-align: center; }
 .polaroid-foto img { width: 100%; height: 100%; object-fit: contain; }
 .polaroid-foto img[hidden] { display: none; }
-.polaroid-nome { display: block; min-height: 42px; padding: 9px 2px 11px; font-family: var(--font-titoli); font-weight: 600; font-size: 0.92rem; line-height: 1.25; overflow-wrap: anywhere; }
-.polaroid.vuota { width: 200px; padding-bottom: 42px; cursor: default; transform: rotate(-3deg); }
-@media (hover: hover) {
-    .ventaglio[data-id]:hover .polaroid { transform: translate(var(--atx, 0), var(--aty, 0)) rotate(var(--giro, 0deg)); }
-    .ventaglio[data-id] .polaroid:hover { box-shadow: 0 20px 38px rgba(0, 0, 0, 0.32); }
-}
+.polaroid-nome { display: block; min-height: 42px; padding: 9px 2px 11px; font-family: 'Caveat', cursive; font-weight: 700; -webkit-text-stroke: 0.9px currentColor; stroke-linejoin: round; letter-spacing: 0.02em; color: #1b1b1f; font-size: 1.55rem; line-height: 1.05; text-align: center; transform: rotate(-1.5deg); overflow-wrap: anywhere; }
+/* Con tre foto le scritte ai lati vanno verso l'esterno: la foto al centro le copre meno */
+.polaroid:first-child:not(:nth-last-child(-n+2)) .polaroid-nome { text-align: left; }
+.polaroid:nth-child(3) .polaroid-nome { text-align: right; }
+.polaroid.vuota { width: 200px; cursor: default; transform: rotate(-3deg); }
+.vuota .polaroid-carta { padding-bottom: 42px; }
 .ventaglio .polaroid:focus-visible { outline: 3px solid var(--giallo-scuro); outline-offset: 3px; }
-.foto-grande { padding: 0; border: 0; background: none; max-width: 94vw; max-height: 94vh; color: #fff; text-align: center; overflow: visible; }
-.foto-grande::backdrop { background: rgba(20, 18, 12, 0.8); }
-.foto-grande img { display: block; max-width: min(900px, 94vw); max-height: 84vh; border-radius: 6px; }
-.foto-grande p { margin: 10px 0 0; font-weight: 600; }
-.foto-grande .btn-icona { position: absolute; top: 10px; right: 10px; z-index: 1; }
-@media (prefers-reduced-motion: reduce) { .polaroid { transition: none; } }
+.foto-grande { padding: 14px 14px 0; border: 0; border-radius: 7px; background: #fff; color: var(--inchiostro); text-align: center; max-width: none; max-height: none; overflow: visible; cursor: zoom-out; transform-style: preserve-3d; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+.foto-grande::backdrop { background: rgba(20, 18, 12, 0.8); animation: sfondoFoto 0.45s; transition: opacity 0.35s; }
+.foto-grande.chiude::backdrop { opacity: 0; }
+.foto-grande > img { display: block; max-width: min(900px, calc(94vw - 2 * 14px)); max-height: 80vh; border-radius: 3px; }
+.foto-grande p { margin: 0; min-height: 58px; padding: 16px 8px; font-family: 'Caveat', cursive; font-weight: 700; -webkit-text-stroke: 1.3px currentColor; stroke-linejoin: round; letter-spacing: 0.02em; color: #1b1b1f; font-size: 2.3rem; line-height: 1.05; transform: rotate(-1deg); }
+.foto-grande .btn-icona { position: absolute; top: -12px; right: -12px; z-index: 1; backface-visibility: hidden; }
+/* Il retro della polaroid: si vede durante la giravolta */
+.polaroid-retro { position: absolute; inset: 0; border-radius: 7px; background: #f3efe4; transform: translateZ(-1px) rotateY(180deg); backface-visibility: hidden; }
+@keyframes sfondoFoto { from { opacity: 0; } }

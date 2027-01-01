@@ -131,10 +131,14 @@ code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; font-size: 0.8
 #area-importa { display: block; }
 #area-importa[hidden] { display: none; }
 
-.elenco { position: sticky; top: 80px; max-height: calc(100vh - 110px); display: flex; flex-direction: column; }
+.elenchi { position: sticky; top: 80px; max-height: calc(100vh - 110px); display: flex; flex-direction: column; gap: 16px; }
+.elenco { flex: 0 1 auto; min-height: 190px; display: flex; flex-direction: column; }
+.elenco[hidden] { display: none; }
+.elenco h3 { margin: 0 0 10px; font-size: 1rem; }
+.voce small { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .elenco-testa { display: flex; gap: 8px; }
 .elenco-testa input { flex: 1; }
-#elenco-voci { list-style: none; margin: 8px 0 0 0; padding: 0; overflow-y: auto; }
+.elenco-voci { list-style: none; margin: 8px 0 0 0; padding: 0; overflow-y: auto; }
 
 .voce {
     width: 100%;
@@ -203,7 +207,8 @@ legend { font-weight: 700; padding: 0 6px; }
 .admin-main { padding: 14px; }
 .riquadro { padding: 14px; }
 .area { grid-template-columns: 1fr; }
-.elenco { position: static; max-height: 45vh; }
+.elenchi { position: static; max-height: none; }
+.elenco { max-height: 45vh; }
 .griglia { grid-template-columns: 1fr; }
 .griglia-cover { grid-template-columns: 1fr 90px; }
 .anteprima { width: 90px; height: 90px; }
@@ -289,6 +294,14 @@ input, select, textarea { font-size: 16px; } /* evita lo zoom automatico su iPho
 .passione-una > strong { display: block; margin-bottom: 6px; font-size: 0.88rem; }
 .passione-anteprima { position: relative; display: grid; place-items: center; width: fit-content; max-width: 100%; min-width: 130px; min-height: 130px; margin-bottom: 10px; border-radius: 6px; background: #f3f3f3; color: #777; font-size: 0.85rem; }
 .passione-anteprima img { display: block; max-width: 100%; max-height: 260px; border-radius: 6px; }
+.passione-ritaglio { grid-template-columns: minmax(0, 1fr); }
+.ritaglia { overflow: hidden; line-height: 0; }
+.ritaglia img { max-height: 440px; user-select: none; -webkit-user-drag: none; }
+.passione-cornice { position: absolute; border: 3px solid var(--giallo, #ffdb57); box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.6); cursor: move; touch-action: none; box-sizing: border-box; }
+.passione-cornice:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+.ritaglia img[hidden] ~ .passione-cornice { display: none; }
+.campo[hidden] { display: none; }
+#f-ritaglio { max-width: 340px; padding: 0; accent-color: #1a1a1a; }
 .passione-anteprima img[hidden], .passione-anteprima span:empty { display: none; }
 .passione-una input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .passione-una label { position: relative; cursor: pointer; }
